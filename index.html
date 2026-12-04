@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>紫微斗數全書 · 個人化問答校準與百年大運流年</title>
+  <title>紫微斗數全書 · 7B 大模型協作與百年大運流年</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { background:#090d16; color:#e2e8f0; font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif; -webkit-tap-highlight-color:transparent; }
@@ -26,10 +26,10 @@
         <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 font-bold text-lg">紫</div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base font-bold text-amber-200">紫微斗數全書 · 命理現況校準與詳批</h1>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">個人化問答＋百年流年</span>
+            <h1 class="text-sm sm:text-base font-bold text-amber-200">紫微斗數全書 · 本地 7B 協作與詳批</h1>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">一鍵複製指令 ＋ 內建 1.5B</span>
           </div>
-          <p class="text-[11px] text-slate-400">事主現況校準問答 ＋ 100年流年大限 ＋ iPad 本地 GPU 算力</p>
+          <p class="text-[11px] text-slate-400">事主現況校準問答 ＋ 100年流年大限 ＋ 適配 Locally AI 7B 模型</p>
         </div>
       </div>
 
@@ -94,11 +94,12 @@
         <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-2.5 flex-1 flex flex-col justify-between">
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <h2 class="text-sm font-bold text-slate-100">🧠 iPad 本地 GPU 算力引擎</h2>
-              <span id="aiBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">未載入模型</span>
+              <h2 class="text-sm font-bold text-slate-100">🧠 iPad 本地算力雙軌模式</h2>
+              <span id="aiBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">1.5B 未載入</span>
             </div>
             <p class="text-[11px] text-slate-400 leading-relaxed">
-              下載一次輕量模型（<code class="text-amber-300">Qwen2.5-1.5B</code>）至 iPad 本機快取後，下方的「個人化問答校準」即可在完全離線狀態下為您深度剖析局勢。
+              • <strong>7B 完整算力（免費推薦）</strong>：在下方問答區點擊「一鍵複製完整命盤與問題」，直接貼入免費 App <strong>Locally AI</strong>（跑 Qwen 2.5 7B）獲得大師級深度剖析。<br/>
+              • <strong>網頁內建 1.5B</strong>：也可下載下方輕量模型直接在網頁框內離線運算。
             </p>
             <div id="webgpuWarning" class="hidden text-xs text-rose-300 bg-rose-950/60 border border-rose-500/40 rounded-lg p-2"></div>
             <div id="progressContainer" class="hidden space-y-1">
@@ -113,13 +114,13 @@
           </div>
 
           <button id="btnDownloadModel" type="button" class="w-full px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-semibold text-amber-200 border border-amber-400/30 transition">
-            ⬇️ 下載 iPad 本地 AI 模型（約 950MB，僅需一次）
+            ⬇️ 選用：下載網頁內建 1.5B 模型（約 950MB，僅需一次）
           </button>
         </div>
       </section>
     </div>
 
-    <!-- 第二區：【新增】個人化問答解盤：事主現況校準與化解改善 -->
+    <!-- 第二區：個人化問答解盤（一鍵複製給 7B 模型 ＋ 網頁內建 1.5B） -->
     <section id="sec-qa" class="bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/20 border border-amber-500/40 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
         <div>
@@ -127,7 +128,7 @@
             <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">互動式命理診斷</span>
             <h2 class="text-base sm:text-lg font-bold text-amber-200">🧭 個人化問答解盤：現況校準、盲點戳破與化解之道</h2>
           </div>
-          <p class="text-xs text-slate-400 mt-1">輸入您目前碰到的事件與內心感受，系統將比對您的「本命星曜＋大限＋流年四化」，判斷您是否誤判了當前局勢並給出改善策略。</p>
+          <p class="text-xs text-slate-400 mt-1">填寫您碰到的事件與內心狀態後，可一鍵複製完整命盤分析指令貼給 <strong>Locally AI (7B 模型)</strong>，或直接用網頁內建引擎校準。</p>
         </div>
         <div class="flex items-center gap-1.5 text-xs bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5">
           <span class="text-slate-400">論斷基準年：</span>
@@ -136,7 +137,6 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <!-- 左側輸入表單 -->
         <div class="lg:col-span-6 space-y-3">
           <div class="space-y-1">
             <label for="qaTopic" class="text-xs font-semibold text-slate-200">1. 請問您想針對哪個領域問事？</label>
@@ -166,34 +166,43 @@
             <textarea id="qaPerception" rows="2" placeholder="描述您的主觀感受或判斷（例如：我覺得這是職場小人在針對我，想直接提離職...）" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
           </div>
 
-          <div class="flex items-center gap-2 pt-1">
-            <button id="btnRunQA" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 active:scale-95 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg">
-              ⚖️ 開始校準現況並給出化解建議
+          <!-- 雙按鈕：一鍵複製完整命盤與問題（主推給 7B 模型） ＋ 網頁內建 1.5B 校準 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+            <button id="btnCopyPrompt" type="button" class="px-3 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 active:scale-95 text-slate-950 font-bold text-xs transition shadow-lg">
+              📋 一鍵複製完整命盤與問題
             </button>
-            <button id="btnStopQA" type="button" class="hidden px-3 py-2.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-semibold">
-              停止
-            </button>
+
+            <div class="flex gap-1.5">
+              <button id="btnRunQA" type="button" class="flex-1 px-3 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 active:scale-95 text-slate-950 font-bold text-xs transition shadow-lg">
+                ⚖️ 網頁內建 1.5B / 規則校準
+              </button>
+              <button id="btnStopQA" type="button" class="hidden px-2.5 py-2.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-semibold">
+                停止
+              </button>
+            </div>
           </div>
+          <p class="text-[11px] text-slate-400">
+            💡 點擊綠色按鈕複製後，直接切換到 <strong>Locally AI</strong>（選擇 Qwen 2.5 7B 模型），在對話框「貼上 ➔ 送出」即可獲得完整本地 7B 大模型解析！
+          </p>
         </div>
 
-        <!-- 右側診斷與校準結果區 -->
         <div class="lg:col-span-6 flex flex-col">
           <div class="flex-1 bg-slate-950/90 border border-slate-800 rounded-xl p-4 flex flex-col justify-between space-y-3 min-h-[260px]">
             <div class="flex items-center justify-between border-b border-slate-800/90 pb-2">
-              <span id="qaResultHeader" class="text-xs font-bold text-amber-300">📋 命理現況校準診斷書</span>
+              <span id="qaResultHeader" class="text-xs font-bold text-amber-300">📋 命理現況校準診斷書 / 複製預覽</span>
               <span id="qaModeTag" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">等待輸入問事內容</span>
             </div>
             <div id="qaOutputArea" class="flex-1 text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-wrap overflow-y-auto space-y-2.5">
-請在左側填寫「您碰到的事情」與「您認為自己現在的狀態」，點擊【開始校準現況並給出化解建議】：
+請在左側填寫「您碰到的事情」與「您認為自己現在的狀態」，然後選擇任一方式：
 
-• 若尚未下載本地 AI 模型：系統會立即透過「本地命理規則引擎」比對您的星曜與流年四化，分析您是否誤判局勢並提供化解方向。
-• 若已載入 iPad 本地 GPU 模型：將啟動本地大模型為您進行一對一深度脈絡剖析與改善方案規劃。</div>
+1. 點擊【📋 一鍵複製完整命盤與問題】：系統會自動把您的「全盤十二宮星曜＋三方四正＋當前大限＋流年四化＋事主問題」整理成專業結構化指令並複製到剪貼簿，直接切換到 Locally AI 貼上送出即可使用 7B 完整算力！
+2. 點擊【⚖️ 網頁內建 1.5B / 規則校準】：免切換 App，直接在當前網頁框內顯示規則診斷或 1.5B 模型推演。</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 第三區：完整紫微命盤大綱詳批報告書（含 100 年流年與十年大限） -->
+    <!-- 第三區：完整紫微命盤大綱詳批報告書 -->
     <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
         <div>
@@ -286,7 +295,6 @@
       };
     }
 
-    // 取得指定年份的完整大限與流年上下文
     function getCurrentFortuneContext() {
       const ps = state.astrolabe.palaces;
       const birthY = parseInt($('birthDate').value.split('-')[0], 10) || 1992;
@@ -301,15 +309,128 @@
       return { birthY, selY, age, pDec, yInfo, pYear, yMut };
     }
 
-    // =========================================================================
-    // 【核心新增功能】：事主現況校準與個人化問答引擎（規則引擎＋本地 GPU 雙模式）
-    // =========================================================================
-    async function runPersonalizedQA() {
-      if (!state.astrolabe || state.isGenerating) return;
-
+    // 組合給 7B 大模型（Locally AI）與內建 1.5B 使用的完整全盤現況校準 Prompt
+    function buildQAPromptPayload() {
       const eventText = $('qaEvent').value.trim();
       const perceptionText = $('qaPerception').value.trim();
       const topicVal = $('qaTopic').value;
+      const ps = state.astrolabe.palaces;
+      const fCtx = getCurrentFortuneContext();
+      const mingIdx = Math.max(0, ps.findIndex(p => p.name === '命宮'));
+      const pMing = getPalaceData(mingIdx);
+
+      const targetPalaceIdx = topicVal === 'auto'
+        ? fCtx.pYear.palace.index
+        : Math.max(0, ps.findIndex(p => p.name === topicVal));
+      const pTarget = getPalaceData(targetPalaceIdx);
+
+      state.selectedIndex = targetPalaceIdx;
+      renderAstrolabe();
+
+      const sf = getSanFang(targetPalaceIdx);
+      const pOpp = getPalaceData(sf.opp);
+      const pTri1 = getPalaceData(sf.t1);
+      const pTri2 = getPalaceData(sf.t2);
+
+      // 整理全盤十二宮一覽，讓 7B 大模型可以做完整飛星與宮位聯動分析
+      const allPalacesSummary = ps.map((_, i) => {
+        const pd = getPalaceData(i);
+        const decStr = pd.palace.decadal ? `${pd.palace.decadal.range[0]}-${pd.palace.decadal.range[1]}歲` : '';
+        return `• ${pd.palace.name}（${pd.palace.heavenlyStem}${pd.palace.earthlyBranch}宮｜大限${decStr}）：主星[${pd.majorDisplay}]｜輔星[${pd.minorDisplay}]`;
+      }).join('\n');
+
+      const starAnchors = [...new Set([...pMing.majorNames, ...pTarget.majorNames])]
+        .map(n => STAR_DB[n] ? `• ${n}星：${STAR_DB[n].c} 盲點：${STAR_DB[n].b} 化解：${STAR_DB[n].a}` : '')
+        .filter(Boolean).join('\n');
+
+      const prompt = `你是一位精通台灣三合與飛星紫微斗數、且具備深度心理洞察力的資深命理顧問。現在有位事主來找你問事，請根據他的完整命盤、三方四正與流年四化，客觀校準他的「主觀認知」是否符合「命盤真實局勢」（請全程使用繁體中文，語氣真誠犀利、切中要害）：
+
+【一、事主問事內容與主觀狀態】
+• 問事領域：${topicVal === 'auto' ? '綜合全盤運勢' : topicVal}
+• 碰到的具體事情：${eventText || '未具體說明，請依目前流年與狀態推演'}
+• 事主自認的狀態：${perceptionText || '未說明'}
+
+【二、命盤核心焦點數據】
+• 基本資料：${state.astrolabe.gender}命｜陽曆 ${state.astrolabe.solarDate}｜五行局：${state.astrolabe.fiveElementsClass}
+• 本命命宮：${pMing.majorDisplay}（決定事主的性格慣性與盲點）
+• 聚焦論斷宮位【${pTarget.palace.name}】：${pTarget.majorDisplay}（輔星：${pTarget.minorDisplay}）
+  - 對宮【${pOpp.palace.name}】：${pOpp.majorDisplay}
+  - 三合【${pTri1.palace.name}】：${pTri1.majorDisplay}
+  - 三合【${pTri2.palace.name}】：${pTri2.majorDisplay}
+• 當前十年大限（${fCtx.pDec.palace.decadal.range[0]}-${fCtx.pDec.palace.decadal.range[1]}歲）：大限踏入【${fCtx.pDec.palace.name}】（主星：${fCtx.pDec.majorDisplay}）
+• 基準流年 ${fCtx.selY}（${fCtx.yInfo.stem}${fCtx.yInfo.branch}年・虛歲${fCtx.age}歲）：流年命宮在【${fCtx.pYear.palace.name}】，流年四化為「${fCtx.yMut.lu}化祿、${fCtx.yMut.quan}化權、${fCtx.yMut.ke}化科、${fCtx.yMut.ji}化忌」
+
+【三、全盤十二宮星曜一覽（供交叉飛星參考）】
+${allPalacesSummary}
+
+【四、相關主星特質與盲點錨點】
+${starAnchors || '此為空宮借對宮星曜，環境適應力極強。'}
+
+請嚴格按照以下四個標題分段剖析（禁止講空泛套話）：
+一、【局勢校準：你以為的狀態 vs. 命盤真相】
+（直接判斷事主自認的狀態是否「誤判了局勢」——例如把轉機當危機、或把暗藏風險當好運，並說明原因。）
+二、【三方四正與流年四化因果剖析】
+（結合本宮、對宮、三合與 ${fCtx.selY} 流年四化，點出這件事發生的底層星象原因。）
+三、【事主性格盲點提醒】
+（點出事主目前最容易犯的思維或情緒盲點。）
+四、【專屬化解與改善三步驟】
+（針對這件事與他的星曜特質，給出 3 個具體可立刻執行的扭轉做法。）`;
+
+      return { eventText, perceptionText, topicVal, fCtx, pMing, pTarget, prompt };
+    }
+
+    // 綠色主推按鈕：一鍵複製完整命盤與問題（供貼入 Locally AI 7B 模型）
+    async function copyFullPromptFor7B() {
+      if (!state.astrolabe) return;
+      const { eventText, perceptionText, fCtx, pTarget, prompt } = buildQAPromptPayload();
+
+      if (!eventText && !perceptionText) {
+        $('qaModeTag').textContent = '請先輸入問事內容';
+        $('qaOutputArea').textContent = '⚠️ 請先在左側填寫「您目前碰到的事情」或「您自己認為現在的狀態」，再點擊一鍵複製！';
+        return;
+      }
+
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(prompt);
+        copied = true;
+      } catch (_) {
+        // iPad Safari 備用複製機制
+        const ta = document.createElement('textarea');
+        ta.value = prompt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { copied = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      const btn = $('btnCopyPrompt');
+      const origText = btn.textContent;
+      if (copied) {
+        btn.textContent = '✅ 已複製！請去 Locally AI 貼上';
+        setTimeout(() => { btn.textContent = origText; }, 3500);
+      }
+
+      $('qaModeTag').textContent = copied ? '✅ 已複製到 iPad 剪貼簿' : '⚠️ 請手動全選下方文字複製';
+      $('qaResultHeader').textContent = `📋 7B 模型專用分析指令（基準年：${fCtx.selY}流年 × 聚焦【${pTarget.palace.name}】）`;
+      $('qaOutputArea').textContent =
+`✅ 完整命盤（含十二宮星曜、三方四正、大限與流年四化）及您的問事內容已成功複製到剪貼簿！
+
+👉 接下來只需 2 步即可用完整 7B 算力解盤：
+1. 切換到免費 App「Locally AI」（建議選用 Qwen 2.5 7B 或 Gemma 3 模型）。
+2. 在對話輸入框點一下「貼上」並送出即可！
+
+--- 以下為已為您自動複製的指令內容預覽 ---
+
+${prompt}`;
+    }
+
+    // 橘黃色按鈕：使用「網頁內建 1.5B 模型」或「免下載規則引擎」
+    async function runPersonalizedQA() {
+      if (!state.astrolabe || state.isGenerating) return;
+      const { eventText, perceptionText, fCtx, pMing, pTarget, prompt } = buildQAPromptPayload();
 
       if (!eventText && !perceptionText) {
         $('qaModeTag').textContent = '請先輸入內容';
@@ -317,39 +438,22 @@
         return;
       }
 
-      const ps = state.astrolabe.palaces;
-      const fCtx = getCurrentFortuneContext();
-      const mingIdx = Math.max(0, ps.findIndex(p => p.name === '命宮'));
-      const pMing = getPalaceData(mingIdx);
-
-      // 決定主要論斷宮位（若選 auto 則取「流年命宮」，若指定宮位則取該宮位）
-      const targetPalaceIdx = topicVal === 'auto'
-        ? fCtx.pYear.palace.index
-        : Math.max(0, ps.findIndex(p => p.name === topicVal));
-      const pTarget = getPalaceData(targetPalaceIdx);
-
-      // 同步在上方命盤高亮顯示該宮位，方便事主對照
-      state.selectedIndex = targetPalaceIdx;
-      renderAstrolabe();
-
-      // 檢查該宮位與流年是否帶有「化忌」或「化祿/化權/化科」以進行認知校準
-      const targetStarNames = pTarget.majorNames;
-      const hasYearlyJiInTarget = targetStarNames.includes(fCtx.yMut.ji);
-      const hasYearlyLuInTarget = targetStarNames.includes(fCtx.yMut.lu) || targetStarNames.includes(fCtx.yMut.quan);
-      const hasNatalJi = pTarget.mutagens.some(s => s.mutagen.includes('忌'));
-
-      // 預設模式：使用本地命理邏輯引擎立即生成結構化診斷書（免下載模型也能看）
       if (!state.isModelReady || !state.engine) {
-        $('qaModeTag').textContent = '⚡ 本地規則引擎即時診斷（未載入 GPU 模型）';
+        $('qaModeTag').textContent = '⚡ 本地規則引擎即時診斷（未載入 1.5B）';
         $('qaResultHeader').textContent = `📋 現況校準診斷書（基準年：${fCtx.selY} ${fCtx.yInfo.stem}${fCtx.yInfo.branch}年｜聚焦【${pTarget.palace.name}】）`;
+
+        const targetStarNames = pTarget.majorNames;
+        const hasYearlyJiInTarget = targetStarNames.includes(fCtx.yMut.ji);
+        const hasYearlyLuInTarget = targetStarNames.includes(fCtx.yMut.lu) || targetStarNames.includes(fCtx.yMut.quan);
+        const hasNatalJi = pTarget.mutagens.some(s => s.mutagen.includes('忌'));
 
         let calibrationMsg = '';
         if (hasYearlyJiInTarget || hasNatalJi) {
-          calibrationMsg = `從命盤氣數來看，您的【${pTarget.palace.name}】（主星：${pTarget.majorDisplay}）在 ${fCtx.selY} 年確實受到「化忌」能量牽動。如果您現在覺得「處處受阻、卡關壓力大」，這並非單純運氣差，而是星象正在逼您**「清理過去累積的結構性漏洞」**；反之，若您目前覺得「一切很順想大舉擴張」，則要高度警惕您可能**低估了隱藏風險**，切忌盲目加碼！`;
+          calibrationMsg = `從命盤氣數來看，您的【${pTarget.palace.name}】（主星：${pTarget.majorDisplay}）在 ${fCtx.selY} 年確實受到「化忌」能量牽動。如果您現在覺得「處處受阻、卡關壓力大」，這並非單純運氣差，而是星象正在逼您「清理過去累積的結構性漏洞」；反之，若您目前覺得「一切很順想大舉擴張」，則要高度警惕您可能低估了隱藏風險，切忌盲目加碼！`;
         } else if (hasYearlyLuInTarget) {
-          calibrationMsg = `從命盤氣數來看，您的【${pTarget.palace.name}】（主星：${pTarget.majorDisplay}）在 ${fCtx.selY} 年正逢「${fCtx.yMut.lu}化祿 / ${fCtx.yMut.quan}化權」資源挹注！如果您現在覺得「很衰、很焦慮或被針對」，極可能是您**誤判了局勢**——眼前的變動其實是「破舊立新、把舞台讓給您」的轉機，切勿因為一時情緒而自己放棄好牌！`;
+          calibrationMsg = `從命盤氣數來看，您的【${pTarget.palace.name}】（主星：${pTarget.majorDisplay}）在 ${fCtx.selY} 年正逢「${fCtx.yMut.lu}化祿 / ${fCtx.yMut.quan}化權」資源挹注！如果您現在覺得「很衰、很焦慮或被針對」，極可能是您誤判了局勢——眼前的變動其實是「破舊立新、把舞台讓給您」的轉機，切勿因為一時情緒而自己放棄好牌！`;
         } else {
-          calibrationMsg = `您的【${pTarget.palace.name}】主星為「${pTarget.majorDisplay}」，搭配 ${fCtx.selY} 年流年命宮落於【${fCtx.pYear.palace.name}】（流年化祿在${fCtx.yMut.lu}、化忌在${fCtx.yMut.ji}）。目前的局勢屬於**「能量轉換過渡期」**：外在環境的變動只是表象，真正決定結果的是您命宮「${pMing.majorDisplay}」的慣性反應模式。`;
+          calibrationMsg = `您的【${pTarget.palace.name}】主星為「${pTarget.majorDisplay}」，搭配 ${fCtx.selY} 年流年命宮落於【${fCtx.pYear.palace.name}】（流年化祿在${fCtx.yMut.lu}、化忌在${fCtx.yMut.ji}）。目前的局勢屬於「能量轉換過渡期」：外在環境的變動只是表象，真正決定結果的是您命宮「${pMing.majorDisplay}」的慣性反應模式。`;
         }
 
         const starBlindspots = targetStarNames.map(n => STAR_DB[n] ? `• 【${n}星盲點提醒】：${STAR_DB[n].b}\n• 【${n}星專屬化解】：${STAR_DB[n].a}` : '').filter(Boolean).join('\n');
@@ -367,44 +471,15 @@ ${starBlindspots || '• 此宮為空宮，容易受身邊人情緒與環境氛�
 【三、具體改善與化解行動建議】
 1. 停止慣性反應：察覺自己是否正陷入「${pMing.majorNames.join('、') || '過度順應環境'}」的慣性盲點（例如急躁決斷或過度腦補）。
 2. 借力破局法：今年流年化科貴人星在「${fCtx.yMut.ke}」，遇到卡關時不要獨自硬扛，主動向具備理性專業背景的長輩或顧問請益。
-3. 💡 提示：若您點擊上方「下載 iPad 本地 AI 模型」，系統還能針對您輸入的這段故事進行更細膩的個人化深度推演！`;
+3. 💡 進階建議：點擊左邊綠色按鈕【📋 一鍵複製完整命盤與問題】，貼到 Locally AI (7B 模型) 可獲得更深入的個人化剖析！`;
         return;
       }
-
-      // 進階模式：已載入 iPad 本地 WebGPU 模型，調用本地算力進行深度情境校準
-      const starAnchors = [...new Set([...pMing.majorNames, ...pTarget.majorNames])]
-        .map(n => STAR_DB[n] ? `• ${n}星：${STAR_DB[n].c} 盲點：${STAR_DB[n].b} 化解：${STAR_DB[n].a}` : '')
-        .filter(Boolean).join('\n');
-
-      const prompt = `你是一位洞察人性且精通台灣紫微斗數的資深命理心理顧問。現在有位事主來找你問事，請根據他的命盤星曜與流年四化，客觀校準他的「主觀認知」是否符合「命盤真實局勢」（全程使用繁體中文，語氣真誠犀利、直接切中要害，約 380 字）：
-
-【事主問事內容】
-• 問事領域：${topicVal === 'auto' ? '綜合全盤運勢' : topicVal}
-• 碰到的事情：${eventText || '未具體說明，請依狀態推演'}
-• 事主自認的狀態：${perceptionText || '未說明'}
-
-【事主命盤客觀數據】
-• 本命命宮：${pMing.majorDisplay}（決定事主的性格慣性與盲點）
-• 相關聚焦宮位【${pTarget.palace.name}】：${pTarget.majorDisplay}（輔星：${pTarget.minorDisplay}）
-• 當前十年大限（${fCtx.pDec.palace.decadal.range[0]}-${fCtx.pDec.palace.decadal.range[1]}歲）：踏入【${fCtx.pDec.palace.name}】（主星：${fCtx.pDec.majorDisplay}）
-• 基準流年 ${fCtx.selY}（${fCtx.yInfo.stem}${fCtx.yInfo.branch}年）：流年命宮在【${fCtx.pYear.palace.name}】，流年四化為「${fCtx.yMut.lu}化祿、${fCtx.yMut.quan}化權、${fCtx.yMut.ke}化科、${fCtx.yMut.ji}化忌」
-
-【相關星曜盲點與化解錨點】
-${starAnchors}
-
-請嚴格按照以下三個標題分段剖析（禁止講空泛套話）：
-一、【局勢校準：你以為的狀態 vs. 命盤真相】
-（直接判斷事主自認的狀態是否「誤判了局勢」——例如把轉機當危機、或把暗藏風險當好運，並說明原因。）
-二、【星曜盲點與事件因果】
-（結合本命與流年四化，點出事主性格上哪個盲點導致他目前感到困擾或卡關。）
-三、【專屬化解與改善三步驟】
-（針對這件事與他的星曜特質，給出 3 個具體可立刻執行的扭轉做法。）`;
 
       state.isGenerating = true;
       $('btnRunQA').disabled = true;
       $('btnStopQA').classList.remove('hidden');
-      $('qaModeTag').textContent = '🟢 iPad 本地 GPU 深度推演中...';
-      $('qaResultHeader').textContent = `🔮 本地 AI 現況校準診斷書（${fCtx.selY}流年 × ${pTarget.palace.name}）`;
+      $('qaModeTag').textContent = '🟢 網頁內建 1.5B GPU 推演中...';
+      $('qaResultHeader').textContent = `🔮 本地 1.5B 現況校準診斷書（${fCtx.selY}流年 × ${pTarget.palace.name}）`;
       $('qaOutputArea').textContent = '正在比對您的主觀感受與命盤星曜氣數，進行本機深度診斷...\n\n';
 
       let out = '';
@@ -424,7 +499,7 @@ ${starAnchors}
           out += c.choices[0]?.delta?.content || '';
           $('qaOutputArea').textContent = out;
         }
-        $('qaModeTag').textContent = '✅ 本地 GPU 診斷完成';
+        $('qaModeTag').textContent = '✅ 1.5B 本機診斷完成';
       } catch (e) {
         $('qaOutputArea').textContent += `\n[推演中斷：${e.message}]`;
         $('qaModeTag').textContent = '⚠️ 推演已中斷';
@@ -645,7 +720,7 @@ ${starAnchors}
     async function initLLM() {
       if (state.isModelReady) return;
       if (!navigator.gpu) { $('webgpuWarning').classList.remove('hidden'); $('webgpuWarning').textContent = '⚠️ 此瀏覽器未開啟 WebGPU，請使用新版 iPadOS Safari。'; return; }
-      $('btnDownloadModel').disabled = true; $('btnDownloadModel').textContent = '⏳ 載入本機模型中...';
+      $('btnDownloadModel').disabled = true; $('btnDownloadModel').textContent = '⏳ 載入本機 1.5B 模型中...';
       $('progressContainer').classList.remove('hidden'); $('aiBadge').textContent = '下載快取中...';
       try {
         if (!state.webllmModule) state.webllmModule = await import('https://esm.sh/@mlc-ai/web-llm@0.2.79');
@@ -656,9 +731,9 @@ ${starAnchors}
           },
           chatOpts: { context_window_size: 2048 }
         });
-        state.isModelReady = true; $('aiBadge').textContent = '🟢 本地 GPU 就緒'; $('btnDownloadModel').textContent = '✅ 本地模型已就緒（可離線問事）';
+        state.isModelReady = true; $('aiBadge').textContent = '🟢 1.5B GPU 就緒'; $('btnDownloadModel').textContent = '✅ 1.5B 本機模型已就緒';
       } catch (e) {
-        $('btnDownloadModel').disabled = false; $('btnDownloadModel').textContent = '🔄 重新下載模型'; $('aiBadge').textContent = '🔴 載入失敗';
+        $('btnDownloadModel').disabled = false; $('btnDownloadModel').textContent = '🔄 重新下載 1.5B 模型'; $('aiBadge').textContent = '🔴 載入失敗';
         $('webgpuWarning').classList.remove('hidden'); $('webgpuWarning').textContent = `初始化錯誤：${e.message}`;
       }
     }
@@ -676,6 +751,7 @@ ${starAnchors}
 
     $('btnArrange').addEventListener('click', arrangeChart);
     $('btnDownloadModel').addEventListener('click', initLLM);
+    $('btnCopyPrompt').addEventListener('click', copyFullPromptFor7B);
     $('btnRunQA').addEventListener('click', runPersonalizedQA);
     $('btnStopQA').addEventListener('click', () => { state.isGenerating = false; state.engine?.interruptGenerate?.(); });
 
