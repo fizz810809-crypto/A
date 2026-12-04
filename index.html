@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>紫微斗數全書 · 百年大運流年與本地 AI 解析</title>
+  <title>紫微斗數全書 · 個人化問答校準與百年大運流年</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { background:#090d16; color:#e2e8f0; font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif; -webkit-tap-highlight-color:transparent; }
-    .ziwei-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(106px,1fr)); gap:5px; }
+    .ziwei-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(104px,1fr)); gap:5px; }
     .grid-pos-3{grid-column:1;grid-row:1} .grid-pos-4{grid-column:2;grid-row:1} .grid-pos-5{grid-column:3;grid-row:1} .grid-pos-6{grid-column:4;grid-row:1}
     .grid-pos-2{grid-column:1;grid-row:2} .grid-pos-7{grid-column:4;grid-row:2} .grid-pos-1{grid-column:1;grid-row:3} .grid-pos-8{grid-column:4;grid-row:3}
     .grid-pos-0{grid-column:1;grid-row:4} .grid-pos-11{grid-column:2;grid-row:4} .grid-pos-10{grid-column:3;grid-row:4} .grid-pos-9{grid-column:4;grid-row:4}
@@ -26,10 +26,10 @@
         <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 font-bold text-lg">紫</div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base font-bold text-amber-200">紫微斗數全書 · 完整命盤詳批</h1>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">百年大運流年版</span>
+            <h1 class="text-sm sm:text-base font-bold text-amber-200">紫微斗數全書 · 命理現況校準與詳批</h1>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">個人化問答＋百年流年</span>
           </div>
-          <p class="text-[11px] text-slate-400">先天十二宮大綱 ＋ 100年流年大限選單 ＋ iPad 本地 GPU 推演</p>
+          <p class="text-[11px] text-slate-400">事主現況校準問答 ＋ 100年流年大限 ＋ iPad 本地 GPU 算力</p>
         </div>
       </div>
 
@@ -57,7 +57,8 @@
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 space-y-6">
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 space-y-5">
+    <!-- 第一區：十二宮命盤 ＋ 本地 GPU 引擎狀態 -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <section class="lg:col-span-7 bg-slate-900/80 border border-slate-800 rounded-2xl p-3 sm:p-4">
         <div class="flex items-center justify-between mb-2 text-xs text-slate-400">
@@ -82,7 +83,7 @@
       </section>
 
       <section class="lg:col-span-5 flex flex-col gap-4">
-        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-2.5">
           <div class="flex items-center justify-between">
             <h2 class="text-sm font-bold text-amber-200">📊 先天六大命格能量指數</h2>
             <span class="text-[11px] text-slate-400">依三方四正星曜精算</span>
@@ -93,11 +94,11 @@
         <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-2.5 flex-1 flex flex-col justify-between">
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <h2 class="text-sm font-bold text-slate-100">🧠 iPad 本地 GPU 深度推演引擎</h2>
+              <h2 class="text-sm font-bold text-slate-100">🧠 iPad 本地 GPU 算力引擎</h2>
               <span id="aiBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">未載入模型</span>
             </div>
             <p class="text-[11px] text-slate-400 leading-relaxed">
-              下方報告書已自動生成（含 100 年流年與大限選單）。若想針對特定宮位或流年做個人化追問，可下載本機模型（<code class="text-amber-300">Qwen2.5-1.5B</code>）。
+              下載一次輕量模型（<code class="text-amber-300">Qwen2.5-1.5B</code>）至 iPad 本機快取後，下方的「個人化問答校準」即可在完全離線狀態下為您深度剖析局勢。
             </p>
             <div id="webgpuWarning" class="hidden text-xs text-rose-300 bg-rose-950/60 border border-rose-500/40 rounded-lg p-2"></div>
             <div id="progressContainer" class="hidden space-y-1">
@@ -111,25 +112,88 @@
             </div>
           </div>
 
-          <div class="space-y-2 pt-1">
-            <input id="customQuestion" type="text" placeholder="選填：輸入想問的具體問題（例如：2027年適合轉職或買房嗎？）" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400" />
-            <div class="grid grid-cols-2 gap-2">
-              <button id="btnDownloadModel" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-semibold text-amber-200 border border-amber-400/30 transition">⬇️ 下載本地 AI 模型</button>
-              <button id="btnInterpret" type="button" disabled class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:pointer-events-none active:scale-95 text-xs font-bold text-slate-950 transition">🔮 AI 推演選中宮位</button>
-            </div>
-          </div>
+          <button id="btnDownloadModel" type="button" class="w-full px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-semibold text-amber-200 border border-amber-400/30 transition">
+            ⬇️ 下載 iPad 本地 AI 模型（約 950MB，僅需一次）
+          </button>
         </div>
       </section>
     </div>
 
-    <section id="aiResultSection" class="hidden bg-slate-900 border border-amber-500/40 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-        <h2 id="aiResultTitle" class="text-sm sm:text-base font-bold text-amber-300">🔮 本地 AI 大師深度推演</h2>
-        <button id="btnStopAI" type="button" class="hidden text-xs px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40">停止生成</button>
+    <!-- 第二區：【新增】個人化問答解盤：事主現況校準與化解改善 -->
+    <section id="sec-qa" class="bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/20 border border-amber-500/40 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">互動式命理診斷</span>
+            <h2 class="text-base sm:text-lg font-bold text-amber-200">🧭 個人化問答解盤：現況校準、盲點戳破與化解之道</h2>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">輸入您目前碰到的事件與內心感受，系統將比對您的「本命星曜＋大限＋流年四化」，判斷您是否誤判了當前局勢並給出改善策略。</p>
+        </div>
+        <div class="flex items-center gap-1.5 text-xs bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5">
+          <span class="text-slate-400">論斷基準年：</span>
+          <span id="qaTargetYearBadge" class="font-bold text-amber-300">2026年</span>
+        </div>
       </div>
-      <div id="aiOutputBox" class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- 左側輸入表單 -->
+        <div class="lg:col-span-6 space-y-3">
+          <div class="space-y-1">
+            <label for="qaTopic" class="text-xs font-semibold text-slate-200">1. 請問您想針對哪個領域問事？</label>
+            <select id="qaTopic" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-amber-400">
+              <option value="auto">🔮 綜合全盤（自動結合命宮、當前大限與流年宮位）</option>
+              <option value="官祿宮">💼 事業工作（轉職、升遷、創業、職場人際與瓶頸）</option>
+              <option value="財帛宮">💰 財運投資（理財決策、合夥投資、破財與守財）</option>
+              <option value="夫妻宮">❤️ 感情婚姻（單身脫單、冷戰磨合、伴侶關係抉擇）</option>
+              <option value="遷移宮">✈️ 變動外出（搬家、出國發展、貴人運與外部環境）</option>
+              <option value="福德宮">🧘 身心情緒（內耗焦慮、人生方向迷惘、壓力排解）</option>
+            </select>
+          </div>
+
+          <div class="space-y-1">
+            <label for="qaEvent" class="text-xs font-semibold text-slate-200">2. 您目前實際碰到了什麼事情？</label>
+            <textarea id="qaEvent" rows="2" placeholder="例如：最近公司組織調整，主管想把我調去沒接觸過的新部門；或是跟朋友想合夥一筆資金..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="qaPerception" class="text-xs font-semibold text-slate-200">3. 您自己認為現在是什麼樣的狀態？（可點選標籤或自行補充）</label>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="qa-preset text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-slate-300 hover:text-amber-200 border border-slate-700 transition">覺得自己現在很倒楣、處處受阻</button>
+              <button type="button" class="qa-preset text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-slate-300 hover:text-amber-200 border border-slate-700 transition">覺得現在運勢很順、想大膽衝一波</button>
+              <button type="button" class="qa-preset text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-slate-300 hover:text-amber-200 border border-slate-700 transition">卡在原地進退兩難、怕選錯後悔</button>
+              <button type="button" class="qa-preset text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-slate-300 hover:text-amber-200 border border-slate-700 transition">覺得自己付出很多卻沒被看見</button>
+            </div>
+            <textarea id="qaPerception" rows="2" placeholder="描述您的主觀感受或判斷（例如：我覺得這是職場小人在針對我，想直接提離職...）" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button id="btnRunQA" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 active:scale-95 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg">
+              ⚖️ 開始校準現況並給出化解建議
+            </button>
+            <button id="btnStopQA" type="button" class="hidden px-3 py-2.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-semibold">
+              停止
+            </button>
+          </div>
+        </div>
+
+        <!-- 右側診斷與校準結果區 -->
+        <div class="lg:col-span-6 flex flex-col">
+          <div class="flex-1 bg-slate-950/90 border border-slate-800 rounded-xl p-4 flex flex-col justify-between space-y-3 min-h-[260px]">
+            <div class="flex items-center justify-between border-b border-slate-800/90 pb-2">
+              <span id="qaResultHeader" class="text-xs font-bold text-amber-300">📋 命理現況校準診斷書</span>
+              <span id="qaModeTag" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">等待輸入問事內容</span>
+            </div>
+            <div id="qaOutputArea" class="flex-1 text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-wrap overflow-y-auto space-y-2.5">
+請在左側填寫「您碰到的事情」與「您認為自己現在的狀態」，點擊【開始校準現況並給出化解建議】：
+
+• 若尚未下載本地 AI 模型：系統會立即透過「本地命理規則引擎」比對您的星曜與流年四化，分析您是否誤判局勢並提供化解方向。
+• 若已載入 iPad 本地 GPU 模型：將啟動本地大模型為您進行一對一深度脈絡剖析與改善方案規劃。</div>
+          </div>
+        </div>
+      </div>
     </section>
 
+    <!-- 第三區：完整紫微命盤大綱詳批報告書（含 100 年流年與十年大限） -->
     <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
         <div>
@@ -222,6 +286,155 @@
       };
     }
 
+    // 取得指定年份的完整大限與流年上下文
+    function getCurrentFortuneContext() {
+      const ps = state.astrolabe.palaces;
+      const birthY = parseInt($('birthDate').value.split('-')[0], 10) || 1992;
+      const selY = state.targetYear;
+      const age = Math.max(1, selY - birthY + 1);
+      let decIdx = ps.findIndex(p => p.decadal && age >= p.decadal.range[0] && age <= p.decadal.range[1]);
+      if (decIdx < 0) decIdx = ps.findIndex(p => p.name === '命宮');
+      const pDec = getPalaceData(decIdx);
+      const yInfo = getYearInfo(selY);
+      const pYear = getPalaceData(yInfo.izIdx);
+      const yMut = YEARLY_MUTAGEN[yInfo.stem];
+      return { birthY, selY, age, pDec, yInfo, pYear, yMut };
+    }
+
+    // =========================================================================
+    // 【核心新增功能】：事主現況校準與個人化問答引擎（規則引擎＋本地 GPU 雙模式）
+    // =========================================================================
+    async function runPersonalizedQA() {
+      if (!state.astrolabe || state.isGenerating) return;
+
+      const eventText = $('qaEvent').value.trim();
+      const perceptionText = $('qaPerception').value.trim();
+      const topicVal = $('qaTopic').value;
+
+      if (!eventText && !perceptionText) {
+        $('qaModeTag').textContent = '請先輸入內容';
+        $('qaOutputArea').textContent = '⚠️ 請至少填寫「您目前碰到的事情」或「您自己認為現在的狀態」，再點擊開始校準！';
+        return;
+      }
+
+      const ps = state.astrolabe.palaces;
+      const fCtx = getCurrentFortuneContext();
+      const mingIdx = Math.max(0, ps.findIndex(p => p.name === '命宮'));
+      const pMing = getPalaceData(mingIdx);
+
+      // 決定主要論斷宮位（若選 auto 則取「流年命宮」，若指定宮位則取該宮位）
+      const targetPalaceIdx = topicVal === 'auto'
+        ? fCtx.pYear.palace.index
+        : Math.max(0, ps.findIndex(p => p.name === topicVal));
+      const pTarget = getPalaceData(targetPalaceIdx);
+
+      // 同步在上方命盤高亮顯示該宮位，方便事主對照
+      state.selectedIndex = targetPalaceIdx;
+      renderAstrolabe();
+
+      // 檢查該宮位與流年是否帶有「化忌」或「化祿/化權/化科」以進行認知校準
+      const targetStarNames = pTarget.majorNames;
+      const hasYearlyJiInTarget = targetStarNames.includes(fCtx.yMut.ji);
+      const hasYearlyLuInTarget = targetStarNames.includes(fCtx.yMut.lu) || targetStarNames.includes(fCtx.yMut.quan);
+      const hasNatalJi = pTarget.mutagens.some(s => s.mutagen.includes('忌'));
+
+      // 預設模式：使用本地命理邏輯引擎立即生成結構化診斷書（免下載模型也能看）
+      if (!state.isModelReady || !state.engine) {
+        $('qaModeTag').textContent = '⚡ 本地規則引擎即時診斷（未載入 GPU 模型）';
+        $('qaResultHeader').textContent = `📋 現況校準診斷書（基準年：${fCtx.selY} ${fCtx.yInfo.stem}${fCtx.yInfo.branch}年｜聚焦【${pTarget.palace.name}】）`;
+
+        let calibrationMsg = '';
+        if (hasYearlyJiInTarget || hasNatalJi) {
+          calibrationMsg = `從命盤氣數來看，您的【${pTarget.palace.name}】（主星：${pTarget.majorDisplay}）在 ${fCtx.selY} 年確實受到「化忌」能量牽動。如果您現在覺得「處處受阻、卡關壓力大」，這並非單純運氣差，而是星象正在逼您**「清理過去累積的結構性漏洞」**；反之，若您目前覺得「一切很順想大舉擴張」，則要高度警惕您可能**低估了隱藏風險**，切忌盲目加碼！`;
+        } else if (hasYearlyLuInTarget) {
+          calibrationMsg = `從命盤氣數來看，您的【${pTarget.palace.name}】（主星：${pTarget.majorDisplay}）在 ${fCtx.selY} 年正逢「${fCtx.yMut.lu}化祿 / ${fCtx.yMut.quan}化權」資源挹注！如果您現在覺得「很衰、很焦慮或被針對」，極可能是您**誤判了局勢**——眼前的變動其實是「破舊立新、把舞台讓給您」的轉機，切勿因為一時情緒而自己放棄好牌！`;
+        } else {
+          calibrationMsg = `您的【${pTarget.palace.name}】主星為「${pTarget.majorDisplay}」，搭配 ${fCtx.selY} 年流年命宮落於【${fCtx.pYear.palace.name}】（流年化祿在${fCtx.yMut.lu}、化忌在${fCtx.yMut.ji}）。目前的局勢屬於**「能量轉換過渡期」**：外在環境的變動只是表象，真正決定結果的是您命宮「${pMing.majorDisplay}」的慣性反應模式。`;
+        }
+
+        const starBlindspots = targetStarNames.map(n => STAR_DB[n] ? `• 【${n}星盲點提醒】：${STAR_DB[n].b}\n• 【${n}星專屬化解】：${STAR_DB[n].a}` : '').filter(Boolean).join('\n');
+
+        $('qaOutputArea').textContent =
+`【一、現況校準：您的主觀感受 vs. 命盤真實局勢】
+• 您遇到的事：${eventText || '（未填寫具體事件）'}
+• 您自認的狀態：${perceptionText || '（未填寫主觀感受）'}
+👉 命理校準結論：${calibrationMsg}
+
+【二、星曜盲點與根源剖析】
+${starBlindspots || '• 此宮為空宮，容易受身邊人情緒與環境氛圍影響而產生誤判，先抽離情緒才能看清真相。'}
+• ${fCtx.selY}流年關鍵牽引：今年機會點在「${fCtx.yMut.lu}星」所屬領域，壓力與考驗點在「${fCtx.yMut.ji}星」所屬領域。
+
+【三、具體改善與化解行動建議】
+1. 停止慣性反應：察覺自己是否正陷入「${pMing.majorNames.join('、') || '過度順應環境'}」的慣性盲點（例如急躁決斷或過度腦補）。
+2. 借力破局法：今年流年化科貴人星在「${fCtx.yMut.ke}」，遇到卡關時不要獨自硬扛，主動向具備理性專業背景的長輩或顧問請益。
+3. 💡 提示：若您點擊上方「下載 iPad 本地 AI 模型」，系統還能針對您輸入的這段故事進行更細膩的個人化深度推演！`;
+        return;
+      }
+
+      // 進階模式：已載入 iPad 本地 WebGPU 模型，調用本地算力進行深度情境校準
+      const starAnchors = [...new Set([...pMing.majorNames, ...pTarget.majorNames])]
+        .map(n => STAR_DB[n] ? `• ${n}星：${STAR_DB[n].c} 盲點：${STAR_DB[n].b} 化解：${STAR_DB[n].a}` : '')
+        .filter(Boolean).join('\n');
+
+      const prompt = `你是一位洞察人性且精通台灣紫微斗數的資深命理心理顧問。現在有位事主來找你問事，請根據他的命盤星曜與流年四化，客觀校準他的「主觀認知」是否符合「命盤真實局勢」（全程使用繁體中文，語氣真誠犀利、直接切中要害，約 380 字）：
+
+【事主問事內容】
+• 問事領域：${topicVal === 'auto' ? '綜合全盤運勢' : topicVal}
+• 碰到的事情：${eventText || '未具體說明，請依狀態推演'}
+• 事主自認的狀態：${perceptionText || '未說明'}
+
+【事主命盤客觀數據】
+• 本命命宮：${pMing.majorDisplay}（決定事主的性格慣性與盲點）
+• 相關聚焦宮位【${pTarget.palace.name}】：${pTarget.majorDisplay}（輔星：${pTarget.minorDisplay}）
+• 當前十年大限（${fCtx.pDec.palace.decadal.range[0]}-${fCtx.pDec.palace.decadal.range[1]}歲）：踏入【${fCtx.pDec.palace.name}】（主星：${fCtx.pDec.majorDisplay}）
+• 基準流年 ${fCtx.selY}（${fCtx.yInfo.stem}${fCtx.yInfo.branch}年）：流年命宮在【${fCtx.pYear.palace.name}】，流年四化為「${fCtx.yMut.lu}化祿、${fCtx.yMut.quan}化權、${fCtx.yMut.ke}化科、${fCtx.yMut.ji}化忌」
+
+【相關星曜盲點與化解錨點】
+${starAnchors}
+
+請嚴格按照以下三個標題分段剖析（禁止講空泛套話）：
+一、【局勢校準：你以為的狀態 vs. 命盤真相】
+（直接判斷事主自認的狀態是否「誤判了局勢」——例如把轉機當危機、或把暗藏風險當好運，並說明原因。）
+二、【星曜盲點與事件因果】
+（結合本命與流年四化，點出事主性格上哪個盲點導致他目前感到困擾或卡關。）
+三、【專屬化解與改善三步驟】
+（針對這件事與他的星曜特質，給出 3 個具體可立刻執行的扭轉做法。）`;
+
+      state.isGenerating = true;
+      $('btnRunQA').disabled = true;
+      $('btnStopQA').classList.remove('hidden');
+      $('qaModeTag').textContent = '🟢 iPad 本地 GPU 深度推演中...';
+      $('qaResultHeader').textContent = `🔮 本地 AI 現況校準診斷書（${fCtx.selY}流年 × ${pTarget.palace.name}）`;
+      $('qaOutputArea').textContent = '正在比對您的主觀感受與命盤星曜氣數，進行本機深度診斷...\n\n';
+
+      let out = '';
+      try {
+        const chunks = await state.engine.chat.completions.create({
+          messages: [
+            { role:'system', content:'你是精通台灣紫微斗數與心理洞察的命理顧問，擅長幫事主校準認知盲點並給出務實化解方案，全程繁體中文。' },
+            { role:'user', content:prompt }
+          ],
+          temperature: 0.85,
+          repetition_penalty: 1.15,
+          max_tokens: 750,
+          stream: true
+        });
+        for await (const c of chunks) {
+          if (!state.isGenerating) break;
+          out += c.choices[0]?.delta?.content || '';
+          $('qaOutputArea').textContent = out;
+        }
+        $('qaModeTag').textContent = '✅ 本地 GPU 診斷完成';
+      } catch (e) {
+        $('qaOutputArea').textContent += `\n[推演中斷：${e.message}]`;
+        $('qaModeTag').textContent = '⚠️ 推演已中斷';
+      } finally {
+        state.isGenerating = false;
+        $('btnRunQA').disabled = false;
+        $('btnStopQA').classList.add('hidden');
+      }
+    }
+
     function buildStarCards(info, key) {
       if (!info.majorNames.length) return `<p class="text-xs sm:text-sm text-slate-300">此宮無主星（空宮），可塑性極高，受對宮【${info.opp.name}】牽引甚深，宜借重外部環境與貴人資源。</p>`;
       return info.majorNames.map(n => {
@@ -243,47 +456,35 @@
 
     function updateFortuneDynamic() {
       const box = $('fortuneDynamicContent'); if (!box || !state.astrolabe) return;
-      const ps = state.astrolabe.palaces;
-      const birthY = parseInt($('birthDate').value.split('-')[0], 10) || 1992;
-      const selY = state.targetYear;
-      const age = Math.max(1, selY - birthY + 1);
-
-      let decIdx = ps.findIndex(p => p.decadal && age >= p.decadal.range[0] && age <= p.decadal.range[1]);
-      if (decIdx < 0) decIdx = ps.findIndex(p => p.name === '命宮');
-      const pDec = getPalaceData(decIdx);
-
-      const yInfo = getYearInfo(selY);
-      const pYear = getPalaceData(yInfo.izIdx);
-      const yMut = YEARLY_MUTAGEN[yInfo.stem];
-
-      $('fortuneSubtitle').textContent = `選定西元 ${selY} 年（${yInfo.stem}${yInfo.branch}年・虛歲 ${age} 歲）｜十年大限在【${pDec.palace.name}（${pDec.palace.decadal.range[0]}-${pDec.palace.decadal.range[1]}歲）】｜流年命宮在【${pYear.palace.heavenlyStem}${pYear.palace.earthlyBranch}宮】`;
-      $('btnFocusYearly').dataset.focusIdx = pYear.palace.index;
+      const fCtx = getCurrentFortuneContext();
+      $('qaTargetYearBadge').textContent = `${fCtx.selY}年 (${fCtx.yInfo.stem}${fCtx.yInfo.branch}・${fCtx.age}歲)`;
+      $('fortuneSubtitle').textContent = `選定西元 ${fCtx.selY} 年（${fCtx.yInfo.stem}${fCtx.yInfo.branch}年・虛歲 ${fCtx.age} 歲）｜十年大限在【${fCtx.pDec.palace.name}（${fCtx.pDec.palace.decadal.range[0]}-${fCtx.pDec.palace.decadal.range[1]}歲）】｜流年命宮在【${fCtx.pYear.palace.heavenlyStem}${fCtx.pYear.palace.earthlyBranch}宮】`;
 
       box.innerHTML = `
         <div class="space-y-3">
           <div class="bg-slate-950/90 border border-amber-500/35 rounded-xl p-3.5 space-y-2">
             <div class="flex flex-wrap justify-between gap-2">
-              <span class="text-xs sm:text-sm font-bold text-amber-300">⏳ 該年所處十年大限（${pDec.palace.decadal.range[0]}-${pDec.palace.decadal.range[1]}歲）：踏入本命【${pDec.palace.name}】</span>
-              <span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-200 border border-amber-400/30">主星：${pDec.majorDisplay}</span>
+              <span class="text-xs sm:text-sm font-bold text-amber-300">⏳ 該年所處十年大限（${fCtx.pDec.palace.decadal.range[0]}-${fCtx.pDec.palace.decadal.range[1]}歲）：踏入本命【${fCtx.pDec.palace.name}】</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-200 border border-amber-400/30">主星：${fCtx.pDec.majorDisplay}</span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-200">此十年人生重心圍繞在「<strong>${pDec.palace.name}</strong>」領域（輔星：${pDec.minorDisplay}）：</p>
-            ${buildStarCards(pDec, 'c')}
+            <p class="text-xs sm:text-sm text-slate-200">此十年人生重心圍繞在「<strong>${fCtx.pDec.palace.name}</strong>」領域（輔星：${fCtx.pDec.minorDisplay}）：</p>
+            ${buildStarCards(fCtx.pDec, 'c')}
           </div>
 
           <div class="bg-slate-950/90 border border-sky-500/35 rounded-xl p-3.5 space-y-2.5">
             <div class="flex flex-wrap justify-between gap-2">
-              <span class="text-xs sm:text-sm font-bold text-sky-300">📅 ${selY}（${yInfo.stem}${yInfo.branch}年・${age}歲）流年命宮：本命【${pYear.palace.name}】</span>
-              <span class="text-[11px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-200 border border-sky-400/30">主星：${pYear.majorDisplay}</span>
+              <span class="text-xs sm:text-sm font-bold text-sky-300">📅 ${fCtx.selY}（${fCtx.yInfo.stem}${fCtx.yInfo.branch}年・${fCtx.age}歲）流年命宮：本命【${fCtx.pYear.palace.name}】</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-200 border border-sky-400/30">主星：${fCtx.pYear.majorDisplay}</span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-200">${selY} 年外在環境變動主要牽動本命「<strong>${pYear.palace.name}</strong>」事務：</p>
-            ${buildStarCards(pYear, 'c')}
+            <p class="text-xs sm:text-sm text-slate-200">${fCtx.selY} 年外在環境變動主要牽動本命「<strong>${fCtx.pYear.palace.name}</strong>」事務：</p>
+            ${buildStarCards(fCtx.pYear, 'c')}
             <div class="bg-slate-900/90 border border-indigo-500/30 rounded-xl p-3 space-y-1.5">
-              <div class="text-xs font-bold text-indigo-300">✨ ${selY}（${yInfo.stem}干）年度流年四化氣數：</div>
+              <div class="text-xs font-bold text-indigo-300">✨ ${fCtx.selY}（${fCtx.yInfo.stem}干）年度流年四化氣數：</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                <div class="bg-slate-950 px-2.5 py-1.5 rounded-lg border border-emerald-500/20"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold mutagen-lu mr-1.5">流年化祿</span><strong>${yMut.lu}</strong>（年度機會與財氣）</div>
-                <div class="bg-slate-950 px-2.5 py-1.5 rounded-lg border border-amber-500/20"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold mutagen-quan mr-1.5">流年化權</span><strong>${yMut.quan}</strong>（年度掌權與突破）</div>
-                <div class="bg-slate-950 px-2.5 py-1.5 rounded-lg border border-sky-500/20"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold mutagen-ke mr-1.5">流年化科</span><strong>${yMut.ke}</strong>（年度貴人與聲譽）</div>
-                <div class="bg-slate-950 px-2.5 py-1.5 rounded-lg border border-rose-500/20"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold mutagen-ji mr-1.5">流年化忌</span><strong>${yMut.ji}</strong>（年度壓力與防範）</div>
+                <div class="bg-slate-950 px-2.5 py-1.5 rounded-lg border border-emerald-500/20"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold mutagen-lu mr-1.5">流年化祿</span><strong>${fCtx.yMut.lu}</strong>（年度機會與財氣）</div>
+                <div class="bg-slate-950 px-2.5 py-1.5 rounded-lg border border-amber-500/20"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold mutagen-quan mr-1.5">流年化權</span><strong>${fCtx.yMut.quan}</strong>（年度掌權與突破）</div>
+                <div class="bg-slate-950 px-2.5 py-1.5 rounded-lg border border-sky-500/20"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold mutagen-ke mr-1.5">流年化科</span><strong>${fCtx.yMut.ke}</strong>（年度貴人與聲譽）</div>
+                <div class="bg-slate-950 px-2.5 py-1.5 rounded-lg border border-rose-500/20"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold mutagen-ji mr-1.5">流年化忌</span><strong>${fCtx.yMut.ji}</strong>（年度壓力與防範）</div>
               </div>
             </div>
           </div>
@@ -330,10 +531,7 @@
             </div>
           </div>
           <div class="space-y-1.5">
-            <div class="text-[11px] text-slate-400 flex justify-between">
-              <span>🧭 一生十年大運分布（點擊跳轉該十年）：</span>
-              <button id="btnFocusYearly" type="button" data-focus-idx="0" class="btn-focus-palace text-sky-300 hover:underline">🎯 在命盤定位並用 AI 追問</button>
-            </div>
+            <div class="text-[11px] text-slate-400">🧭 一生十年大運分布（點擊快速跳轉該十年）：</div>
             <div class="flex items-center gap-1.5 overflow-x-auto pb-1">${decBtns}</div>
           </div>
           <p id="fortuneSubtitle" class="text-xs text-amber-200/90 font-medium"></p>
@@ -341,11 +539,11 @@
         </article>`;
 
       const secs = [
-        { id:'sec-personality', b:'先天命格 01', t:'你的本命個性與天賦（命宮詳批）', idx:pMing.palace.index, sub:`命宮【${pMing.palace.heavenlyStem}${pMing.palace.earthlyBranch}宮】｜主星：${pMing.majorDisplay}｜輔星：${pMing.minorDisplay}`, body:buildStarCards(pMing,'c')+buildMutagenBox(pMing), adv:pMing.majorNames.map(n=>STAR_DB[n]?.a).join(' ')||'善用環境資源借力使力。' },
-        { id:'sec-love', b:'先天命格 02', t:'你的本命姻緣與感情模式（夫妻宮詳批）', idx:pFuqi.palace.index, sub:`夫妻宮【${pFuqi.palace.heavenlyStem}${pFuqi.palace.earthlyBranch}宮】｜主星：${pFuqi.majorDisplay}｜輔星：${pFuqi.minorDisplay}`, body:buildStarCards(pFuqi,'l')+buildMutagenBox(pFuqi), adv:'理解夫妻宮星曜期待，能大幅減少對伴侶的過度投射與磨合。' },
-        { id:'sec-career', b:'先天命格 03', t:'你的事業發展與天職方向（官祿宮詳批）', idx:pGuan.palace.index, sub:`官祿宮【${pGuan.palace.heavenlyStem}${pGuan.palace.earthlyBranch}宮】｜主星：${pGuan.majorDisplay}｜輔星：${pGuan.minorDisplay}`, body:buildStarCards(pGuan,'w')+buildMutagenBox(pGuan), adv:'順應官祿宮星曜的作業節奏選擇跑道，發揮最高不可替代性。' },
-        { id:'sec-wealth', b:'先天命格 04', t:'你的先天財氣與理財策略（財帛宮詳批）', idx:pCai.palace.index, sub:`財帛宮【${pCai.palace.heavenlyStem}${pCai.palace.earthlyBranch}宮】｜主星：${pCai.majorDisplay}｜輔星：${pCai.minorDisplay}`, body:buildStarCards(pCai,'m')+buildMutagenBox(pCai), adv:`結合田宅宮財庫（主星：${pTian.majorDisplay}），賺錢後的資產配置與守財同樣關鍵。` },
-        { id:'sec-relations', b:'先天命格 05', t:'外出貴人、人際與家庭緣分（遷移・交友・子女・福德）', idx:pQian.palace.index, sub:`遷移（${pQian.majorDisplay}）｜交友（${pJiao.majorDisplay}）｜福德（${pFude.majorDisplay}）`, body:`<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+        { id:'sec-personality', b:'先天命格 01', t:'你的本命個性與天賦（命宮詳批）', topic:'auto', sub:`命宮【${pMing.palace.heavenlyStem}${pMing.palace.earthlyBranch}宮】｜主星：${pMing.majorDisplay}｜輔星：${pMing.minorDisplay}`, body:buildStarCards(pMing,'c')+buildMutagenBox(pMing), adv:pMing.majorNames.map(n=>STAR_DB[n]?.a).join(' ')||'善用環境資源借力使力。' },
+        { id:'sec-love', b:'先天命格 02', t:'你的本命姻緣與感情模式（夫妻宮詳批）', topic:'夫妻宮', sub:`夫妻宮【${pFuqi.palace.heavenlyStem}${pFuqi.palace.earthlyBranch}宮】｜主星：${pFuqi.majorDisplay}｜輔星：${pFuqi.minorDisplay}`, body:buildStarCards(pFuqi,'l')+buildMutagenBox(pFuqi), adv:'理解夫妻宮星曜期待，能大幅減少對伴侶的過度投射與磨合。' },
+        { id:'sec-career', b:'先天命格 03', t:'你的事業發展與天職方向（官祿宮詳批）', topic:'官祿宮', sub:`官祿宮【${pGuan.palace.heavenlyStem}${pGuan.palace.earthlyBranch}宮】｜主星：${pGuan.majorDisplay}｜輔星：${pGuan.minorDisplay}`, body:buildStarCards(pGuan,'w')+buildMutagenBox(pGuan), adv:'順應官祿宮星曜的作業節奏選擇跑道，發揮最高不可替代性。' },
+        { id:'sec-wealth', b:'先天命格 04', t:'你的先天財氣與理財策略（財帛宮詳批）', topic:'財帛宮', sub:`財帛宮【${pCai.palace.heavenlyStem}${pCai.palace.earthlyBranch}宮】｜主星：${pCai.majorDisplay}｜輔星：${pCai.minorDisplay}`, body:buildStarCards(pCai,'m')+buildMutagenBox(pCai), adv:`結合田宅宮財庫（主星：${pTian.majorDisplay}），賺錢後的資產配置與守財同樣關鍵。` },
+        { id:'sec-relations', b:'先天命格 05', t:'外出貴人、人際與家庭緣分（遷移・交友・子女・福德）', topic:'遷移宮', sub:`遷移（${pQian.majorDisplay}）｜交友（${pJiao.majorDisplay}）｜福德（${pFude.majorDisplay}）`, body:`<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
           <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3"><div class="font-bold text-sky-300 mb-1">✈️ 遷移宮（外出與貴人）：${pQian.majorDisplay}</div><p class="text-slate-300">${pQian.majorNames.map(n=>STAR_DB[n]?.c).join(' ')||'出外適應力強，易受環境帶動開創新局。'}</p></div>
           <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3"><div class="font-bold text-sky-300 mb-1">🤝 交友宮（人脈與部屬）：${pJiao.majorDisplay}</div><p class="text-slate-300">${pJiao.majorNames.map(n=>STAR_DB[n]?.s).join(' ')||'交友重質不重量，宜結交務實良友。'}</p></div>
           <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3"><div class="font-bold text-emerald-300 mb-1">🧘 福德宮（精神與福氣）：${pFude.majorDisplay}</div><p class="text-slate-300">${pFude.majorNames.map(n=>STAR_DB[n]?.a).join(' ')||'內心平和知足，懂得在忙碌中尋找樂趣。'}</p></div>
@@ -361,7 +559,7 @@
               <h3 class="text-base sm:text-lg font-bold text-slate-100">${s.t}</h3>
               <p class="text-xs text-amber-200/80 mt-0.5">${s.sub}</p>
             </div>
-            <button type="button" data-focus-idx="${s.idx}" class="btn-focus-palace text-xs px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/30">🎯 在命盤定位並用 AI 追問</button>
+            <button type="button" data-qa-topic="${s.topic}" class="btn-goto-qa text-xs px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30">🧭 針對此領域問事校準</button>
           </div>
           <div class="space-y-2.5">${s.body}</div>
           <div class="bg-emerald-950/20 border border-emerald-500/25 rounded-xl p-3 text-xs sm:text-sm text-emerald-200/90"><span class="font-bold text-emerald-300">💡 大師造命提醒：</span>${s.adv}</div>
@@ -378,10 +576,10 @@
         state.targetYear = Math.min(Math.max(parseInt(b.dataset.jumpYear, 10), birthY), birthY + 99);
         sel.value = state.targetYear; updateFortuneDynamic();
       }));
-      document.querySelectorAll('.btn-focus-palace').forEach(b => b.addEventListener('click', () => {
-        state.selectedIndex = parseInt(b.dataset.focusIdx, 10); renderAstrolabe();
-        window.scrollTo({ top:0, behavior:'smooth' });
-        if (state.isModelReady) runAI(); else $('customQuestion').focus();
+      document.querySelectorAll('.btn-goto-qa').forEach(b => b.addEventListener('click', () => {
+        $('qaTopic').value = b.dataset.qaTopic;
+        $('sec-qa').scrollIntoView({ behavior:'smooth', block:'start' });
+        $('qaEvent').focus();
       }));
     }
 
@@ -447,7 +645,7 @@
     async function initLLM() {
       if (state.isModelReady) return;
       if (!navigator.gpu) { $('webgpuWarning').classList.remove('hidden'); $('webgpuWarning').textContent = '⚠️ 此瀏覽器未開啟 WebGPU，請使用新版 iPadOS Safari。'; return; }
-      $('btnDownloadModel').disabled = true; $('btnDownloadModel').textContent = '⏳ 載入引擎中...';
+      $('btnDownloadModel').disabled = true; $('btnDownloadModel').textContent = '⏳ 載入本機模型中...';
       $('progressContainer').classList.remove('hidden'); $('aiBadge').textContent = '下載快取中...';
       try {
         if (!state.webllmModule) state.webllmModule = await import('https://esm.sh/@mlc-ai/web-llm@0.2.79');
@@ -458,47 +656,11 @@
           },
           chatOpts: { context_window_size: 2048 }
         });
-        state.isModelReady = true; $('aiBadge').textContent = '🟢 本地 GPU 就緒'; $('btnDownloadModel').textContent = '✅ 模型已就緒'; $('btnInterpret').disabled = false;
+        state.isModelReady = true; $('aiBadge').textContent = '🟢 本地 GPU 就緒'; $('btnDownloadModel').textContent = '✅ 本地模型已就緒（可離線問事）';
       } catch (e) {
-        $('btnDownloadModel').disabled = false; $('btnDownloadModel').textContent = '🔄 重新下載'; $('aiBadge').textContent = '🔴 載入失敗';
+        $('btnDownloadModel').disabled = false; $('btnDownloadModel').textContent = '🔄 重新下載模型'; $('aiBadge').textContent = '🔴 載入失敗';
         $('webgpuWarning').classList.remove('hidden'); $('webgpuWarning').textContent = `初始化錯誤：${e.message}`;
       }
-    }
-
-    async function runAI() {
-      if (!state.isModelReady || !state.engine || !state.astrolabe || state.isGenerating) return;
-      const sf = getSanFang(state.selectedIndex);
-      const sInfo = getPalaceData(sf.self), oInfo = getPalaceData(sf.opp), t1 = getPalaceData(sf.t1), t2 = getPalaceData(sf.t2);
-      const yi = getYearInfo(state.targetYear), ym = YEARLY_MUTAGEN[yi.stem];
-      const anchor = sInfo.majorNames.map(n => STAR_DB[n] ? `• ${n}星：${STAR_DB[n].c} 盲點：${STAR_DB[n].b}` : '').join('\n');
-      const uq = $('customQuestion').value.trim();
-
-      const prompt = `你是台灣資深紫微斗數命理師，請嚴格根據以下星曜錨點與流年四化，用繁體中文給出犀利具體的個人化推演（約300字，禁講空泛套話）：
-【目標宮位】：${sInfo.palace.name}（${sInfo.palace.heavenlyStem}${sInfo.palace.earthlyBranch}宮）｜本宮：${sInfo.majorDisplay}（輔星：${sInfo.minorDisplay}）
-• 對宮【${oInfo.palace.name}】：${oInfo.majorDisplay}｜三合：${t1.majorDisplay}、${t2.majorDisplay}
-• 選定流年：${state.targetYear}年（${yi.stem}${yi.branch}，流年四化：${ym.lu}祿、${ym.quan}權、${ym.ke}科、${ym.ji}忌）
-【星曜錨點】：\n${anchor || '空宮借對宮星曜，環境適應力強。'}
-${uq ? `【命主提問】：${uq}` : '【命主提問】：請結合上述流年四化剖析此宮位帶來的機遇與風險。'}
-請分兩點回答：1.【星曜與流年化學反應】 2.【具體行動與避坑建議】。`;
-
-      state.isGenerating = true; $('btnInterpret').disabled = true; $('btnStopAI').classList.remove('hidden');
-      $('aiResultSection').classList.remove('hidden'); $('aiResultTitle').textContent = `🔮 本地 AI 大師針對【${sInfo.palace.name} × ${state.targetYear}流年】深度推演`;
-      $('aiOutputBox').textContent = '正在本機推演星曜與流年氣數...\n\n';
-      $('aiResultSection').scrollIntoView({ behavior:'smooth', block:'nearest' });
-
-      let out = '';
-      try {
-        const chunks = await state.engine.chat.completions.create({
-          messages: [{ role:'system', content:'你是精通台灣紫微斗數的命理專家，說話直接精準，全程使用繁體中文。' }, { role:'user', content:prompt }],
-          temperature: 0.85, repetition_penalty: 1.15, max_tokens: 650, stream: true
-        });
-        for await (const c of chunks) {
-          if (!state.isGenerating) break;
-          out += c.choices[0]?.delta?.content || '';
-          $('aiOutputBox').textContent = out;
-        }
-      } catch (e) { $('aiOutputBox').textContent += `\n[中斷：${e.message}]`; }
-      finally { state.isGenerating = false; $('btnInterpret').disabled = false; $('btnStopAI').classList.add('hidden'); }
     }
 
     document.querySelectorAll('.gender-btn').forEach(b => b.addEventListener('click', () => {
@@ -506,10 +668,16 @@ ${uq ? `【命主提問】：${uq}` : '【命主提問】：請結合上述流�
       document.querySelectorAll('.gender-btn').forEach(x => x.className = x.dataset.gender===state.gender ? 'gender-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-500/25 text-amber-200 border border-amber-400/40' : 'gender-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-400');
       arrangeChart();
     }));
+
+    document.querySelectorAll('.qa-preset').forEach(btn => btn.addEventListener('click', () => {
+      const cur = $('qaPerception').value.trim();
+      $('qaPerception').value = cur ? `${cur}；${btn.textContent}` : btn.textContent;
+    }));
+
     $('btnArrange').addEventListener('click', arrangeChart);
     $('btnDownloadModel').addEventListener('click', initLLM);
-    $('btnInterpret').addEventListener('click', runAI);
-    $('btnStopAI').addEventListener('click', () => { state.isGenerating = false; state.engine?.interruptGenerate?.(); });
+    $('btnRunQA').addEventListener('click', runPersonalizedQA);
+    $('btnStopQA').addEventListener('click', () => { state.isGenerating = false; state.engine?.interruptGenerate?.(); });
 
     arrangeChart();
   </script>
