@@ -4,69 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>紫微斗數全書 · 百年大運流年與本地 AI 解析</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body {
-      background-color: #090d16;
-      color: #e2e8f0;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .ziwei-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-template-rows: repeat(4, minmax(108px, 1fr));
-      gap: 5px;
-    }
-    .grid-pos-3  { grid-column: 1; grid-row: 1; }
-    .grid-pos-4  { grid-column: 2; grid-row: 1; }
-    .grid-pos-5  { grid-column: 3; grid-row: 1; }
-    .grid-pos-6  { grid-column: 4; grid-row: 1; }
-    .grid-pos-2  { grid-column: 1; grid-row: 2; }
-    .grid-pos-7  { grid-column: 4; grid-row: 2; }
-    .grid-pos-1  { grid-column: 1; grid-row: 3; }
-    .grid-pos-8  { grid-column: 4; grid-row: 3; }
-    .grid-pos-0  { grid-column: 1; grid-row: 4; }
-    .grid-pos-11 { grid-column: 2; grid-row: 4; }
-    .grid-pos-10 { grid-column: 3; grid-row: 4; }
-    .grid-pos-9  { grid-column: 4; grid-row: 4; }
-    .center-palace {
-      grid-column: 2 / span 2;
-      grid-row: 2 / span 2;
-    }
-    .palace-cell {
-      background: linear-gradient(145deg, #131b2e, #0e1524);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      transition: all 0.2s ease;
-    }
-    .palace-selected {
-      border: 1.5px solid #f59e0b !important;
-      background: linear-gradient(145deg, #2b2112, #1a1510) !important;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.25);
-    }
-    .palace-sanfang {
-      border: 1px solid rgba(56, 189, 248, 0.5) !important;
-      background: linear-gradient(145deg, #102236, #0d1826) !important;
-    }
-    .mutagen-lu   { background-color: #059669; color: #fff; }
-    .mutagen-quan { background-color: #d97706; color: #fff; }
-    .mutagen-ke   { background-color: #2563eb; color: #fff; }
-    .mutagen-ji   { background-color: #e11d48; color: #fff; }
+    body { background:#090d16; color:#e2e8f0; font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif; -webkit-tap-highlight-color:transparent; }
+    .ziwei-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(106px,1fr)); gap:5px; }
+    .grid-pos-3{grid-column:1;grid-row:1} .grid-pos-4{grid-column:2;grid-row:1} .grid-pos-5{grid-column:3;grid-row:1} .grid-pos-6{grid-column:4;grid-row:1}
+    .grid-pos-2{grid-column:1;grid-row:2} .grid-pos-7{grid-column:4;grid-row:2} .grid-pos-1{grid-column:1;grid-row:3} .grid-pos-8{grid-column:4;grid-row:3}
+    .grid-pos-0{grid-column:1;grid-row:4} .grid-pos-11{grid-column:2;grid-row:4} .grid-pos-10{grid-column:3;grid-row:4} .grid-pos-9{grid-column:4;grid-row:4}
+    .center-palace { grid-column:2/span 2; grid-row:2/span 2; }
+    .palace-cell { background:linear-gradient(145deg,#131b2e,#0e1524); border:1px solid rgba(148,163,184,.18); transition:all .2s; }
+    .palace-selected { border:1.5px solid #f59e0b!important; background:linear-gradient(145deg,#2b2112,#1a1510)!important; box-shadow:0 0 14px rgba(245,158,11,.25); }
+    .palace-sanfang { border:1px solid rgba(56,189,248,.5)!important; background:linear-gradient(145deg,#102236,#0d1826)!important; }
+    .mutagen-lu{background:#059669;color:#fff} .mutagen-quan{background:#d97706;color:#fff} .mutagen-ke{background:#2563eb;color:#fff} .mutagen-ji{background:#e11d48;color:#fff}
   </style>
 </head>
 <body class="min-h-screen pb-12">
-  <!-- 頂部導覽與生辰輸入 -->
-  <header class="sticky top-0 z-30 bg-slate-950/95 backdrop-blur border-b border-slate-800/90 px-3 sm:px-6 py-3 shadow-xl">
+  <header class="sticky top-0 z-30 bg-slate-950/95 backdrop-blur border-b border-slate-800 px-3 sm:px-6 py-3 shadow-xl">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500/30 to-amber-700/20 border border-amber-400/40 flex items-center justify-center text-amber-300 font-bold text-lg">
-          紫
-        </div>
+        <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 font-bold text-lg">紫</div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base font-bold text-amber-200 tracking-wide">紫微斗數全書 · 完整命盤詳批</h1>
+            <h1 class="text-sm sm:text-base font-bold text-amber-200">紫微斗數全書 · 完整命盤詳批</h1>
             <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">百年大運流年版</span>
           </div>
           <p class="text-[11px] text-slate-400">先天十二宮大綱 ＋ 100年流年大限選單 ＋ iPad 本地 GPU 推演</p>
@@ -78,7 +38,74 @@
           <label for="birthDate" class="text-xs text-slate-400">國曆</label>
           <input id="birthDate" type="date" value="1992-08-09" class="bg-transparent text-xs sm:text-sm text-slate-100 focus:outline-none" />
         </div>
-
         <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5">
           <label for="birthTime" class="text-xs text-slate-400">時辰</label>
-          <select id="birthTime" class="bg-slate-90
+          <select id="birthTime" class="bg-slate-900 text-xs sm:text-sm text-slate-100 focus:outline-none">
+            <option value="0">早子 (00-01)</option><option value="1">丑時 (01-03)</option><option value="2">寅時 (03-05)</option>
+            <option value="3">卯時 (05-07)</option><option value="4">辰時 (07-09)</option><option value="5">巳時 (09-11)</option>
+            <option value="6" selected>午時 (11-13)</option><option value="7">未時 (13-15)</option><option value="8">申時 (15-17)</option>
+            <option value="9">酉時 (17-19)</option><option value="10">戌時 (19-21)</option><option value="11">亥時 (21-23)</option>
+            <option value="12">晚子 (23-24)</option>
+          </select>
+        </div>
+        <div class="flex bg-slate-900 border border-slate-700 rounded-xl p-0.5">
+          <button type="button" data-gender="男" class="gender-btn px-2.5 py-1 rounded-lg text-xs font-medium transition bg-amber-500/25 text-amber-200 border border-amber-400/40">乾造(男)</button>
+          <button type="button" data-gender="女" class="gender-btn px-2.5 py-1 rounded-lg text-xs font-medium transition text-slate-400">坤造(女)</button>
+        </div>
+        <button id="btnArrange" type="button" class="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-bold text-xs sm:text-sm transition">立即排盤</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 space-y-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <section class="lg:col-span-7 bg-slate-900/80 border border-slate-800 rounded-2xl p-3 sm:p-4">
+        <div class="flex items-center justify-between mb-2 text-xs text-slate-400">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500/60 border border-amber-400"></span> 選中本宮</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500/40 border border-sky-400"></span> 三方四正</span>
+          </div>
+          <span id="statusText" class="text-amber-300 font-medium">載入排盤中...</span>
+        </div>
+        <div id="astrolabeGrid" class="ziwei-grid">
+          <div class="center-palace bg-slate-950/95 border border-amber-500/25 rounded-xl p-3 flex flex-col justify-between">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+              <span class="text-xs font-bold text-amber-300">先天命盤總綱</span>
+              <span id="fiveElementsTag" class="text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/30">--</span>
+            </div>
+            <div id="centerBasicInfo" class="text-[11px] sm:text-xs text-slate-300 space-y-1 my-auto"></div>
+            <div class="pt-1.5 border-t border-slate-800/80">
+              <div id="sanfangSummary" class="text-[11px] text-sky-300 font-medium truncate">點擊任一宮位檢視三方四正</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lg:col-span-5 flex flex-col gap-4">
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-amber-200">📊 先天六大命格能量指數</h2>
+            <span class="text-[11px] text-slate-400">依三方四正星曜精算</span>
+          </div>
+          <div id="energyBars" class="space-y-2 text-xs"></div>
+        </div>
+
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-2.5 flex-1 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold text-slate-100">🧠 iPad 本地 GPU 深度推演引擎</h2>
+              <span id="aiBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">未載入模型</span>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              下方報告書已自動生成（含 100 年流年與大限選單）。若想針對特定宮位或流年做個人化追問，可下載本機模型（<code class="text-amber-300">Qwen2.5-1.5B</code>）。
+            </p>
+            <div id="webgpuWarning" class="hidden text-xs text-rose-300 bg-rose-950/60 border border-rose-500/40 rounded-lg p-2"></div>
+            <div id="progressContainer" class="hidden space-y-1">
+              <div class="flex justify-between text-[11px] text-slate-300">
+                <span id="progressLabel" class="truncate pr-2">初始化中...</span>
+                <span id="progressPercent" class="font-mono text-amber-300">0%</span>
+              </div>
+              <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                <div id="progressBar" class="bg-amber-400 h-1.5 rounded-full transition-all" style="width:0%"></div>
+              </div>
+            </div>
