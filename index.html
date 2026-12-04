@@ -109,3 +109,409 @@
                 <div id="progressBar" class="bg-amber-400 h-1.5 rounded-full transition-all" style="width:0%"></div>
               </div>
             </div>
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <input id="customQuestion" type="text" placeholder="選填：輸入想問的具體問題（例如：2027年適合轉職或買房嗎？）" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btnDownloadModel" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-semibold text-amber-200 border border-amber-400/30 transition">⬇️ 下載本地 AI 模型</button>
+              <button id="btnInterpret" type="button" disabled class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:pointer-events-none active:scale-95 text-xs font-bold text-slate-950 transition">🔮 AI 推演選中宮位</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="aiResultSection" class="hidden bg-slate-900 border border-amber-500/40 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+        <h2 id="aiResultTitle" class="text-sm sm:text-base font-bold text-amber-300">🔮 本地 AI 大師深度推演</h2>
+        <button id="btnStopAI" type="button" class="hidden text-xs px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40">停止生成</button>
+      </div>
+      <div id="aiOutputBox" class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
+    </section>
+
+    <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-amber-200">📜 完整紫微命盤大綱詳批報告書（全篇免費閱讀）</h2>
+          <p class="text-xs text-slate-400 mt-0.5">涵蓋「百年流年＆十年大限動態查詢」與「先天十二宮玄機詳批」</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <a href="#sec-fortune" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-semibold border border-amber-400/40">⏳ 百年流年＆大限</a>
+          <a href="#sec-personality" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-700">本命個性</a>
+          <a href="#sec-love" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-700">感情姻緣</a>
+          <a href="#sec-career" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-700">事業天職</a>
+          <a href="#sec-wealth" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-700">先天財氣</a>
+          <a href="#sec-relations" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-700">六親貴人</a>
+        </div>
+      </div>
+      <div id="reportContainer" class="space-y-5"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { astro } from 'https://esm.sh/iztro@2.5.0';
+
+    const STAR_DB = {
+      '紫微':{t:'帝王之星・尊貴統御',c:'有強烈自我期許與領導氣質，處事穩重有主見，自尊心極強。',s:'格局宏大、統籌規劃與管理能力強，遇難常有貴人相助。',b:'易因愛面子獨斷獨行，或對伴侶下屬標準過高帶來壓力。',a:'學會授權與傾聽，把領導力轉化為包容力。',w:'適合高階管理、企業主、專案負責人或獨立決策領域。',l:'感情偏主導，欣賞有能力的伴侶，避免把指揮習慣帶回家。',m:'財源多來自正職地位與管理職權，理財穩健不喜短線投機。'},
+      '天機':{t:'智慧之星・靈動善變',c:'思維敏捷反應快，好奇心與分析力強，善於策劃與臨機應變。',s:'學習力與洞察力一流，能看穿問題核心，具軍師幕僚天賦。',b:'思慮過度易神經緊繃失眠，想法多但有時缺乏長期執行定力。',a:'減少無謂內耗與腦補，選定目標後先執行再修正。',w:'適合企劃幕僚、軟體研發、顧問分析、教育培訓與創意設計。',l:'重視精神交流與心靈契合，情緒起伏較快，忌過度猜測伴侶。',m:'靠智慧技術與資訊差生財，流動性高，宜建立自動化理財機制。'},
+      '太陽':{t:'光明之星・博愛熱忱',c:'個性光明磊落、熱情大方樂於助人，責任感與奉獻精神極強。',s:'人脈廣闊感染力強，越在公開舞台越能展現專業魅力。',b:'易過度燃燒自己照亮別人，事必躬親導致身心俱疲。',a:'先照顧好自己能量再助人，學會適度拒絕不合理請託。',w:'適合公關外交、業務拓展、教育傳播、法律政治與品牌行銷。',l:'對伴侶慷慨付出充滿保護欲，但易因忙於外務忽略另一半細節。',m:'先名後利之星，口碑建立後財富自然隨之而來，忌替人作保。'},
+      '武曲':{t:'財帛之星・剛毅果決',c:'剛直堅毅、重承諾、講求效率與實際成果，行動力極強。',s:'執行力與抗壓性極高，對數字與資源敏感，是天生實幹家。',b:'較一板一眼缺乏浪漫，有時過於重視原則顯得孤僻不通人情。',a:'堅持原則外多一分柔軟與幽默感，團隊合作讓成功更輕鬆。',w:'適合金融財務、工程技術、軍警法務、製造管理與實業創業。',l:'感情態度務實真誠，不擅甜言蜜語但會用行動照顧家庭。',m:'正財星入位，與金錢緣分深，適合專業技能與長期資產累積。'},
+      '天同':{t:'福德之星・溫和享福',c:'性情溫和良善、平易近人不喜爭執，重視生活品質與內心平靜。',s:'人緣極佳親和力強，善於化解衝突，是團隊最佳潤滑劑。',b:'易安於現狀缺乏危機意識，遇重大壓力易產生逃避心態。',a:'適度設定階段性挑戰目標，避免過度隨遇而安錯過成長期。',w:'適合服務業、文化藝術、身心靈諮詢、餐飲旅宿與人力資源。',l:'溫柔體貼重視感情氛圍，渴望被疼愛，避免過度依賴無主見。',m:'財運平穩順遂，不喜高風險博弈，適合穩健儲蓄與美學產業。'},
+      '廉貞':{t:'次桃花與囚星・敏銳交際',c:'心思細膩愛恨分明，具個人魅力與交際手腕，有獨特審美堅持。',s:'公關與環境適應力強，既守規則又能變通，是談判公關高手。',b:'內心敏感多疑情緒波動大，一旦鑽牛角尖容易自我設限。',a:'保持內心豁達，不順時轉移注意力，忌在情緒激動時做決定。',w:'適合公關行銷、演藝設計、精密科技、法務稽核與精品銷售。',l:'感情豐富重視感覺，具異性吸引力，佔有慾強需建立信任感。',m:'擅透過人脈資源與商業談判獲高報酬，理財防範衝動消費。'},
+      '天府':{t:'令星與財庫・穩健包容',c:'氣度恢弘、處事圓融穩重，重視安全感與生活秩序，善於守成。',s:'抗風險能力強，善規劃長遠藍圖與管理資源，是值得信賴後盾。',b:'有時過於保守謹慎愛惜羽毛，面對全新變局起步較慢。',a:'守成之餘保有冒險之心，跨出舒適圈能開啟更大財富版圖。',w:'適合銀行金融、不動產管理、大型企業營運、物流與行政管理。',l:'擇偶務實重視經濟基礎與責任感，婚後是穩重可靠的伴侶。',m:'天生財庫星，擅長儲蓄、資產配置與不動產置產，晚年資產豐厚。'},
+      '太陰':{t:'富星與母性・細膩溫柔',c:'內心豐富情感細膩體貼，重視家庭與生活美感，具高度同理心。',s:'思考周密耐心十足，善在幕後累積實力，具極佳審美與理財直覺。',b:'易多愁善感把心事藏心裡，遇挫折傾向自我檢討產生內向焦慮。',a:'建立健康情緒出口，多接觸陽光戶外活動，勇敢表達真實需求。',w:'適合財務會計、設計美學、文化出版、心理輔導與房地產領域。',l:'深情專一重視精神浪漫與安全感，對伴侶無微不至，忌過度多心。',m:'財富靠點滴累積，極適合長期定存、收息資產與房地產置產。'},
+      '貪狼':{t:'正桃花與慾望・多才多藝',c:'好奇心旺盛多才多藝，善交際應酬，對人生充滿熱情與探索慾。',s:'學習新事物極快、社交手腕高明，懂得將興趣轉化為人脈商機。',b:'興趣太廣易博而不精，或貪圖新鮮感半途而廢，偶有投機心理。',a:'收斂分散精力，深耕一兩項核心專長，把人脈轉化為實質成就。',w:'適合演藝娛樂、行銷業務、餐飲旅遊、美容時尚與跨界整合。',l:'桃花旺盛懂營造浪漫，喜歡有趣有魅力的伴侶，婚後需自我節制。',m:'偏財與社交財佳，常有意外賺錢機會，需注意社交開銷過大。'},
+      '巨門':{t:'暗星與口才・深度剖析',c:'觀察力犀利邏輯嚴密，實事求是，具極佳口才表達與獨立思考。',s:'研究精神強能從細微處發現真相，靠專業知識與口才立足市場。',b:'說話直白犀利易無心傷人，內心缺乏安全感容易產生懷疑心態。',a:'練習理直氣和溝通藝術，多給予肯定讚美，人際阻力大幅減少。',w:'適合律師法務、講師顧問、媒體評論、業務談判與技術專家。',l:'感情謹慎慢熱重視誠實與溝通深度，爭執時避免得理不饒人。',m:'靠口才、專業知識與腦力賺正財，不宜合夥投資，獨立作業更穩。'},
+      '天相':{t:'印星・公正協調',c:'注重形象禮儀、處事公正客觀，富同情心與正義感，善於協調。',s:'忠誠度高做事有條理，善在兩方間取得平衡，深受上司夥伴信賴。',b:'易受環境身邊人影響，有時過於在意外界眼光而缺乏獨立魄力。',a:'慎選合作夥伴與交友圈，培養獨立決斷勇氣，不為討好委屈自己。',w:'適合秘書特助、人力資源、法務公證、品牌公關與高階幕僚。',l:'重視伴侶外在氣質與家庭和諧，願為感情妥協但厭惡不公平對待。',m:'財運平穩，適合靠專業顧問服務或大型機構薪資累積財富。'},
+      '天梁':{t:'蔭星與壽星・清高庇蔭',c:'具長者風範與俠義心腸，處事老成持重熱心公益，原則性極強。',s:'遇難呈祥逢凶化吉能力強，專業素養深厚，易成領域權威導師。',b:'有時好為人師說教意味濃，清高自許不屑商業算計易錯失世俗利益。',a:'保持謙和柔軟態度，把指導別人轉化為啟發別人，人際更融洽。',w:'適合醫療保健、教育學術、慈善公益、宗教哲學與品管稽核。',l:'感情中傾向照顧者角色，易吸引年齡差距較大或需被照顧的對象。',m:'重名不重利，財富多來自專業資歷與長輩庇蔭，忌高風險投機。'},
+      '七殺':{t:'將星・開創衝鋒',c:'個性剛烈果斷、勇於冒險挑戰、獨立自主，具開疆闢土將帥氣魄。',s:'行動力與爆發力驚人，越在逆境高壓中越能激發潛能開創新局。',b:'性情急躁衝動易怒，做決定太快易忽略細節風險，一生起伏較大。',a:'衝刺前先做風險評估，培養耐心與細心，將剛猛之力用在刀口上。',w:'適合創業開拓、業務衝鋒、軍警體育、外科醫療與危機處理。',l:'敢愛敢恨來去快，喜歡有個性並肩作戰的伴侶，忌諱拖泥帶水。',m:'財運大開大闔，適合開創性事業或業績獎金，賺錢後需轉保本資產。'},
+      '破軍':{t:'耗星・破舊立新',c:'充滿革新精神與創造力，不喜一成不變規矩，敢打破框架建新秩序。',s:'具前瞻眼光與執行魄力，在變動轉型期最能發揮才華越動越旺。',b:'易喜新厭舊情緒起伏大，常在成功前夕想推翻重來造成資源損耗。',a:'學會在穩定中求創新，建立標準流程，避免無謂破壞與頻繁變動。',w:'適合創新科技、建築設計、物流運輸、市場開發與變革管理。',l:'感情觀獨特追求靈魂共鳴，婚姻生活需保持新鮮感與各自獨立空間。',m:'先破後立之財，通常需先投入資金或經歷波動後大賺，適合專案制。'}
+    };
+
+    const MUTAGEN_DB = {
+      '祿':'【化祿】：機緣、資源、順遂與財氣流動，此宮位能量活絡易獲實質收穫。',
+      '權':'【化權】：掌控力、專業權威、積極爭取與成就感，適合主動出擊突破。',
+      '科':'【化科】：名聲、貴人提攜、條理規劃與逢凶化吉，利於考試與建立口碑。',
+      '忌':'【化忌】：執著、壓力、變動與責任，是人生最在意且需花心血修煉的課題。'
+    };
+
+    const YEARLY_MUTAGEN = {
+      '甲':{lu:'廉貞',quan:'破軍',ke:'武曲',ji:'太陽'}, '乙':{lu:'天機',quan:'天梁',ke:'紫微',ji:'太陰'},
+      '丙':{lu:'天同',quan:'天機',ke:'文昌',ji:'廉貞'}, '丁':{lu:'太陰',quan:'天同',ke:'天機',ji:'巨門'},
+      '戊':{lu:'貪狼',quan:'太陰',ke:'右弼',ji:'天機'}, '己':{lu:'武曲',quan:'貪狼',ke:'天梁',ji:'文曲'},
+      '庚':{lu:'太陽',quan:'武曲',ke:'太陰',ji:'天同'}, '辛':{lu:'巨門',quan:'太陽',ke:'文曲',ji:'文昌'},
+      '壬':{lu:'天梁',quan:'紫微',ke:'左輔',ji:'武曲'}, '癸':{lu:'破軍',quan:'巨門',ke:'太陰',ji:'貪狼'}
+    };
+
+    const STEMS = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+    const BRANCHES = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+    const BRANCH_TO_IZ = [10,11,0,1,2,3,4,5,6,7,8,9];
+
+    const getYearInfo = (y) => {
+      const s = STEMS[((y - 4) % 10 + 10) % 10];
+      const bIdx = ((y - 4) % 12 + 12) % 12;
+      return { stem: s, branch: BRANCHES[bIdx], izIdx: BRANCH_TO_IZ[bIdx] };
+    };
+
+    const state = { gender:'男', astrolabe:null, selectedIndex:0, targetYear:new Date().getFullYear(), engine:null, isModelReady:false, isGenerating:false, webllmModule:null };
+    const $ = (id) => document.getElementById(id);
+
+    const getSanFang = (i) => ({ self:i, opp:(i+6)%12, t1:(i+4)%12, t2:(i+8)%12 });
+    const getMutagenClass = (m) => !m ? '' : m.includes('祿') ? 'mutagen-lu' : m.includes('權') ? 'mutagen-quan' : m.includes('科') ? 'mutagen-ke' : m.includes('忌') ? 'mutagen-ji' : 'bg-amber-600 text-white';
+
+    function renderStarTag(s, type) {
+      const cls = type==='major' ? 'text-amber-300 font-bold' : type==='minor' ? 'text-sky-300' : 'text-slate-400 text-[10px]';
+      const br = s.brightness ? `<span class="text-[9px] text-slate-400 ml-0.5">${s.brightness}</span>` : '';
+      const mu = s.mutagen ? `<span class="text-[9px] px-1 rounded ml-0.5 font-bold ${getMutagenClass(s.mutagen)}">${s.mutagen}</span>` : '';
+      return `<span class="inline-flex items-center text-[11px] leading-tight mr-1 ${cls}">${s.name}${br}${mu}</span>`;
+    }
+
+    function getPalaceData(idx) {
+      const ps = state.astrolabe.palaces;
+      const p = ps[idx];
+      const opp = ps[(idx + 6) % 12];
+      const isBorrowed = p.majorStars.length === 0;
+      const effMajors = isBorrowed ? opp.majorStars : p.majorStars;
+      return {
+        palace: p, opp, isBorrowed, effMajors,
+        majorNames: effMajors.map(s => s.name),
+        majorDisplay: effMajors.length ? effMajors.map(s => `${s.name}${s.brightness?`(${s.brightness})`:''}${s.mutagen?`[化${s.mutagen}]`:''}`).join('、') : '無主星',
+        minorDisplay: p.minorStars.length ? p.minorStars.map(s => `${s.name}${s.mutagen?`[化${s.mutagen}]`:''}`).join('、') : '無六吉六煞',
+        mutagens: [...p.majorStars, ...p.minorStars].filter(s => s.mutagen)
+      };
+    }
+
+    function buildStarCards(info, key) {
+      if (!info.majorNames.length) return `<p class="text-xs sm:text-sm text-slate-300">此宮無主星（空宮），可塑性極高，受對宮【${info.opp.name}】牽引甚深，宜借重外部環境與貴人資源。</p>`;
+      return info.majorNames.map(n => {
+        const d = STAR_DB[n]; if (!d) return '';
+        return `<div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-1">
+          <div class="flex justify-between items-center"><span class="text-xs sm:text-sm font-bold text-amber-300">★ ${n}星（${d.t}）</span>${info.isBorrowed?'<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">借對宮</span>':''}</div>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${d[key]}</p>
+          <p class="text-xs text-slate-400"><span class="text-emerald-400 font-semibold">• 優勢：</span>${d.s}</p>
+          <p class="text-xs text-slate-400"><span class="text-rose-400 font-semibold">• 盲點：</span>${d.b}</p>
+        </div>`;
+      }).join('');
+    }
+
+    function buildMutagenBox(info) {
+      if (!info.mutagens.length) return '';
+      const lis = info.mutagens.map(s => { const k = s.mutagen.replace('化',''); return `<li><span class="font-bold text-amber-300">${s.name}化${k}：</span>${MUTAGEN_DB[k]||''}</li>`; }).join('');
+      return `<div class="bg-amber-950/20 border border-amber-500/30 rounded-xl p-3 text-xs text-amber-100/90 space-y-1"><div class="font-bold text-amber-300">⚡ 本宮生年四化牽引：</div><ul class="list-disc list-inside space-y-0.5">${lis}</ul></div>`;
+    }
+
+    function updateFortuneDynamic() {
+      const box = $('fortuneDynamicContent'); if (!box || !state.astrolabe) return;
+      const ps = state.astrolabe.palaces;
+      const birthY = parseInt($('birthDate').value.split('-')[0], 10) || 1992;
+      const selY = state.targetYear;
+      const age = Math.max(1, selY - birthY + 1);
+
+      let decIdx = ps.findIndex(p => p.decadal && age >= p.decadal.range[0] && age <= p.decadal.range[1]);
+      if (decIdx < 0) decIdx = ps.findIndex(p => p.name === '命宮');
+      const pDec = getPalaceData(decIdx);
+
+      const yInfo = getYearInfo(selY);
+      const pYear = getPalaceData(yInfo.izIdx);
+      const yMut = YEARLY_MUTAGEN[yInfo.stem];
+
+      $('fortuneSubtitle').textContent = `選定西元 ${selY} 年（${yInfo.stem}${yInfo.branch}年・虛歲 ${age} 歲）｜十年大限在【${pDec.palace.name}（${pDec.palace.decadal.range[0]}-${pDec.palace.decadal.range[1]}歲）】｜流年命宮在【${pYear.palace.heavenlyStem}${pYear.palace.earthlyBranch}宮】`;
+      $('btnFocusYearly').dataset.focusIdx = pYear.palace.index;
+
+      box.innerHTML = `
+        <div class="space-y-3">
+          <div class="bg-slate-950/90 border border-amber-500/35 rounded-xl p-3.5 space-y-2">
+            <div class="flex flex-wrap justify-between gap-2">
+              <span class="text-xs sm:text-sm font-bold text-amber-300">⏳ 該年所處十年大限（${pDec.palace.decadal.range[0]}-${pDec.palace.decadal.range[1]}歲）：踏入本命【${pDec.palace.name}】</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-200 border border-amber-400/30">主星：${pDec.majorDisplay}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200">此十年人生重心圍繞在「<strong>${pDec.palace.name}</strong>」領域（輔星：${pDec.minorDisplay}）：</p>
+            ${buildStarCards(pDec, 'c')}
+          </div>
+
+          <div class="bg-slate-950/90 border border-sky-500/35 rounded-xl p-3.5 space-y-2.5">
+            <div class="flex flex-wrap justify-between gap-2">
+              <span class="text-xs sm:text-sm font-bold text-sky-300">📅 ${selY}（${yInfo.stem}${yInfo.branch}年・${age}歲）流年命宮：本命【${pYear.palace.name}】</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-200 border border-sky-400/30">主星：${pYear.majorDisplay}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200">${selY} 年外在環境變動主要牽動本命「<strong>${pYear.palace.name}</strong>」事務：</p>
+            ${buildStarCards(pYear, 'c')}
+            <div class="bg-slate-900/90 border border-indigo-500/30 rounded-xl p-3 space-y-1.5">
+              <div class="text-xs font-bold text-indigo-300">✨ ${selY}（${yInfo.stem}干）年度流年四化氣數：</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div class="bg-slate-950 px-2.5 py-1.5 rounded-lg border border-emerald-500/20"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold mutagen-lu mr-1.5">流年化祿</span><strong>${yMut.lu}</strong>（年度機會與財氣）</div>
+                <div class="bg-slate-950 px-2.5 py-1.5 rounded-lg border border-amber-500/20"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold mutagen-quan mr-1.5">流年化權</span><strong>${yMut.quan}</strong>（年度掌權與突破）</div>
+                <div class="bg-slate-950 px-2.5 py-1.5 rounded-lg border border-sky-500/20"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold mutagen-ke mr-1.5">流年化科</span><strong>${yMut.ke}</strong>（年度貴人與聲譽）</div>
+                <div class="bg-slate-950 px-2.5 py-1.5 rounded-lg border border-rose-500/20"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold mutagen-ji mr-1.5">流年化忌</span><strong>${yMut.ji}</strong>（年度壓力與防範）</div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderReport() {
+      const ps = state.astrolabe.palaces;
+      const idxOf = (n) => Math.max(0, ps.findIndex(p => p.name === n));
+      const pMing = getPalaceData(idxOf('命宮')), pFuqi = getPalaceData(idxOf('夫妻宮')), pGuan = getPalaceData(idxOf('官祿宮')),
+            pCai = getPalaceData(idxOf('財帛宮')), pQian = getPalaceData(idxOf('遷移宮')), pJiao = getPalaceData(idxOf('交友宮')),
+            pFude = getPalaceData(idxOf('福德宮')), pJie = getPalaceData(idxOf('疾厄宮')), pZinv = getPalaceData(idxOf('子女宮')),
+            pTian = getPalaceData(idxOf('田宅宮'));
+
+      const birthY = parseInt($('birthDate').value.split('-')[0], 10) || 1992;
+      const thisY = new Date().getFullYear();
+      if (state.targetYear < birthY || state.targetYear > birthY + 99) state.targetYear = (thisY >= birthY && thisY <= birthY + 99) ? thisY : birthY + 30;
+
+      let opts = '';
+      for (let age = 1; age <= 100; age++) {
+        const y = birthY + age - 1;
+        const yi = getYearInfo(y);
+        const dp = ps.find(p => p.decadal && age >= p.decadal.range[0] && age <= p.decadal.range[1]);
+        opts += `<option value="${y}" ${y===state.targetYear?'selected':''}>${y===thisY?'【今年】':''}${y}年 (${yi.stem}${yi.branch}・${age}歲) - 大限:${dp?dp.name:''}</option>`;
+      }
+
+      const decBtns = [...ps].filter(p => p.decadal?.range).sort((a,b) => a.decadal.range[0] - b.decadal.range[0]).map(p => {
+        const sA = p.decadal.range[0], eA = p.decadal.range[1], sY = birthY + sA - 1;
+        return `<button type="button" data-jump-year="${sY}" class="btn-jump-dec px-2.5 py-1 rounded-lg text-[11px] bg-slate-900 hover:bg-amber-500/20 text-slate-300 hover:text-amber-200 border border-slate-700 whitespace-nowrap">${sA}-${eA}歲 (${p.name})</button>`;
+      }).join('');
+
+      const fortuneHtml = `
+        <article id="sec-fortune" class="bg-slate-950/75 border border-amber-500/35 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-1">後天運勢分布・100年查詢</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-100">⏳ 百年流年與十年大運運勢查詢</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 bg-slate-900 border border-amber-500/40 rounded-xl p-1.5">
+              <button id="btnPrevY" type="button" class="px-2 py-1 rounded-lg bg-slate-800 text-xs">◀</button>
+              <select id="yearlySelect" class="bg-slate-950 text-xs sm:text-sm font-bold text-amber-300 px-2 py-1 rounded-lg border border-slate-700">${opts}</select>
+              <button id="btnNextY" type="button" class="px-2 py-1 rounded-lg bg-slate-800 text-xs">▶</button>
+              <button id="btnThisY" type="button" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-xs font-semibold text-amber-200 border border-amber-400/30">今年(${thisY})</button>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="text-[11px] text-slate-400 flex justify-between">
+              <span>🧭 一生十年大運分布（點擊跳轉該十年）：</span>
+              <button id="btnFocusYearly" type="button" data-focus-idx="0" class="btn-focus-palace text-sky-300 hover:underline">🎯 在命盤定位並用 AI 追問</button>
+            </div>
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1">${decBtns}</div>
+          </div>
+          <p id="fortuneSubtitle" class="text-xs text-amber-200/90 font-medium"></p>
+          <div id="fortuneDynamicContent"></div>
+        </article>`;
+
+      const secs = [
+        { id:'sec-personality', b:'先天命格 01', t:'你的本命個性與天賦（命宮詳批）', idx:pMing.palace.index, sub:`命宮【${pMing.palace.heavenlyStem}${pMing.palace.earthlyBranch}宮】｜主星：${pMing.majorDisplay}｜輔星：${pMing.minorDisplay}`, body:buildStarCards(pMing,'c')+buildMutagenBox(pMing), adv:pMing.majorNames.map(n=>STAR_DB[n]?.a).join(' ')||'善用環境資源借力使力。' },
+        { id:'sec-love', b:'先天命格 02', t:'你的本命姻緣與感情模式（夫妻宮詳批）', idx:pFuqi.palace.index, sub:`夫妻宮【${pFuqi.palace.heavenlyStem}${pFuqi.palace.earthlyBranch}宮】｜主星：${pFuqi.majorDisplay}｜輔星：${pFuqi.minorDisplay}`, body:buildStarCards(pFuqi,'l')+buildMutagenBox(pFuqi), adv:'理解夫妻宮星曜期待，能大幅減少對伴侶的過度投射與磨合。' },
+        { id:'sec-career', b:'先天命格 03', t:'你的事業發展與天職方向（官祿宮詳批）', idx:pGuan.palace.index, sub:`官祿宮【${pGuan.palace.heavenlyStem}${pGuan.palace.earthlyBranch}宮】｜主星：${pGuan.majorDisplay}｜輔星：${pGuan.minorDisplay}`, body:buildStarCards(pGuan,'w')+buildMutagenBox(pGuan), adv:'順應官祿宮星曜的作業節奏選擇跑道，發揮最高不可替代性。' },
+        { id:'sec-wealth', b:'先天命格 04', t:'你的先天財氣與理財策略（財帛宮詳批）', idx:pCai.palace.index, sub:`財帛宮【${pCai.palace.heavenlyStem}${pCai.palace.earthlyBranch}宮】｜主星：${pCai.majorDisplay}｜輔星：${pCai.minorDisplay}`, body:buildStarCards(pCai,'m')+buildMutagenBox(pCai), adv:`結合田宅宮財庫（主星：${pTian.majorDisplay}），賺錢後的資產配置與守財同樣關鍵。` },
+        { id:'sec-relations', b:'先天命格 05', t:'外出貴人、人際與家庭緣分（遷移・交友・子女・福德）', idx:pQian.palace.index, sub:`遷移（${pQian.majorDisplay}）｜交友（${pJiao.majorDisplay}）｜福德（${pFude.majorDisplay}）`, body:`<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3"><div class="font-bold text-sky-300 mb-1">✈️ 遷移宮（外出與貴人）：${pQian.majorDisplay}</div><p class="text-slate-300">${pQian.majorNames.map(n=>STAR_DB[n]?.c).join(' ')||'出外適應力強，易受環境帶動開創新局。'}</p></div>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3"><div class="font-bold text-sky-300 mb-1">🤝 交友宮（人脈與部屬）：${pJiao.majorDisplay}</div><p class="text-slate-300">${pJiao.majorNames.map(n=>STAR_DB[n]?.s).join(' ')||'交友重質不重量，宜結交務實良友。'}</p></div>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3"><div class="font-bold text-emerald-300 mb-1">🧘 福德宮（精神與福氣）：${pFude.majorDisplay}</div><p class="text-slate-300">${pFude.majorNames.map(n=>STAR_DB[n]?.a).join(' ')||'內心平和知足，懂得在忙碌中尋找樂趣。'}</p></div>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3"><div class="font-bold text-rose-300 mb-1">🏥 疾厄宮（體質與保養）：${pJie.majorDisplay}</div><p class="text-slate-300">日常需注意作息規律與情緒壓力釋放，避免過度勞累。</p></div>
+        </div>`, adv:`子女宮主星為【${pZinv.majorDisplay}】，對晚輩教養偏向開明引導與身教並重。` }
+      ];
+
+      $('reportContainer').innerHTML = fortuneHtml + secs.map(s => `
+        <article id="${s.id}" class="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap justify-between gap-2 border-b border-slate-800 pb-2">
+            <div>
+              <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-1">${s.b}</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-100">${s.t}</h3>
+              <p class="text-xs text-amber-200/80 mt-0.5">${s.sub}</p>
+            </div>
+            <button type="button" data-focus-idx="${s.idx}" class="btn-focus-palace text-xs px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/30">🎯 在命盤定位並用 AI 追問</button>
+          </div>
+          <div class="space-y-2.5">${s.body}</div>
+          <div class="bg-emerald-950/20 border border-emerald-500/25 rounded-xl p-3 text-xs sm:text-sm text-emerald-200/90"><span class="font-bold text-emerald-300">💡 大師造命提醒：</span>${s.adv}</div>
+        </article>`).join('');
+
+      updateFortuneDynamic();
+
+      const sel = $('yearlySelect');
+      sel.addEventListener('change', (e) => { state.targetYear = parseInt(e.target.value, 10); updateFortuneDynamic(); });
+      $('btnPrevY').addEventListener('click', () => { if (state.targetYear > birthY) { sel.value = --state.targetYear; updateFortuneDynamic(); } });
+      $('btnNextY').addEventListener('click', () => { if (state.targetYear < birthY + 99) { sel.value = ++state.targetYear; updateFortuneDynamic(); } });
+      $('btnThisY').addEventListener('click', () => { state.targetYear = Math.min(Math.max(thisY, birthY), birthY + 99); sel.value = state.targetYear; updateFortuneDynamic(); });
+      document.querySelectorAll('.btn-jump-dec').forEach(b => b.addEventListener('click', () => {
+        state.targetYear = Math.min(Math.max(parseInt(b.dataset.jumpYear, 10), birthY), birthY + 99);
+        sel.value = state.targetYear; updateFortuneDynamic();
+      }));
+      document.querySelectorAll('.btn-focus-palace').forEach(b => b.addEventListener('click', () => {
+        state.selectedIndex = parseInt(b.dataset.focusIdx, 10); renderAstrolabe();
+        window.scrollTo({ top:0, behavior:'smooth' });
+        if (state.isModelReady) runAI(); else $('customQuestion').focus();
+      }));
+    }
+
+    function renderEnergies() {
+      const items = [
+        { l:'領導開創力', p:'命宮', c:'from-amber-500 to-yellow-300' }, { l:'事業成就運', p:'官祿宮', c:'from-sky-500 to-cyan-300' },
+        { l:'財富累積力', p:'財帛宮', c:'from-emerald-500 to-teal-300' }, { l:'感情姻緣度', p:'夫妻宮', c:'from-rose-500 to-pink-300' },
+        { l:'貴人社交運', p:'遷移宮', c:'from-indigo-500 to-purple-300' }, { l:'福祿心境值', p:'福德宮', c:'from-orange-500 to-amber-300' }
+      ];
+      $('energyBars').innerHTML = items.map(it => {
+        const idx = Math.max(0, state.astrolabe.palaces.findIndex(p => p.name === it.p));
+        const info = getPalaceData(idx);
+        let sc = 74;
+        info.effMajors.forEach(s => { if(s.brightness==='廟')sc+=8; else if(s.brightness==='旺')sc+=6; if(['祿','權','科'].includes(s.mutagen))sc+=5; });
+        sc = Math.min(Math.max(sc + Math.min(info.palace.minorStars.length*2, 8), 66), 96);
+        return `<div class="space-y-1"><div class="flex justify-between text-[11px]"><span class="text-slate-300">${it.l} <span class="text-slate-500">(${info.majorNames.join('+')||'空宮'})</span></span><span class="font-mono font-bold text-amber-300">${sc} 分</span></div><div class="w-full bg-slate-950 rounded-full h-1.5 border border-slate-800"><div class="bg-gradient-to-r ${it.c} h-1.5 rounded-full" style="width:${sc}%"></div></div></div>`;
+      }).join('');
+    }
+
+    function renderAstrolabe() {
+      const grid = $('astrolabeGrid');
+      grid.querySelectorAll('.palace-cell').forEach(c => c.remove());
+      const d = state.astrolabe;
+      $('fiveElementsTag').textContent = d.fiveElementsClass || '';
+      $('centerBasicInfo').innerHTML = `<div><span class="text-slate-400">陽曆：</span>${d.solarDate} (${d.gender})</div><div><span class="text-slate-400">農曆：</span>${d.lunarDate}</div><div><span class="text-slate-400">四柱：</span>${d.chineseDate}</div><div><span class="text-slate-400">命主：</span>${d.soul} ｜ <span class="text-slate-400">身主：</span>${d.body}</div>`;
+
+      const sf = getSanFang(state.selectedIndex);
+      const sfSet = new Set([sf.opp, sf.t1, sf.t2]);
+
+      d.palaces.forEach((p, idx) => {
+        const cell = document.createElement('div');
+        const hi = idx === state.selectedIndex ? 'palace-selected' : sfSet.has(idx) ? 'palace-sanfang' : '';
+        cell.className = `palace-cell grid-pos-${idx} ${hi} rounded-xl p-1.5 flex flex-col justify-between cursor-pointer select-none overflow-hidden`;
+        const maj = p.majorStars.length ? p.majorStars.map(s => renderStarTag(s,'major')).join('') : '<span class="text-[10px] text-slate-500">無主星</span>';
+        const min = p.minorStars.map(s => renderStarTag(s,'minor')).join('');
+        const adj = p.adjectiveStars.slice(0,2).map(s => renderStarTag(s,'adjective')).join('');
+        const dec = p.decadal ? `${p.decadal.range[0]}-${p.decadal.range[1]}` : '';
+        const body = p.isBodyPalace ? '<span class="text-[9px] px-1 rounded bg-amber-500/20 text-amber-300">身</span>' : '';
+        const rel = idx===sf.opp ? '<span class="text-[9px] text-sky-300">對宮</span>' : (idx===sf.t1||idx===sf.t2) ? '<span class="text-[9px] text-sky-300">三合</span>' : '';
+
+        cell.innerHTML = `<div class="space-y-0.5"><div class="flex flex-wrap">${maj}</div><div class="flex flex-wrap">${min}</div><div class="flex flex-wrap">${adj}</div></div>
+          <div class="flex items-end justify-between pt-1 mt-1 border-t border-slate-800/70">
+            <div class="flex flex-col leading-none"><span class="text-[9px] text-slate-400 font-mono">${dec}</span><span class="text-[10px] text-slate-400 font-bold mt-0.5">${p.heavenlyStem}${p.earthlyBranch}</span></div>
+            <div class="flex flex-col items-end leading-none gap-0.5">${rel}<div class="flex items-center gap-0.5">${body}<span class="text-[11px] font-bold text-slate-100">${p.name}</span></div></div>
+          </div>`;
+        cell.addEventListener('click', () => { state.selectedIndex = idx; renderAstrolabe(); });
+        grid.appendChild(cell);
+      });
+      $('sanfangSummary').textContent = `聚焦【${d.palaces[sf.self].name}】｜對宮【${d.palaces[sf.opp].name}】｜三合【${d.palaces[sf.t1].name}、${d.palaces[sf.t2].name}】`;
+    }
+
+    function arrangeChart() {
+      try {
+        const res = astro.bySolar($('birthDate').value, parseInt($('birthTime').value, 10), state.gender, true, 'zh-TW');
+        state.astrolabe = res;
+        const sIdx = res.palaces.findIndex(p => p.name === '命宮');
+        state.selectedIndex = sIdx >= 0 ? sIdx : 0;
+        $('statusText').textContent = `排盤完成 (${res.lunarDate})`;
+        renderAstrolabe(); renderEnergies(); renderReport();
+      } catch (e) { $('statusText').textContent = `排盤失敗：${e.message}`; }
+    }
+
+    async function initLLM() {
+      if (state.isModelReady) return;
+      if (!navigator.gpu) { $('webgpuWarning').classList.remove('hidden'); $('webgpuWarning').textContent = '⚠️ 此瀏覽器未開啟 WebGPU，請使用新版 iPadOS Safari。'; return; }
+      $('btnDownloadModel').disabled = true; $('btnDownloadModel').textContent = '⏳ 載入引擎中...';
+      $('progressContainer').classList.remove('hidden'); $('aiBadge').textContent = '下載快取中...';
+      try {
+        if (!state.webllmModule) state.webllmModule = await import('https://esm.sh/@mlc-ai/web-llm@0.2.79');
+        state.engine = await state.webllmModule.CreateMLCEngine('Qwen2.5-1.5B-Instruct-q4f16_1-MLC', {
+          initProgressCallback: (r) => {
+            const pct = Math.round((r.progress || 0) * 100);
+            $('progressPercent').textContent = `${pct}%`; $('progressBar').style.width = `${pct}%`; $('progressLabel').textContent = r.text || '下載權重中...';
+          },
+          chatOpts: { context_window_size: 2048 }
+        });
+        state.isModelReady = true; $('aiBadge').textContent = '🟢 本地 GPU 就緒'; $('btnDownloadModel').textContent = '✅ 模型已就緒'; $('btnInterpret').disabled = false;
+      } catch (e) {
+        $('btnDownloadModel').disabled = false; $('btnDownloadModel').textContent = '🔄 重新下載'; $('aiBadge').textContent = '🔴 載入失敗';
+        $('webgpuWarning').classList.remove('hidden'); $('webgpuWarning').textContent = `初始化錯誤：${e.message}`;
+      }
+    }
+
+    async function runAI() {
+      if (!state.isModelReady || !state.engine || !state.astrolabe || state.isGenerating) return;
+      const sf = getSanFang(state.selectedIndex);
+      const sInfo = getPalaceData(sf.self), oInfo = getPalaceData(sf.opp), t1 = getPalaceData(sf.t1), t2 = getPalaceData(sf.t2);
+      const yi = getYearInfo(state.targetYear), ym = YEARLY_MUTAGEN[yi.stem];
+      const anchor = sInfo.majorNames.map(n => STAR_DB[n] ? `• ${n}星：${STAR_DB[n].c} 盲點：${STAR_DB[n].b}` : '').join('\n');
+      const uq = $('customQuestion').value.trim();
+
+      const prompt = `你是台灣資深紫微斗數命理師，請嚴格根據以下星曜錨點與流年四化，用繁體中文給出犀利具體的個人化推演（約300字，禁講空泛套話）：
+【目標宮位】：${sInfo.palace.name}（${sInfo.palace.heavenlyStem}${sInfo.palace.earthlyBranch}宮）｜本宮：${sInfo.majorDisplay}（輔星：${sInfo.minorDisplay}）
+• 對宮【${oInfo.palace.name}】：${oInfo.majorDisplay}｜三合：${t1.majorDisplay}、${t2.majorDisplay}
+• 選定流年：${state.targetYear}年（${yi.stem}${yi.branch}，流年四化：${ym.lu}祿、${ym.quan}權、${ym.ke}科、${ym.ji}忌）
+【星曜錨點】：\n${anchor || '空宮借對宮星曜，環境適應力強。'}
+${uq ? `【命主提問】：${uq}` : '【命主提問】：請結合上述流年四化剖析此宮位帶來的機遇與風險。'}
+請分兩點回答：1.【星曜與流年化學反應】 2.【具體行動與避坑建議】。`;
+
+      state.isGenerating = true; $('btnInterpret').disabled = true; $('btnStopAI').classList.remove('hidden');
+      $('aiResultSection').classList.remove('hidden'); $('aiResultTitle').textContent = `🔮 本地 AI 大師針對【${sInfo.palace.name} × ${state.targetYear}流年】深度推演`;
+      $('aiOutputBox').textContent = '正在本機推演星曜與流年氣數...\n\n';
+      $('aiResultSection').scrollIntoView({ behavior:'smooth', block:'nearest' });
+
+      let out = '';
+      try {
+        const chunks = await state.engine.chat.completions.create({
+          messages: [{ role:'system', content:'你是精通台灣紫微斗數的命理專家，說話直接精準，全程使用繁體中文。' }, { role:'user', content:prompt }],
+          temperature: 0.85, repetition_penalty: 1.15, max_tokens: 650, stream: true
+        });
+        for await (const c of chunks) {
+          if (!state.isGenerating) break;
+          out += c.choices[0]?.delta?.content || '';
+          $('aiOutputBox').textContent = out;
+        }
+      } catch (e) { $('aiOutputBox').textContent += `\n[中斷：${e.message}]`; }
+      finally { state.isGenerating = false; $('btnInterpret').disabled = false; $('btnStopAI').classList.add('hidden'); }
+    }
+
+    document.querySelectorAll('.gender-btn').forEach(b => b.addEventListener('click', () => {
+      state.gender = b.dataset.gender;
+      document.querySelectorAll('.gender-btn').forEach(x => x.className = x.dataset.gender===state.gender ? 'gender-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-500/25 text-amber-200 border border-amber-400/40' : 'gender-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-400');
+      arrangeChart();
+    }));
+    $('btnArrange').addEventListener('click', arrangeChart);
+    $('btnDownloadModel').addEventListener('click', initLLM);
+    $('btnInterpret').addEventListener('click', runAI);
+    $('btnStopAI').addEventListener('click', () => { state.isGenerating = false; state.engine?.interruptGenerate?.(); });
+
+    arrangeChart();
+  </script>
+</body>
+</html>
