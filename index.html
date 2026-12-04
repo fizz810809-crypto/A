@@ -1,127 +1,86 @@
-html
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>紫微斗數 · 本地 AI 算命</title>
-  <script src="https://tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://googleapis.com');
-
-    :root {
-      --bg-deep: #0b0d14;
-      --bg-card: #131722;
-      --border-gold: rgba(217, 179, 108, 0.28);
-      --gold-accent: #e5c17b;
-    }
-
     body {
-      background-color: var(--bg-deep);
-      color: #e8e6e1;
-      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0b0f19;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
       -webkit-tap-highlight-color: transparent;
-      overscroll-behavior-y: none;
     }
-
-    .font-serif-tc {
-      font-family: 'Noto Serif TC', serif;
+    /* 傳統十二宮位網格定位 (0:寅 1:卯 2:辰 3:巳 4:午 5:未 6:申 7:酉 8:戌 9:亥 10:子 11:丑) */
+    .ziwei-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: repeat(4, minmax(112px, 1fr));
+      gap: 6px;
     }
-
-    /* 傳統十二宮位網格定位 (標準順時針地支位置) */
-    .grid-pos-0  { grid-area: 4 / 1 / 5 / 2; } /* 寅 */
-    .grid-pos-1  { grid-area: 3 / 1 / 4 / 2; } /* 卯 */
-    .grid-pos-2  { grid-area: 2 / 1 / 3 / 2; } /* 辰 */
-    .grid-pos-3  { grid-area: 1 / 1 / 2 / 2; } /* 巳 */
-    .grid-pos-4  { grid-area: 1 / 2 / 2 / 3; } /* 午 */
-    .grid-pos-5  { grid-area: 1 / 3 / 2 / 4; } /* 未 */
-    .grid-pos-6  { grid-area: 1 / 4 / 2 / 5; } /* 申 */
-    .grid-pos-7  { grid-area: 2 / 4 / 3 / 5; } /* 酉 */
-    .grid-pos-8  { grid-area: 3 / 4 / 4 / 5; } /* 戌 */
-    .grid-pos-9  { grid-area: 4 / 4 / 5 / 5; } /* 亥 */
-    .grid-pos-10 { grid-area: 4 / 3 / 5 / 4; } /* 子 */
-    .grid-pos-11 { grid-area: 4 / 2 / 5 / 3; } /* 丑 */
-    .grid-center { grid-area: 2 / 2 / 4 / 4; } /* 中宮 */
-
-    /* 宮位互動狀態 */
+    .grid-pos-3  { grid-column: 1; grid-row: 1; } /* 巳 */
+    .grid-pos-4  { grid-column: 2; grid-row: 1; } /* 午 */
+    .grid-pos-5  { grid-column: 3; grid-row: 1; } /* 未 */
+    .grid-pos-6  { grid-column: 4; grid-row: 1; } /* 申 */
+    .grid-pos-2  { grid-column: 1; grid-row: 2; } /* 辰 */
+    .grid-pos-7  { grid-column: 4; grid-row: 2; } /* 酉 */
+    .grid-pos-1  { grid-column: 1; grid-row: 3; } /* 卯 */
+    .grid-pos-8  { grid-column: 4; grid-row: 3; } /* 戌 */
+    .grid-pos-0  { grid-column: 1; grid-row: 4; } /* 寅 */
+    .grid-pos-11 { grid-column: 2; grid-row: 4; } /* 丑 */
+    .grid-pos-10 { grid-column: 3; grid-row: 4; } /* 子 */
+    .grid-pos-9  { grid-column: 4; grid-row: 4; } /* 亥 */
+    .center-palace {
+      grid-column: 2 / span 2;
+      grid-row: 2 / span 2;
+    }
     .palace-cell {
-      background: linear-gradient(160deg, #161b28 0%, #10131d 100%);
-      border: 1px solid rgba(217, 179, 108, 0.22);
-      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-      touch-action: manipulation;
+      background: linear-gradient(145deg, #131b2e, #0f1626);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      transition: all 0.2s ease;
     }
-
-    .palace-cell:active {
-      transform: scale(0.985);
-    }
-
     .palace-selected {
-      background: linear-gradient(160deg, #2d2314 0%, #1d1812 100%);
-      border: 2px solid #f59e0b !important;
-      box-shadow: inset 0 0 18px rgba(245, 158, 11, 0.28), 0 0 12px rgba(245, 158, 11, 0.2);
-      z-index: 10;
+      border: 1.5px solid #f59e0b !important;
+      background: linear-gradient(145deg, #292013, #1a1612) !important;
+      box-shadow: 0 0 15px rgba(245, 158, 11, 0.25);
     }
-
     .palace-sanfang {
-      background: linear-gradient(160deg, #172536 0%, #111926 100%);
-      border: 1.5px solid #38bdf8 !important;
-      box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.55) !important;
+      background: linear-gradient(145deg, #112236, #0e1929) !important;
     }
-
-    /* 四化徽章 */
-    .mutagen-lu   { background-color: #15803d; color: #dcfce7; } /* 化祿 */
-    .mutagen-quan { background-color: #b91c1c; color: #fee2e2; } /* 化權 */
-    .mutagen-ke   { background-color: #1d4ed8; color: #dbeafe; } /* 化科 */
-    .mutagen-ji   { background-color: #6b21a8; color: #f3e8ff; } /* 化忌 */
-
-    /* 自訂捲軸 */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0b0d14;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #2c3347;
-      border-radius: 3px;
-    }
+    .mutagen-lu   { background-color: #059669; color: #fff; }
+    .mutagen-quan { background-color: #d97706; color: #fff; }
+    .mutagen-ke   { background-color: #2563eb; color: #fff; }
+    .mutagen-ji   { background-color: #e11d48; color: #fff; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
-
-  <!-- 頂部控制列 -->
-  <header class="sticky top-0 z-30 bg-[#0d1019]/95 backdrop-blur-md border-b border-amber-500/20 px-4 py-3">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500/20 to-amber-700/10 border border-amber-400/40 flex items-center justify-center text-amber-300 font-serif-tc font-black text-lg shadow-inner">
+<body class="min-h-screen p-3 sm:p-5">
+  <div class="max-w-7xl mx-auto space-y-4">
+    <!-- 頂部控制列 -->
+    <header class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 font-bold text-lg">
           紫
         </div>
         <div>
-          <h1 class="font-serif-tc font-bold text-lg tracking-wider text-amber-200 leading-tight">
-            紫微斗數 · 本地 AI 命理師
-          </h1>
-          <p class="text-[11px] text-slate-400">iPad WebGPU 離線推演引擎 · 資料完全留存本機</p>
+          <h1 class="text-base sm:text-lg font-bold text-amber-200 tracking-wide">紫微斗數 · 本地 AI 命理師</h1>
+          <p class="text-xs text-slate-400">iPad WebGPU 離線推演引擎 · 資料完全留存本機</p>
         </div>
       </div>
 
-      <!-- 排盤輸入表單 -->
-      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-        <div class="flex items-center bg-[#151a27] border border-slate-700/80 rounded-xl px-2.5 py-1.5">
-          <label for="birthDate" class="text-xs text-slate-400 mr-1.5">國曆</label>
-          <input
-            type="date"
-            id="birthDate"
-            value="1995-08-15"
-            class="bg-transparent text-sm text-amber-100 focus:outline-none [color-scheme:dark]"
-          />
+      <!-- 生辰輸入表單 -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-950 border border-slate-700/80 rounded-xl px-2.5 py-1.5">
+          <label for="birthDate" class="text-xs text-slate-400">國曆</label>
+          <input id="birthDate" type="date" value="1992-08-09" class="bg-transparent text-xs sm:text-sm text-slate-100 focus:outline-none" />
         </div>
 
-        <div class="flex items-center bg-[#151a27] border border-slate-700/80 rounded-xl px-2.5 py-1.5">
-          <label for="birthTime" class="text-xs text-slate-400 mr-1.5">時辰</label>
-          <select id="birthTime" class="bg-[#151a27] text-sm text-amber-100 focus:outline-none">
+        <div class="flex items-center gap-1.5 bg-slate-950 border border-slate-700/80 rounded-xl px-2.5 py-1.5">
+          <label for="birthTime" class="text-xs text-slate-400">時辰</label>
+          <select id="birthTime" class="bg-slate-950 text-xs sm:text-sm text-slate-100 focus:outline-none">
             <option value="0">早子時 (00:00-01:00)</option>
             <option value="1">丑時 (01:00-03:00)</option>
             <option value="2">寅時 (03:00-05:00)</option>
@@ -138,452 +97,464 @@ html
           </select>
         </div>
 
-        <div class="flex bg-[#151a27] border border-slate-700/80 rounded-xl p-1">
-          <button
-            type="button"
-            id="genderMale"
-            data-gender="男"
-            class="gender-btn px-3 py-1 rounded-lg text-xs font-medium transition bg-amber-500/25 text-amber-200 border border-amber-400/40"
-          >
-            乾造 (男)
-          </button>
-          <button
-            type="button"
-            id="genderFemale"
-            data-gender="女"
-            class="gender-btn px-3 py-1 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200"
-          >
-            坤造 (女)
-          </button>
+        <div class="flex bg-slate-950 border border-slate-700/80 rounded-xl p-1">
+          <button type="button" data-gender="男" class="gender-btn px-3 py-1 rounded-lg text-xs font-medium transition bg-amber-500/25 text-amber-200 border border-amber-400/40">乾造 (男)</button>
+          <button type="button" data-gender="女" class="gender-btn px-3 py-1 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200">坤造 (女)</button>
         </div>
 
-        <button
-          id="btnArrange"
-          type="button"
-          class="bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 active:scale-95 text-slate-950 font-bold text-sm px-4 py-2 rounded-xl shadow-lg shadow-amber-900/30 transition cursor-pointer"
-        >
+        <button id="btnArrange" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-bold text-xs sm:text-sm transition shadow">
           立即排盤
         </button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- 主內容區：針對 iPad mini 橫向雙欄 / 直向堆疊優化 -->
-  <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
-
-    <!-- 左側 / 上方：紫微斗數十二宮位傳統方盤 -->
-    <section class="lg:col-span-7 flex flex-col">
-      <div class="flex items-center justify-between mb-2 px-1">
-        <div class="flex items-center gap-3 text-xs">
-          <span class="inline-flex items-center gap-1.5 text-amber-300">
-            <span class="w-2.5 h-2.5 rounded-sm bg-amber-500/40 border border-amber-400"></span>
-            本宮 (點擊切換)
-          </span>
-          <span class="inline-flex items-center gap-1.5 text-sky-300">
-            <span class="w-2.5 h-2.5 rounded-sm bg-sky-500/30 border border-sky-400"></span>
-            三方四正 (對宮與三合)
-          </span>
+    <!-- 主內容區：左側十二宮盤 + 右側 AI 解盤面板 -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- 左側命盤區 -->
+      <section class="lg:col-span-7 bg-slate-900/70 border border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-2.5 text-xs text-slate-400">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500/60 border border-amber-400"></span> 本宮 (點擊切換)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500/40 border border-sky-400"></span> 三方四正 (對宮與三合)</span>
+          </div>
+          <span id="statusText" class="text-amber-300/90">載入排盤引擎中...</span>
         </div>
-        <span id="statusText" class="text-xs text-slate-400">載入排盤引擎中...</span>
-      </div>
 
-      <!-- 4x4 傳統方盤網格 -->
-      <div
-        id="astrolabeGrid"
-        class="grid grid-cols-4 grid-rows-4 gap-1.5 sm:gap-2 aspect-[4/3.85] w-full bg-[#090b10] p-1.5 sm:p-2 rounded-2xl border border-amber-500/25 shadow-2xl"
-      >
-        <!-- 中宮資訊區 -->
-        <div class="grid-center bg-gradient-to-b from-[#131826] to-[#0e111b] rounded-xl border border-amber-500/20 p-2.5 sm:p-4 flex flex-col justify-between relative overflow-hidden">
-          <div class="absolute -right-6 -bottom-6 text-7xl font-serif-tc text-amber-500/[0.04] select-none pointer-events-none">
-            斗數
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between border-b border-slate-800 pb-1.5 mb-2">
-              <span class="font-serif-tc font-bold text-amber-300 text-sm sm:text-base tracking-widest">命盤總綱</span>
-              <span id="fiveElementsTag" class="text-xs px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-400/30 font-medium">
-                --
-              </span>
+        <!-- 十二宮方盤 -->
+        <div id="astrolabeGrid" class="ziwei-grid">
+          <!-- 中宮資訊卡 -->
+          <div class="center-palace bg-slate-950/90 border border-amber-500/25 rounded-xl p-3 flex flex-col justify-between relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+              <span class="text-xs font-bold text-amber-300 tracking-wider">命盤總綱</span>
+              <span id="fiveElementsTag" class="text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/30">--</span>
             </div>
-            <div id="centerBasicInfo" class="space-y-1 text-xs sm:text-[13px] text-slate-300 leading-relaxed">
-              <p class="text-slate-400">請選擇生辰並點擊排盤</p>
+            <div id="centerBasicInfo" class="text-[11px] sm:text-xs text-slate-300 space-y-1 my-auto leading-relaxed">
+              請選擇生辰並點擊排盤
             </div>
-          </div>
-
-          <div class="bg-[#0b0e17]/90 rounded-lg p-2 border border-slate-800/80 mt-2">
-            <div class="text-[11px] text-slate-400 mb-0.5">目前聚焦三方四正</div>
-            <div id="sanfangSummary" class="text-xs text-sky-300 font-medium truncate">
-              請點擊任一宮位
+            <div class="pt-1.5 border-t border-slate-800/80">
+              <div class="text-[10px] text-slate-400">目前聚焦三方四正</div>
+              <div id="sanfangSummary" class="text-[11px] text-sky-300 font-medium truncate">請點擊任一宮位</div>
             </div>
           </div>
         </div>
-        <!-- 十二宮位將由 JS 動態注入 -->
-      </div>
-    </section>
+      </section>
 
-    <!-- 右側 / 下方：iPad 本地 WebGPU AI 算力與大師解盤區 -->
-    <section class="lg:col-span-5 flex flex-col gap-3">
-
-      <!-- 本地 AI 模型控制卡片 -->
-      <div class="bg-[#131722] border border-amber-500/25 rounded-2xl p-4 shadow-xl">
-        <div class="flex items-start justify-between gap-2 mb-3">
-          <div>
-            <h2 class="font-serif-tc font-bold text-base text-amber-200 flex items-center gap-2">
-              <span>本地 GPU 神算引擎</span>
-              <span id="aiBadge" class="text-[11px] font-sans px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
-                尚未載入模型
-              </span>
+      <!-- 右側本地 AI 解盤區 -->
+      <section class="lg:col-span-5 bg-slate-900/70 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between space-y-3">
+        <!-- 模型狀態與下載控制 -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-slate-100 flex items-center gap-2">
+              <span>🧠 本地 GPU 神算引擎</span>
             </h2>
-            <p class="text-xs text-slate-400 mt-0.5">
-              模型：<code class="text-amber-300/90">Qwen2.5-1.5B-Instruct-q4f16_1-MLC</code> (~950MB)
-            </p>
+            <span id="aiBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+              尚未載入模型
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400">
+            模型：<code class="text-amber-300/90">Qwen2.5-1.5B-Instruct-q4f16_1-MLC</code> (~950MB)
+          </p>
+
+          <div id="webgpuWarning" class="hidden text-xs text-rose-300 bg-rose-950/60 border border-rose-500/40 rounded-lg p-2.5 leading-relaxed"></div>
+
+          <div id="progressContainer" class="hidden space-y-1.5">
+            <div class="flex justify-between text-[11px] text-slate-300">
+              <span id="progressLabel" class="truncate pr-2">準備初始化 WebGPU...</span>
+              <span id="progressPercent" class="font-mono text-amber-300">0%</span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+              <div id="progressBar" class="bg-gradient-to-r from-amber-500 to-amber-300 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button id="btnDownloadModel" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-semibold text-amber-200 border border-amber-400/30 transition">
+              ⬇️ 下載本地 AI 模型
+            </button>
+            <button id="btnInterpret" type="button" disabled class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:pointer-events-none active:scale-95 text-xs font-bold text-slate-950 transition">
+              🔮 AI 大師解盤
+            </button>
           </div>
         </div>
 
-        <!-- 下載進度條區塊 -->
-請謹慎使用程式碼。
-準備初始化 WebGPU...
-0%
+        <!-- 選中宮位星曜摘要 -->
+        <div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-3 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h3 id="selectedPalaceTitle" class="text-xs font-bold text-amber-300">宮位解析：尚未選擇</h3>
+            <button id="btnStopAI" type="button" class="hidden text-[11px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40">
+              停止生成
+            </button>
+          </div>
+          <p id="palaceStarSummary" class="text-[11px] text-slate-300 leading-relaxed whitespace-pre-line">
+            點擊左側命盤任一宮位，檢視本宮與三方四正星曜結構。
+          </p>
+        </div>
 
+        <!-- AI 串流解盤輸出框 -->
+        <div class="flex-1 flex flex-col min-h-[240px]">
+          <div id="aiOutputBox" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed overflow-y-auto whitespace-pre-wrap">
+點擊「下載本地 AI 模型」完成初始化後，選擇任一宮位並按下「AI 大師解盤」，即可於 iPad 本機離線推演命理。</div>
+        </div>
+      </section>
+    </main>
+  </div>
 
+  <script type="module">
+    import { astro } from 'https://esm.sh/iztro@2.5.0';
 
+    const state = {
+      gender: '男',
+      astrolabe: null,
+      selectedIndex: 0,
+      engine: null,
+      isModelReady: false,
+      isGenerating: false,
+      webllmModule: null
+    };
 
-⬇️ 下載本地 AI 模型
-🔮 AI 大師解盤
+    const els = {
+      birthDate: document.getElementById('birthDate'),
+      birthTime: document.getElementById('birthTime'),
+      genderBtns: document.querySelectorAll('.gender-btn'),
+      btnArrange: document.getElementById('btnArrange'),
+      statusText: document.getElementById('statusText'),
+      astrolabeGrid: document.getElementById('astrolabeGrid'),
+      fiveElementsTag: document.getElementById('fiveElementsTag'),
+      centerBasicInfo: document.getElementById('centerBasicInfo'),
+      sanfangSummary: document.getElementById('sanfangSummary'),
+      btnDownloadModel: document.getElementById('btnDownloadModel'),
+      btnInterpret: document.getElementById('btnInterpret'),
+      btnStopAI: document.getElementById('btnStopAI'),
+      aiBadge: document.getElementById('aiBadge'),
+      progressContainer: document.getElementById('progressContainer'),
+      progressLabel: document.getElementById('progressLabel'),
+      progressPercent: document.getElementById('progressPercent'),
+      progressBar: document.getElementById('progressBar'),
+      webgpuWarning: document.getElementById('webgpuWarning'),
+      selectedPalaceTitle: document.getElementById('selectedPalaceTitle'),
+      palaceStarSummary: document.getElementById('palaceStarSummary'),
+      aiOutputBox: document.getElementById('aiOutputBox')
+    };
 
-宮位解析：尚未選擇
+    function getSanFangIndices(index) {
+      return {
+        self: index,
+        opposite: (index + 6) % 12,
+        trine1: (index + 4) % 12,
+        trine2: (index + 8) % 12
+      };
+    }
 
+    function getMutagenClass(mutagen) {
+      if (!mutagen) return '';
+      if (mutagen.includes('祿')) return 'mutagen-lu';
+      if (mutagen.includes('權')) return 'mutagen-quan';
+      if (mutagen.includes('科')) return 'mutagen-ke';
+      if (mutagen.includes('忌')) return 'mutagen-ji';
+      return 'bg-amber-600 text-white';
+    }
 
+    function renderStarTag(star, type) {
+      let colorClass = 'text-slate-300';
+      if (type === 'major') colorClass = 'text-amber-300 font-bold';
+      else if (type === 'minor') colorClass = 'text-sky-300';
+      else if (type === 'adjective') colorClass = 'text-slate-400 text-[10px]';
 
-停止生成
+      const brightness = star.brightness ? `<span class="text-[9px] text-slate-400 ml-0.5">${star.brightness}</span>` : '';
+      const mutagen = star.mutagen
+        ? `<span class="text-[9px] px-1 rounded ml-0.5 font-bold ${getMutagenClass(star.mutagen)}">${star.mutagen}</span>`
+        : '';
 
-點擊左側命盤任一宮位，檢視本宮與三方四正星曜結構。
-點擊「下載本地 AI 模型」完成初始化後
-選擇任一宮位並按下「AI 大師解盤」，即可於 iPad 本機離線推演命理。
-import { astro } from 'https://esm.run/iztro';
-// 全域狀態管理
-const state = {
-gender: '男',
-astrolabe: null,
-selectedIndex: 0,
-engine: null,
-isModelReady: false,
-isGenerating: false,
-webllmModule: null
-};
-// DOM 元素參照
-const els = {
-birthDate: document.getElementById('birthDate'),
-birthTime: document.getElementById('birthTime'),
-genderBtns: document.querySelectorAll('.gender-btn'),
-btnArrange: document.getElementById('btnArrange'),
-statusText: document.getElementById('statusText'),
-astrolabeGrid: document.getElementById('astrolabeGrid'),
-fiveElementsTag: document.getElementById('fiveElementsTag'),
-centerBasicInfo: document.getElementById('centerBasicInfo'),
-sanfangSummary: document.getElementById('sanfangSummary'),
-btnDownloadModel: document.getElementById('btnDownloadModel'),
-btnInterpret: document.getElementById('btnInterpret'),
-btnStopAI: document.getElementById('btnStopAI'),
-aiBadge: document.getElementById('aiBadge'),
-progressContainer: document.getElementById('progressContainer'),
-progressLabel: document.getElementById('progressLabel'),
-progressPercent: document.getElementById('progressPercent'),
-progressBar: document.getElementById('progressBar'),
-webgpuWarning: document.getElementById('webgpuWarning'),
-selectedPalaceTitle: document.getElementById('selectedPalaceTitle'),
-palaceStarSummary: document.getElementById('palaceStarSummary'),
-aiOutputBox: document.getElementById('aiOutputBox')
-};
-// 地支對應網格位置索引 (iztro 預設 palaces 陣列索引 0 為寅宮，依序順時針至 11 丑宮)
-// 計算三方四正索引：對宮 (+6)，三合宮 (+4, +8)
-function getSanFangIndices(index) {
-return {
-self: index,
-opposite: (index + 6) % 12,
-trine1: (index + 4) % 12,
-trine2: (index + 8) % 12
-};
-}
-// 取得四化樣式
-function getMutagenClass(mutagen) {
-if (!mutagen) return '';
-if (mutagen.includes('祿')) return 'mutagen-lu';
-if (mutagen.includes('權')) return 'mutagen-quan';
-if (mutagen.includes('科')) return 'mutagen-ke';
-if (mutagen.includes('忌')) return 'mutagen-ji';
-return 'bg-amber-600 text-white';
-}
-// 格式化單顆星曜 HTML
-function renderStarTag(star, type) {
-let colorClass = 'text-slate-300';
-if (type === 'major') colorClass = 'text-amber-300 font-bold';
-else if (type === 'minor') colorClass = 'text-sky-300';
-else if (type === 'adjective') colorClass = 'text-slate-400 text-[10px]';
-const brightness = star.brightness ? <span class="text-[9px] text-slate-400 ml-0.5">${star.brightness}</span> : '';
-const mutagen = star.mutagen
-? <span class="ml-0.5 px-1 rounded text-[9px] font-bold ${getMutagenClass(star.mutagen)}">${star.mutagen}</span>
-: '';
-return <span class="inline-flex items-center leading-tight ${colorClass}">${star.name}${brightness}${mutagen}</span>;
-}
-// 渲染十二宮位方盤
-function renderAstrolabe() {
-if (!state.astrolabe) return;
-// 清除舊有宮位卡片 (保留中宮)
-const oldCells = els.astrolabeGrid.querySelectorAll('.palace-cell');
-oldCells.forEach(cell => cell.remove());
-const data = state.astrolabe;
-els.fiveElementsTag.textContent = data.fiveElementsClass || '';
-els.centerBasicInfo.innerHTML = <div class="grid grid-cols-2 gap-x-2 gap-y-0.5"> <div><span class="text-slate-400">陽曆：</span>${data.solarDate}</div> <div><span class="text-slate-400">性別：</span>${data.gender} (${data.sign})</div> <div class="col-span-2"><span class="text-slate-400">農曆：</span>${data.lunarDate}</div> <div class="col-span-2"><span class="text-slate-400">四柱：</span><span class="text-amber-200/90">${data.chineseDate}</span></div> <div><span class="text-slate-400">命主：</span>${data.soul}</div> <div><span class="text-slate-400">身主：</span>${data.body}</div> </div>;
-const sanfang = getSanFangIndices(state.selectedIndex);
-const sanfangSet = new Set([sanfang.opposite, sanfang.trine1, sanfang.trine2]);
-data.palaces.forEach((palace, idx) => {
-const cell = document.createElement('div');
-const isSelected = idx === state.selectedIndex;
-const isSanfang = sanfangSet.has(idx);
-let highlightClass = '';
-if (isSelected) highlightClass = 'palace-selected';
-else if (isSanfang) highlightClass = 'palace-sanfang';
-cell.className = palace-cell grid-pos-${idx} ${highlightClass} rounded-xl p-1.5 sm:p-2 flex flex-col justify-between cursor-pointer select-none overflow-hidden relative;
-cell.dataset.index = idx;
-// 主星列表
-const majorHtml = palace.majorStars.length > 0
-? palace.majorStars.map(s => renderStarTag(s, 'major')).join(' ')
-: '無主星';
-// 輔星列表
-const minorHtml = palace.minorStars
-.map(s => renderStarTag(s, 'minor'))
-.join(' ');
-// 雜曜（精簡顯示前4顆避免小螢幕溢出）
-const adjHtml = palace.adjectiveStars
-.slice(0, 4)
-.map(s => renderStarTag(s, 'adjective'))
-.join(' ');
-// 大限與小限
-const decadalRange = palace.decadal ? ${palace.decadal.range[0]}-${palace.decadal.range[1]} : '';
-const bodyBadge = palace.isBodyPalace
-? '身宮'
-: '';
-// 三方四正標記
-let relationTag = '';
-if (idx === sanfang.opposite) relationTag = '對宮';
-else if (idx === sanfang.trine1 || idx === sanfang.trine2) relationTag = '三合';
-cell.innerHTML = `
-${majorHtml}
+      return `<span class="inline-flex items-center text-[11px] leading-tight mr-1 ${colorClass}">${star.name}${brightness}${mutagen}</span>`;
+    }
 
+    function renderAstrolabe() {
+      if (!state.astrolabe) return;
 
-${minorHtml}
+      const oldCells = els.astrolabeGrid.querySelectorAll('.palace-cell');
+      oldCells.forEach(cell => cell.remove());
 
+      const data = state.astrolabe;
+      els.fiveElementsTag.textContent = data.fiveElementsClass || '';
+      els.centerBasicInfo.innerHTML = `
+        <div><span class="text-slate-400">陽曆：</span>${data.solarDate}</div>
+        <div><span class="text-slate-400">農曆：</span>${data.lunarDate}</div>
+        <div><span class="text-slate-400">四柱：</span>${data.chineseDate}</div>
+        <div><span class="text-slate-400">命主：</span>${data.soul} ｜ <span class="text-slate-400">身主：</span>${data.body}</div>
+      `;
 
-${adjHtml}
+      const sanfang = getSanFangIndices(state.selectedIndex);
+      const sanfangSet = new Set([sanfang.opposite, sanfang.trine1, sanfang.trine2]);
 
-${decadalRange}
-${palace.heavenlyStem}${palace.earthlyBranch}
-${relationTag}
+      data.palaces.forEach((palace, idx) => {
+        const cell = document.createElement('div');
+        const isSelected = idx === state.selectedIndex;
+        const isSanfang = sanfangSet.has(idx);
 
+        let highlightClass = '';
+        if (isSelected) highlightClass = 'palace-selected';
+        else if (isSanfang) highlightClass = 'palace-sanfang';
 
-${palace.name}
+        cell.className = `palace-cell grid-pos-${idx} ${highlightClass} rounded-xl p-1.5 sm:p-2 flex flex-col justify-between cursor-pointer select-none overflow-hidden relative`;
+        cell.dataset.index = idx;
 
-${bodyBadge}
+        const majorHtml = palace.majorStars.length > 0
+          ? palace.majorStars.map(s => renderStarTag(s, 'major')).join('')
+          : '<span class="text-[10px] text-slate-500">無主星</span>';
 
+        const minorHtml = palace.minorStars
+          .map(s => renderStarTag(s, 'minor'))
+          .join('');
 
+        const adjHtml = palace.adjectiveStars
+          .slice(0, 3)
+          .map(s => renderStarTag(s, 'adjective'))
+          .join('');
 
-`;
-cell.addEventListener('click', () => {
-state.selectedIndex = idx;
-renderAstrolabe();
-updateSelectedPalacePanel();
-});
-els.astrolabeGrid.appendChild(cell);
-});
-updateSelectedPalacePanel();
-}
-// 格式化單一宮位星曜文字描述（供介面與 AI Prompt 使用）
-function describePalaceStars(palace) {
-const majors = palace.majorStars.length > 0
-? palace.majorStars.map(s => ${s.name}${s.brightness ? (${s.brightness}): ''}${s.mutagen ?[化${s.mutagen}] : ''}).join('、')
-: '無主星（借對宮星曜）';
-const minors = palace.minorStars.length > 0
-? palace.minorStars.map(s => ${s.name}${s.mutagen ? [化${s.mutagen}] : ''}).join('、')
-: '無';
-return { majors, minors };
-}
-// 更新右側選中宮位面板
-function updateSelectedPalacePanel() {
-if (!state.astrolabe) return;
-const palaces = state.astrolabe.palaces;
-const sf = getSanFangIndices(state.selectedIndex);
-const pSelf = palaces[sf.self];
-const pOpp = palaces[sf.opposite];
-const pTri1 = palaces[sf.trine1];
-const pTri2 = palaces[sf.trine2];
-els.sanfangSummary.textContent = 本宮【${pSelf.name}】｜對宮【${pOpp.name}】｜三合【${pTri1.name}、${pTri2.name}】;
-els.selectedPalaceTitle.textContent = 宮位解析：${pSelf.name}（${pSelf.heavenlyStem}${pSelf.earthlyBranch}宮）;
-const selfDesc = describePalaceStars(pSelf);
-const oppDesc = describePalaceStars(pOpp);
-const tri1Desc = describePalaceStars(pTri1);
-const tri2Desc = describePalaceStars(pTri2);
-els.palaceStarSummary.innerHTML = <div><span class="text-amber-300 font-bold">本宮【${pSelf.name}】：</span>主星「${selfDesc.majors}」｜輔星「${selfDesc.minors}」</div> <div><span class="text-sky-300 font-medium">對宮【${pOpp.name}】：</span>主星「${oppDesc.majors}」｜輔星「${oppDesc.minors}」</div> <div><span class="text-sky-300 font-medium">三合【${pTri1.name}】：</span>主星「${tri1Desc.majors}」</div> <div><span class="text-sky-300 font-medium">三合【${pTri2.name}】：</span>主星「${tri2Desc.majors}」</div>;
-}
-// 執行排盤
-function arrangeChart() {
-try {
-const dateStr = els.birthDate.value;
-const timeIndex = parseInt(els.birthTime.value, 10);
-if (!dateStr) return;
-// 呼叫 iztro 國曆排盤
-const result = astro.bySolar(dateStr, timeIndex, state.gender, true, 'zh-TW');
-state.astrolabe = result;
-// 預設自動聚焦「命宮」
-const soulIdx = result.palaces.findIndex(p => p.name === '命宮');
-state.selectedIndex = soulIdx >= 0 ? soulIdx : 0;
-els.statusText.textContent = 排盤完成 (${result.lunarDate});
-renderAstrolabe();
-} catch (err) {
-console.error('排盤發生錯誤:', err);
-els.statusText.textContent = '排盤失敗，請確認日期格式';
-}
-}
-// 檢查瀏覽器 WebGPU 支援度
-function checkWebGPUSupport() {
-if (!navigator.gpu) {
-els.webgpuWarning.classList.remove('hidden');
-els.webgpuWarning.innerHTML = '⚠️ 偵測到此瀏覽器未開啟 WebGPU。請確認您使用 iPadOS 17.4+ 的 Safari，並於「設定 > Safari > 進階 > Feature Flags」中確認 WebGPU 已啟用。';
-return false;
-}
-return true;
-}
-// 下載並初始化本地 WebLLM 模型 (iPad 防閃退輕量配置)
-async function initLocalLLM() {
-if (state.isModelReady) return;
-if (!checkWebGPUSupport()) return;
-const MODEL_ID = 'Qwen2.5-1.5B-Instruct-q4f16_1-MLC';
-els.btnDownloadModel.disabled = true;
-els.btnDownloadModel.innerHTML = '⏳ 正在載入引擎...';
-els.progressContainer.classList.remove('hidden');
-els.aiBadge.textContent = '下載快取中...';
-els.aiBadge.className = 'text-[11px] font-sans px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30';
-try {
-if (!state.webllmModule) {
-state.webllmModule = await import('https://esm.run/@mlc-ai/web-llm');
-}
-const initProgressCallback = (report) => {
-const pct = Math.round((report.progress || 0) * 100);
-els.progressPercent.textContent = ${pct}%;
-els.progressBar.style.width = ${pct}%;
-els.progressLabel.textContent = report.text || '下載模型權重中...';
-};
-// 針對 iPad 記憶體限制：使用 CreateMLCEngine 載入 1.5B q4f16_1 模型並限制 context_window_size 避免 OOM 閃退
-state.engine = await state.webllmModule.CreateMLCEngine(MODEL_ID, {
-initProgressCallback,
-chatOpts: {
-context_window_size: 2048
-}
-});
-state.isModelReady = true;
-els.progressPercent.textContent = '100%';
-els.progressBar.style.width = '100%';
-els.progressLabel.textContent = '本地 WebGPU 模型已就緒（已快取於本機）';
-els.aiBadge.textContent = '🟢 本地 GPU 就緒';
-els.aiBadge.className = 'text-[11px] font-sans px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
-els.btnDownloadModel.innerHTML = '✅ 模型已就緒';
-els.btnInterpret.disabled = false;
-} catch (err) {
-console.error('WebLLM 載入失敗:', err);
-els.btnDownloadModel.disabled = false;
-els.btnDownloadModel.innerHTML = '🔄 重新下載模型';
-els.aiBadge.textContent = '🔴 載入失敗';
-els.aiBadge.className = 'text-[11px] font-sans px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40';
-els.webgpuWarning.classList.remove('hidden');
-els.webgpuWarning.textContent = 模型初始化錯誤：${err.message || err}。建議關閉其他 Safari 分頁以釋放記憶體後重試。;
-}
-}
-// 組合繁體中文紫微斗數 Prompt 並進行串流解盤
-async function runAIInterpretation() {
-if (!state.isModelReady || !state.engine || !state.astrolabe || state.isGenerating) return;
-const palaces = state.astrolabe.palaces;
-const sf = getSanFangIndices(state.selectedIndex);
-const pSelf = palaces[sf.self];
-const pOpp = palaces[sf.opposite];
-const pTri1 = palaces[sf.trine1];
-const pTri2 = palaces[sf.trine2];
-const selfDesc = describePalaceStars(pSelf);
-const oppDesc = describePalaceStars(pOpp);
-const tri1Desc = describePalaceStars(pTri1);
-const tri2Desc = describePalaceStars(pTri2);
-const prompt = `你是一位精通台灣傳統紫微斗數（三合派與飛星四化）的資深命理大師。請根據以下命盤結構，為命主進行專業、溫暖、條理分明且具備現代生活建議的深度解盤（請全程使用繁體中文，語氣沉穩有洞察力）：
+        const decadalRange = palace.decadal ? `${palace.decadal.range[0]}-${palace.decadal.range[1]}` : '';
+        const bodyBadge = palace.isBodyPalace ? '<span class="text-[9px] px-1 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">身宮</span>' : '';
+
+        let relationTag = '';
+        if (idx === sanfang.opposite) relationTag = '<span class="text-[9px] text-sky-300">對宮</span>';
+        else if (idx === sanfang.trine1 || idx === sanfang.trine2) relationTag = '<span class="text-[9px] text-sky-300">三合</span>';
+
+        cell.innerHTML = `
+          <div class="space-y-0.5">
+            <div class="flex flex-wrap">${majorHtml}</div>
+            <div class="flex flex-wrap">${minorHtml}</div>
+            <div class="flex flex-wrap">${adjHtml}</div>
+          </div>
+          <div class="flex items-end justify-between pt-1 mt-1 border-t border-slate-800/70">
+            <div class="flex flex-col">
+              <span class="text-[9px] text-slate-400 font-mono">${decadalRange}</span>
+              <span class="text-[10px] text-slate-400 font-bold">${palace.heavenlyStem}${palace.earthlyBranch}</span>
+            </div>
+            <div class="flex flex-col items-end gap-0.5">
+              ${relationTag}
+              <div class="flex items-center gap-1">
+                ${bodyBadge}
+                <span class="text-[11px] font-bold text-slate-100">${palace.name}</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        cell.addEventListener('click', () => {
+          state.selectedIndex = idx;
+          renderAstrolabe();
+        });
+
+        els.astrolabeGrid.appendChild(cell);
+      });
+
+      updateSelectedPalacePanel();
+    }
+
+    function describePalaceStars(palace) {
+      const majors = palace.majorStars.length > 0
+        ? palace.majorStars.map(s => `${s.name}${s.brightness ? `(${s.brightness})` : ''}${s.mutagen ? `[化${s.mutagen}]` : ''}`).join('、')
+        : '無主星（借對宮星曜）';
+      const minors = palace.minorStars.length > 0
+        ? palace.minorStars.map(s => `${s.name}${s.mutagen ? `[化${s.mutagen}]` : ''}`).join('、')
+        : '無';
+      return { majors, minors };
+    }
+
+    function updateSelectedPalacePanel() {
+      if (!state.astrolabe) return;
+      const palaces = state.astrolabe.palaces;
+      const sf = getSanFangIndices(state.selectedIndex);
+
+      const pSelf = palaces[sf.self];
+      const pOpp = palaces[sf.opposite];
+      const pTri1 = palaces[sf.trine1];
+      const pTri2 = palaces[sf.trine2];
+
+      els.sanfangSummary.textContent = `本宮【${pSelf.name}】｜對宮【${pOpp.name}】｜三合【${pTri1.name}、${pTri2.name}】`;
+      els.selectedPalaceTitle.textContent = `宮位解析：${pSelf.name}（${pSelf.heavenlyStem}${pSelf.earthlyBranch}宮）`;
+
+      const selfDesc = describePalaceStars(pSelf);
+      const oppDesc = describePalaceStars(pOpp);
+      const tri1Desc = describePalaceStars(pTri1);
+      const tri2Desc = describePalaceStars(pTri2);
+
+      els.palaceStarSummary.textContent =
+        `本宮【${pSelf.name}】：主星「${selfDesc.majors}」｜輔星「${selfDesc.minors}」\n` +
+        `對宮【${pOpp.name}】：主星「${oppDesc.majors}」｜輔星「${oppDesc.minors}」\n` +
+        `三合【${pTri1.name}】：主星「${tri1Desc.majors}」\n` +
+        `三合【${pTri2.name}】：主星「${tri2Desc.majors}」`;
+    }
+
+    function arrangeChart() {
+      try {
+        const dateStr = els.birthDate.value;
+        const timeIndex = parseInt(els.birthTime.value, 10);
+        if (!dateStr) return;
+
+        const result = astro.bySolar(dateStr, timeIndex, state.gender, true, 'zh-TW');
+        state.astrolabe = result;
+
+        const soulIdx = result.palaces.findIndex(p => p.name === '命宮');
+        state.selectedIndex = soulIdx >= 0 ? soulIdx : 0;
+
+        els.statusText.textContent = `排盤完成 (${result.lunarDate})`;
+        renderAstrolabe();
+      } catch (err) {
+        console.error('排盤發生錯誤:', err);
+        els.statusText.textContent = `排盤失敗：${err.message}`;
+      }
+    }
+
+    function checkWebGPUSupport() {
+      if (!navigator.gpu) {
+        els.webgpuWarning.classList.remove('hidden');
+        els.webgpuWarning.textContent = '⚠️ 偵測到此瀏覽器未開啟 WebGPU，請確認使用新版 iPadOS Safari 瀏覽器開啟此頁面。';
+        return false;
+      }
+      return true;
+    }
+
+    async function initLocalLLM() {
+      if (state.isModelReady) return;
+      if (!checkWebGPUSupport()) return;
+
+      const MODEL_ID = 'Qwen2.5-1.5B-Instruct-q4f16_1-MLC';
+      els.btnDownloadModel.disabled = true;
+      els.btnDownloadModel.textContent = '⏳ 正在載入引擎...';
+      els.progressContainer.classList.remove('hidden');
+      els.aiBadge.textContent = '下載快取中...';
+      els.aiBadge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30';
+
+      try {
+        if (!state.webllmModule) {
+          state.webllmModule = await import('https://esm.sh/@mlc-ai/web-llm@0.2.79');
+        }
+
+        const initProgressCallback = (report) => {
+          const pct = Math.round((report.progress || 0) * 100);
+          els.progressPercent.textContent = `${pct}%`;
+          els.progressBar.style.width = `${pct}%`;
+          els.progressLabel.textContent = report.text || '下載模型權重中...';
+        };
+
+        state.engine = await state.webllmModule.CreateMLCEngine(MODEL_ID, {
+          initProgressCallback,
+          chatOpts: { context_window_size: 2048 }
+        });
+
+        state.isModelReady = true;
+        els.progressPercent.textContent = '100%';
+        els.progressBar.style.width = '100%';
+        els.progressLabel.textContent = '本地 WebGPU 模型已就緒（已快取於本機）';
+        els.aiBadge.textContent = '🟢 本地 GPU 就緒';
+        els.aiBadge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+        els.btnDownloadModel.textContent = '✅ 模型已就緒';
+        els.btnInterpret.disabled = false;
+      } catch (err) {
+        console.error('WebLLM 載入失敗:', err);
+        els.btnDownloadModel.disabled = false;
+        els.btnDownloadModel.textContent = '🔄 重新下載模型';
+        els.aiBadge.textContent = '🔴 載入失敗';
+        els.aiBadge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40';
+        els.webgpuWarning.classList.remove('hidden');
+        els.webgpuWarning.textContent = `模型初始化錯誤：${err.message || err}。建議關閉其他 Safari 分頁釋放記憶體後重試。`;
+      }
+    }
+
+    async function runAIInterpretation() {
+      if (!state.isModelReady || !state.engine || !state.astrolabe || state.isGenerating) return;
+
+      const palaces = state.astrolabe.palaces;
+      const sf = getSanFangIndices(state.selectedIndex);
+      const pSelf = palaces[sf.self];
+      const pOpp = palaces[sf.opposite];
+      const pTri1 = palaces[sf.trine1];
+      const pTri2 = palaces[sf.trine2];
+
+      const selfDesc = describePalaceStars(pSelf);
+      const oppDesc = describePalaceStars(pOpp);
+      const tri1Desc = describePalaceStars(pTri1);
+      const tri2Desc = describePalaceStars(pTri2);
+
+      const prompt = `你是一位精通台灣傳統紫微斗數（三合派與飛星四化）的資深命理大師。請根據以下命盤結構，為命主進行專業、溫暖、條理分明且具備現代生活建議的深度解盤（請全程使用繁體中文）：
+
 【基本命盤資料】
 • 性別：${state.astrolabe.gender}（${state.astrolabe.fiveElementsClass}）
 • 農曆生辰：${state.astrolabe.lunarDate}
 • 聚焦宮位：【${pSelf.name}】（位於${pSelf.heavenlyStem}${pSelf.earthlyBranch}宮，大限 ${pSelf.decadal.range[0]}-${pSelf.decadal.range[1]} 歲）
+
 【三方四正星曜組合】
 1. 本宮【${pSelf.name}】：主星（${selfDesc.majors}）、輔星（${selfDesc.minors}）
 2. 對宮【${pOpp.name}】：主星（${oppDesc.majors}）、輔星（${oppDesc.minors}）
 3. 三合宮【${pTri1.name}】：主星（${tri1Desc.majors}）、輔星（${tri1Desc.minors}）
 4. 三合宮【${pTri2.name}】：主星（${tri2Desc.majors}）、輔星（${tri2Desc.minors}）
+
 請依序針對以下三個面向解析：
 一、【核心格局與星曜特質】：解析本宮主星與輔星（若有四化請重點分析）帶來的性格或運勢核心。
 二、【三方四正聯動影響】：說明對宮與三合宮如何支援或牽動此宮位。
-三、【大師開運與行動建議】：給予具體可執行的現代生活與心態調整建議（約 300-450 字即可，避免冗長）。`;
-state.isGenerating = true;
-els.btnInterpret.disabled = true;
-els.btnStopAI.classList.remove('hidden');
-els.aiOutputBox.textContent = '🔮 大師正在推演星象與四化氣數...\n\n';
-let fullText = '';
-try {
-const chunks = await state.engine.chat.completions.create({
-messages: [
-{ role: 'system', content: '你是精通繁體中文的紫微斗數命理大師，擅長將傳統星曜與三方四正轉化為精準且具啟發性的現代解析。' },
-{ role: 'user', content: prompt }
-],
-temperature: 0.7,
-max_tokens: 768,
-stream: true
-});
-for await (const chunk of chunks) {
-if (!state.isGenerating) break;
-const delta = chunk.choices[0]?.delta?.content || '';
-fullText += delta;
-els.aiOutputBox.textContent = fullText;
-els.aiOutputBox.scrollTop = els.aiOutputBox.scrollHeight;
-}
-} catch (err) {
-console.error('推論中斷或失敗:', err);
-els.aiOutputBox.textContent += \n\n[推演中斷：${err.message || '記憶體不足或使用者停止'}];
-} finally {
-state.isGenerating = false;
-els.btnInterpret.disabled = false;
-els.btnStopAI.classList.add('hidden');
-}
-}
-// 綁定性別切換事件
-els.genderBtns.forEach(btn => {
-btn.addEventListener('click', () => {
-state.gender = btn.dataset.gender;
-els.genderBtns.forEach(b => {
-if (b.dataset.gender === state.gender) {
-b.className = 'gender-btn px-3 py-1 rounded-lg text-xs font-medium transition bg-amber-500/25 text-amber-200 border border-amber-400/40';
-} else {
-b.className = 'gender-btn px-3 py-1 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200';
-}
-});
-arrangeChart();
-});
-});
-// 綁定按鈕事件
-els.btnArrange.addEventListener('click', arrangeChart);
-els.btnDownloadModel.addEventListener('click', initLocalLLM);
-els.btnInterpret.addEventListener('click', runAIInterpretation);
-els.btnStopAI.addEventListener('click', () => {
-state.isGenerating = false;
-if (state.engine && typeof state.engine.interruptGenerate === 'function') {
-state.engine.interruptGenerate();
-}
-});
-// 頁面載入後自動執行首次預設排盤
-window.addEventListener('DOMContentLoaded', () => {
-checkWebGPUSupport();
-arrangeChart();
-});
+三、【大師開運與行動建議】：給予具體可執行的現代生活與心態調整建議（約 300-450 字即可）。`;
 
+      state.isGenerating = true;
+      els.btnInterpret.disabled = true;
+      els.btnStopAI.classList.remove('hidden');
+      els.aiOutputBox.textContent = '🔮 大師正在推演星象與四化氣數...\n\n';
 
+      let fullText = '';
+      try {
+        const chunks = await state.engine.chat.completions.create({
+          messages: [
+            { role: 'system', content: '你是精通繁體中文的紫微斗數命理大師，擅長將傳統星曜與三方四正轉化為精準且具啟發性的現代解析。' },
+            { role: 'user', content: prompt }
+          ],
+          temperature: 0.7,
+          max_tokens: 768,
+          stream: true
+        });
+
+        for await (const chunk of chunks) {
+          if (!state.isGenerating) break;
+          const delta = chunk.choices[0]?.delta?.content || '';
+          fullText += delta;
+          els.aiOutputBox.textContent = fullText;
+          els.aiOutputBox.scrollTop = els.aiOutputBox.scrollHeight;
+        }
+      } catch (err) {
+        console.error('推論中斷或失敗:', err);
+        els.aiOutputBox.textContent += `\n\n[推演中斷：${err.message || '記憶體不足或使用者停止'}]`;
+      } finally {
+        state.isGenerating = false;
+        els.btnInterpret.disabled = false;
+        els.btnStopAI.classList.add('hidden');
+      }
+    }
+
+    els.genderBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.gender = btn.dataset.gender;
+        els.genderBtns.forEach(b => {
+          if (b.dataset.gender === state.gender) {
+            b.className = 'gender-btn px-3 py-1 rounded-lg text-xs font-medium transition bg-amber-500/25 text-amber-200 border border-amber-400/40';
+          } else {
+            b.className = 'gender-btn px-3 py-1 rounded-lg text-xs font-medium transition text-slate-400 hover:text-slate-200';
+          }
+        });
+        arrangeChart();
+      });
+    });
+
+    els.btnArrange.addEventListener('click', arrangeChart);
+    els.btnDownloadModel.addEventListener('click', initLocalLLM);
+    els.btnInterpret.addEventListener('click', runAIInterpretation);
+    els.btnStopAI.addEventListener('click', () => {
+      state.isGenerating = false;
+      if (state.engine && typeof state.engine.interruptGenerate === 'function') {
+        state.engine.interruptGenerate();
+      }
+    });
+
+    // Module 腳本載入後直接初始化，不依賴可能已觸發過的 DOMContentLoaded
+    checkWebGPUSupport();
+    arrangeChart();
+  </script>
+</body>
+</html>
