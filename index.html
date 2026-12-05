@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>紫微斗數全書 · 深度詳批・百年大運與十二流月標籤跳轉版</title>
+  <title>紫微斗數全書 · 深度詳批・十二流月導航與雙人合盤配對</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { background:#090d16; color:#e2e8f0; font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif; -webkit-tap-highlight-color:transparent; }
@@ -26,14 +26,15 @@
         <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 font-bold text-lg">紫</div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base font-bold text-amber-200">紫微斗數全書 · 深度詳批與十二流月導航</h1>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">流月標籤跳轉 ＋ 7B 協作</span>
+            <h1 class="text-sm sm:text-base font-bold text-amber-200">紫微斗數全書 · 深度詳批・流月導航與雙人合盤</h1>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-pink-500/20 text-pink-300 border border-pink-500/30">雙人配對 ＋ 7B 協作</span>
           </div>
-          <p class="text-[11px] text-slate-400">百年大限流年・十二流月分類標籤與下拉切換・事業財運感情與注意事項</p>
+          <p class="text-[11px] text-slate-400">主命盤詳批・十二流月標籤跳轉・雙人命盤相合相沖交叉飛星</p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[11px] font-bold text-amber-300 px-2 py-1 rounded bg-amber-500/15 border border-amber-400/30">主命盤(A)</span>
         <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5">
           <label for="birthDate" class="text-xs text-slate-400">國曆</label>
           <input id="birthDate" type="date" value="1992-08-09" class="bg-transparent text-xs sm:text-sm text-slate-100 focus:outline-none" />
@@ -71,7 +72,7 @@
         <div id="astrolabeGrid" class="ziwei-grid">
           <div class="center-palace bg-slate-950/95 border border-amber-500/25 rounded-xl p-3 flex flex-col justify-between">
             <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
-              <span class="text-xs font-bold text-amber-300">先天命盤總綱</span>
+              <span class="text-xs font-bold text-amber-300">主命盤(A)總綱</span>
               <span id="fiveElementsTag" class="text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/30">--</span>
             </div>
             <div id="centerBasicInfo" class="text-[11px] sm:text-xs text-slate-300 space-y-1 my-auto"></div>
@@ -98,8 +99,8 @@
               <span id="aiBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">1.5B 未載入</span>
             </div>
             <p class="text-[11px] text-slate-400 leading-relaxed">
-              • <strong>7B 完整算力（免費推薦）</strong>：在下方問答區點擊「一鍵複製完整命盤與問題」，直接貼入免費 App <strong>Locally AI</strong>（跑 Qwen 2.5 7B）獲得針對選定年份與月份的深度推演。<br/>
-              • <strong>網頁內建 1.5B</strong>：也可下載下方輕量模型直接在網頁框內離線運算。
+              • <strong>7B 完整算力（免費推薦）</strong>：支援「單人問事校準」與下方「雙人合盤指令一鍵複製」，貼入免費 App <strong>Locally AI</strong>（跑 Qwen 2.5 7B）獲得大師級推演。<br/>
+              • <strong>快速導航</strong>：可直接跳轉至 <a href="#sec-synastry" class="text-pink-300 underline font-semibold">💑 雙人命盤合盤配對</a> 或 <a href="#sec-fortune" class="text-amber-300 underline font-semibold">📆 十二流月導航</a>。
             </p>
             <div id="webgpuWarning" class="hidden text-xs text-rose-300 bg-rose-950/60 border border-rose-500/40 rounded-lg p-2"></div>
             <div id="progressContainer" class="hidden space-y-1">
@@ -119,6 +120,53 @@
         </div>
       </section>
     </div>
+
+    <!-- 新增專區：雙人命盤配對比較（相合與相沖交叉飛星） -->
+    <section id="sec-synastry" class="bg-gradient-to-br from-slate-900 via-slate-900 to-pink-950/25 border-2 border-pink-500/45 rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-pink-500/20 text-pink-300 border border-pink-400/40">雙人合盤・相合相沖精算</span>
+            <h2 class="text-base sm:text-lg font-bold text-pink-200">💑 雙人命盤配對比較：相合引力、相沖盲點與交叉四化飛星</h2>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">輸入對象（伴侶、曖昧對象或事業合夥人）的生辰，立即比對雙方命宮氣場、地支六合六沖與生年四化互飛吉凶。</p>
+        </div>
+
+        <!-- 對象命盤(B) 輸入列 -->
+        <div class="flex flex-wrap items-center gap-2 bg-slate-950/90 border border-pink-500/35 rounded-xl p-2">
+          <span class="text-[11px] font-bold text-pink-300 px-2 py-1 rounded bg-pink-500/15 border border-pink-400/30">對象命盤(B)</span>
+          <div class="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1">
+            <label for="partnerDate" class="text-[11px] text-slate-400">國曆</label>
+            <input id="partnerDate" type="date" value="1994-05-20" class="bg-transparent text-xs text-slate-100 focus:outline-none" />
+          </div>
+          <div class="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1">
+            <label for="partnerTime" class="text-[11px] text-slate-400">時辰</label>
+            <select id="partnerTime" class="bg-slate-900 text-xs text-slate-100 focus:outline-none">
+              <option value="0">早子 (00-01)</option><option value="1">丑時 (01-03)</option><option value="2">寅時 (03-05)</option>
+              <option value="3">卯時 (05-07)</option><option value="4">辰時 (07-09)</option><option value="5">巳時 (09-11)</option>
+              <option value="6">午時 (11-13)</option><option value="7" selected>未時 (13-15)</option><option value="8">申時 (15-17)</option>
+              <option value="9">酉時 (17-19)</option><option value="10">戌時 (19-21)</option><option value="11">亥時 (21-23)</option>
+              <option value="12">晚子 (23-24)</option>
+            </select>
+          </div>
+          <div class="flex bg-slate-900 border border-slate-700 rounded-lg p-0.5">
+            <button type="button" data-p-gender="男" class="p-gender-btn px-2 py-0.5 rounded text-[11px] font-medium transition text-slate-400">男</button>
+            <button type="button" data-p-gender="女" class="p-gender-btn px-2 py-0.5 rounded text-[11px] font-medium transition bg-pink-500/25 text-pink-200 border border-pink-400/40">女</button>
+          </div>
+          <select id="synastryRelation" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-amber-200 font-semibold">
+            <option value="love">❤️ 感情姻緣 / 伴侶配對</option>
+            <option value="business">🤝 事業合夥 / 職場搭檔</option>
+            <option value="family">👨‍👩‍👧 親子 / 家人相處</option>
+          </select>
+          <button id="btnCompareCharts" type="button" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-pink-500 to-rose-400 hover:from-pink-400 hover:to-rose-300 active:scale-95 text-slate-950 font-bold text-xs transition shadow">
+            💞 立即合盤比對
+          </button>
+        </div>
+      </div>
+
+      <!-- 合盤結果動態容器 -->
+      <div id="synastryResultContainer" class="space-y-4"></div>
+    </section>
 
     <!-- 第二區：個人化問答解盤 -->
     <section id="sec-qa" class="bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/20 border border-amber-500/40 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
@@ -202,7 +250,7 @@
     <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
         <div>
-          <h2 class="text-base sm:text-lg font-bold text-amber-200">📜 完整紫微命盤深度詳批報告書（全篇免費閱讀）</h2>
+          <h2 class="text-base sm:text-lg font-bold text-amber-200">📜 主命盤(A) 完整深度詳批報告書（全篇免費閱讀）</h2>
           <p class="text-xs text-slate-400 mt-0.5">可透過標籤或下拉選單自由切換年份與指定月份，查看逐月事業、財運、感情與避坑指南</p>
         </div>
         <div class="flex flex-wrap gap-1.5 text-xs">
@@ -399,6 +447,13 @@
     const BRANCH_TO_IZ = [10,11,0,1,2,3,4,5,6,7,8,9];
     const LUNAR_MONTH_NAMES = ['正月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
 
+    // 地支六合、三合、六沖對照表
+    const SIX_HARMONY = { '子':'丑','丑':'子','寅':'亥','亥':'寅','卯':'戌','戌':'卯','辰':'酉','酉':'辰','巳':'申','申':'巳','午':'未','未':'午' };
+    const SIX_CLASH = { '子':'午','午':'子','丑':'未','未':'丑','寅':'申','申':'寅','卯':'酉','酉':'卯','辰':'戌','戌':'辰','巳':'亥','亥':'巳' };
+    const TRI_GROUPS = [
+      ['申','子','辰'], ['寅','午','戌'], ['巳','酉','丑'], ['亥','卯','未']
+    ];
+
     const getYearInfo = (y) => {
       const s = STEMS[((y - 4) % 10 + 10) % 10];
       const bIdx = ((y - 4) % 12 + 12) % 12;
@@ -407,11 +462,13 @@
 
     const state = {
       gender:'男',
+      partnerGender:'女',
       astrolabe:null,
+      partnerAstrolabe:null,
       selectedIndex:0,
       targetYear:new Date().getFullYear(),
-      targetMonthIdx: Math.max(0, Math.min(11, new Date().getMonth() - 1)), // 預設對齊當前農曆月份
-      monthViewMode: 'single', // 'single' 單月標籤深度檢視 | 'all' 全年12月總覽
+      targetMonthIdx: Math.max(0, Math.min(11, new Date().getMonth() - 1)),
+      monthViewMode: 'single',
       engine:null,
       isModelReady:false,
       isGenerating:false,
@@ -429,8 +486,8 @@
       return `<span class="inline-flex items-center text-[11px] leading-tight mr-1 ${cls}">${s.name}${br}${mu}</span>`;
     }
 
-    function getPalaceData(idx) {
-      const ps = state.astrolabe.palaces;
+    function getPalaceDataFromChart(chart, idx) {
+      const ps = chart.palaces;
       const p = ps[idx];
       const opp = ps[(idx + 6) % 12];
       const isBorrowed = p.majorStars.length === 0;
@@ -445,7 +502,256 @@
       };
     }
 
-    // 精算選定年份 12 個流月的深度分析資料（包含事業、財運、感情與紅字注意事項）
+    function getPalaceData(idx) {
+      return getPalaceDataFromChart(state.astrolabe, idx);
+    }
+
+    // 計算「來源盤(fromChart)的生年四化」飛入「目標盤(toChart)的哪一個宮位」
+    function getCrossMutagenFlights(fromChart, toChart) {
+      const flights = [];
+      fromChart.palaces.forEach(p => {
+        [...p.majorStars, ...p.minorStars].forEach(s => {
+          if (!s.mutagen) return;
+          const mType = s.mutagen.replace('化', '');
+          // 尋找該星曜在對方命盤中落入哪一宮
+          const targetP = toChart.palaces.find(tp =>
+            tp.majorStars.some(ts => ts.name === s.name) || tp.minorStars.some(ts => ts.name === s.name)
+          );
+          if (targetP) {
+            flights.push({ star: s.name, type: mType, targetPalace: targetP.name });
+          }
+        });
+      });
+      return flights;
+    }
+
+    // 判斷兩個地支的關係（六合 / 三合 / 六沖 / 比和）
+    function checkBranchRelation(b1, b2) {
+      if (b1 === b2) return { tag: '同宮同頻（共鳴度極高）', score: 86, type: 'good', desc: `雙方地支同為「${b1}」，生活步調、思維出發點與直覺反應高度一致，極容易產生「一見如故、不用多說就懂」的默契；但缺點是盲點也相同，遇到問題容易一起固執。` };
+      if (SIX_HARMONY[b1] === b2) return { tag: '地支六合（天生貴人暗合）', score: 94, type: 'good', desc: `「${b1}」與「${b2}」構成紫微地支六合，屬於私下相處極融洽、能互相包容補足短板的黃金組合，越相處越離不開彼此。` };
+      if (SIX_CLASH[b1] === b2) return { tag: '地支六沖（磁場對撞磨合）', score: 62, type: 'clash', desc: `「${b1}」與「${b2}」形成正對宮六沖，代表兩人看事情的角度與行事節奏往往剛好相反：熱戀或合作初期會被對方的不同特質深深吸引，但長期相處容易因生活習慣或決策方向產生正面摩擦，需建立明確分工與溝通界線。` };
+      const inTri = TRI_GROUPS.some(g => g.includes(b1) && g.includes(b2));
+      if (inTri) return { tag: '地支三合（志同道合拍檔）', score: 90, type: 'good', desc: `「${b1}」與「${b2}」同屬三合局，核心價值觀與人生大方向高度契合，非常適合一起打拚事業、共同規劃家庭藍圖。` };
+      return { tag: '平和互補（需磨合調適）', score: 78, type: 'neutral', desc: `「${b1}」與「${b2}」無直接衝剋，相處節奏不疾不徐，只要彼此尊重個人空間便能穩定長久。` };
+    }
+
+    // 雙人命盤配對精算與報告渲染
+    function renderSynastryAnalysis() {
+      const box = $('synastryResultContainer');
+      if (!box || !state.astrolabe || !state.partnerAstrolabe) return;
+
+      const cA = state.astrolabe;
+      const cB = state.partnerAstrolabe;
+      const relType = $('synastryRelation').value; // 'love' | 'business' | 'family'
+
+      const idxOf = (chart, name) => Math.max(0, chart.palaces.findIndex(p => p.name === name));
+      const aMing = getPalaceDataFromChart(cA, idxOf(cA, '命宮'));
+      const bMing = getPalaceDataFromChart(cB, idxOf(cB, '命宮'));
+      const aFuqi = getPalaceDataFromChart(cA, idxOf(cA, '夫妻宮'));
+      const bFuqi = getPalaceDataFromChart(cB, idxOf(cB, '夫妻宮'));
+      const aCai = getPalaceDataFromChart(cA, idxOf(cA, '財帛宮'));
+      const bCai = getPalaceDataFromChart(cB, idxOf(cB, '財帛宮'));
+      const aGuan = getPalaceDataFromChart(cA, idxOf(cA, '官祿宮'));
+      const bGuan = getPalaceDataFromChart(cB, idxOf(cB, '官祿宮'));
+      const aFude = getPalaceDataFromChart(cA, idxOf(cA, '福德宮'));
+      const bFude = getPalaceDataFromChart(cB, idxOf(cB, '福德宮'));
+
+      // 1. 地支六合／六沖比對（命宮地支 ＋ 出生年支）
+      const mingBranchRel = checkBranchRelation(aMing.palace.earthlyBranch, bMing.palace.earthlyBranch);
+      const aYearBranch = cA.chineseDate.split(' ')[0]?.[1] || '申';
+      const bYearBranch = cB.chineseDate.split(' ')[0]?.[1] || '戌';
+      const yearBranchRel = checkBranchRelation(aYearBranch, bYearBranch);
+
+      // 2. 交叉主星感應（B 命宮主星是否落在 A 的夫妻宮/官祿宮三方四正）
+      const bInAFuqi = bMing.majorNames.some(s => aFuqi.majorNames.includes(s));
+      const aInBFuqi = aMing.majorNames.some(s => bFuqi.majorNames.includes(s));
+      const bInAGuan = bMing.majorNames.some(s => aGuan.majorNames.includes(s));
+
+      // 3. 交叉四化飛星（A 四化飛入 B 盤 vs B 四化飛入 A 盤）
+      const aToBFlights = getCrossMutagenFlights(cA, cB);
+      const bToAFlights = getCrossMutagenFlights(cB, cA);
+
+      // 計算綜合相合分數與相沖風險值
+      let harmonyScore = Math.round((mingBranchRel.score * 0.45) + (yearBranchRel.score * 0.25) + 22);
+      if (bInAFuqi) harmonyScore += 6;
+      if (aInBFuqi) harmonyScore += 5;
+      if (bInAGuan) harmonyScore += 4;
+      const luCount = [...aToBFlights, ...bToAFlights].filter(f => f.type === '祿' || f.type === '科').length;
+      const jiFlights = [...aToBFlights, ...bToAFlights].filter(f => f.type === '忌');
+      harmonyScore = Math.min(98, Math.max(58, harmonyScore + luCount * 2 - jiFlights.length * 2));
+
+      const clashScore = Math.min(92, Math.max(15, (mingBranchRel.type === 'clash' ? 42 : 18) + (yearBranchRel.type === 'clash' ? 22 : 8) + jiFlights.length * 14));
+
+      const relTitle = relType === 'love' ? '感情姻緣與長期相處' : relType === 'business' ? '事業合夥與財富共創' : '家人親子與日常互動';
+
+      // 組合給 Locally AI (7B 模型) 的雙人合盤深度分析指令
+      const synastryPrompt = `你是一位精通台灣飛星與三合紫微斗數的合盤專家。請為以下兩位事主進行「${relTitle}」的深度相合與相沖剖析（全程繁體中文，語氣客觀犀利、具體務實）：
+
+【一、主命盤(A) 核心資料】
+• 基本資料：${cA.gender}命｜陽曆 ${cA.solarDate}｜四柱：${cA.chineseDate}｜五行局：${cA.fiveElementsClass}
+• A 命宮【${aMing.palace.heavenlyStem}${aMing.palace.earthlyBranch}宮】：${aMing.majorDisplay}（輔星：${aMing.minorDisplay}）
+• A 夫妻宮：${aFuqi.majorDisplay}｜A 官祿宮：${aGuan.majorDisplay}｜A 財帛宮：${aCai.majorDisplay}｜A 福德宮：${aFude.majorDisplay}
+
+【二、對象命盤(B) 核心資料】
+• 基本資料：${cB.gender}命｜陽曆 ${cB.solarDate}｜四柱：${cB.chineseDate}｜五行局：${cB.fiveElementsClass}
+• B 命宮【${bMing.palace.heavenlyStem}${bMing.palace.earthlyBranch}宮】：${bMing.majorDisplay}（輔星：${bMing.minorDisplay}）
+• B 夫妻宮：${bFuqi.majorDisplay}｜B 官祿宮：${bGuan.majorDisplay}｜B 財帛宮：${bCai.majorDisplay}｜B 福德宮：${bFude.majorDisplay}
+
+【三、雙方交叉飛星與地支合沖數據】
+• 命宮地支關係：A(${aMing.palace.earthlyBranch}) vs B(${bMing.palace.earthlyBranch}) ➔ ${mingBranchRel.tag}
+• 生年地支關係：A(${aYearBranch}) vs B(${bYearBranch}) ➔ ${yearBranchRel.tag}
+• A 的生年四化飛入 B 盤：${aToBFlights.map(f => `${f.star}化${f.type}飛入B的【${f.targetPalace}】`).join('、')}
+• B 的生年四化飛入 A 盤：${bToAFlights.map(f => `${f.star}化${f.type}飛入A的【${f.targetPalace}】`).join('、')}
+
+請嚴格按照以下四個段落剖析：
+一、【天生相合點：兩人互相吸引與彼此旺運的磁場】
+二、【潛在相沖與摩擦點：最容易吵架或價值觀對撞的引爆線】
+三、【四化飛星因果關係：誰對誰付出多、誰容易給誰壓力？】
+四、【${relTitle}專屬磨合與長久相處三原則】`;
+
+      const renderFlightBadges = (flights, whoLabel) => flights.map(f => {
+        const cls = f.type === '祿' ? 'bg-emerald-950 text-emerald-300 border-emerald-500/40'
+          : f.type === '權' ? 'bg-amber-950 text-amber-300 border-amber-500/40'
+          : f.type === '科' ? 'bg-sky-950 text-sky-300 border-sky-500/40'
+          : 'bg-rose-950 text-rose-300 border-rose-500/45';
+        return `<div class="px-2.5 py-1.5 rounded-lg border text-xs ${cls}">
+          <strong>${f.star}化${f.type}</strong> ➔ 飛入${whoLabel}<strong>【${f.targetPalace}】</strong>
+        </div>`;
+      }).join('');
+
+      box.innerHTML = `
+        <!-- 頂部雙人命盤對照摘要條 -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+          <div class="md:col-span-5 bg-slate-950/90 border border-amber-500/35 rounded-xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-300">👤 主命盤(A)：${cA.gender}命 (${cA.solarDate})</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-200">${cA.fiveElementsClass}</span>
+            </div>
+            <div class="text-xs text-slate-200">命宮【${aMing.palace.heavenlyStem}${aMing.palace.earthlyBranch}宮】：<strong>${aMing.majorDisplay}</strong></div>
+            <div class="text-[11px] text-slate-400">夫妻宮：${aFuqi.majorDisplay} ｜ 財帛宮：${aCai.majorDisplay}</div>
+          </div>
+
+          <div class="md:col-span-2 bg-slate-950/90 border border-pink-500/40 rounded-xl p-2.5 flex flex-col items-center justify-center text-center">
+            <div class="text-[11px] text-slate-400">綜合契合度</div>
+            <div class="text-2xl font-extrabold text-pink-300 font-mono">${harmonyScore}<span class="text-xs font-normal">分</span></div>
+            <div class="text-[10px] mt-0.5 px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">磨合相沖度 ${clashScore}%</div>
+          </div>
+
+          <div class="md:col-span-5 bg-slate-950/90 border border-pink-500/35 rounded-xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-pink-300">👤 對象命盤(B)：${cB.gender}命 (${cB.solarDate})</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-pink-500/15 text-pink-200">${cB.fiveElementsClass}</span>
+            </div>
+            <div class="text-xs text-slate-200">命宮【${bMing.palace.heavenlyStem}${bMing.palace.earthlyBranch}宮】：<strong>${bMing.majorDisplay}</strong></div>
+            <div class="text-[11px] text-slate-400">夫妻宮：${bFuqi.majorDisplay} ｜ 財帛宮：${bCai.majorDisplay}</div>
+          </div>
+        </div>
+
+        <!-- 相合與相沖兩大核心剖析欄 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- 左欄：相合引力與旺運亮點 -->
+          <div class="bg-emerald-950/15 border border-emerald-500/35 rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-emerald-500/20 pb-2">
+              <h3 class="text-sm font-bold text-emerald-300">💚 相合亮點：互相吸引與彼此旺運的磁場</h3>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200">${mingBranchRel.tag}</span>
+            </div>
+            <ul class="space-y-2 text-xs text-slate-200 leading-relaxed">
+              <li>• <strong>命宮地支氣場：</strong>${mingBranchRel.desc}</li>
+              <li>• <strong>生肖年支基礎（${aYearBranch} vs ${bYearBranch}）：</strong>${yearBranchRel.tag}——${yearBranchRel.desc}</li>
+              <li>• <strong>星曜互補感應：</strong>${
+                bInAFuqi || aInBFuqi
+                  ? `極佳的「正緣星曜感應」！對方的命宮主星正好落入你的夫妻宮核心組合中，彼此在第一眼或深度相處時極容易產生「這就是我要找的人」的強烈宿命吸引力。`
+                  : `主命盤(A)命宮主星為【${aMing.majorNames.join('、')||'空宮'}】，對象(B)命宮主星為【${bMing.majorNames.join('、')||'空宮'}】，屬於「性格功能互補型」搭檔，一人擅長衝鋒開創、另一人擅長穩健協調。`
+              }</li>
+              <li>• <strong>精神與價值觀（福德宮共振）：</strong>A福德（${aFude.majorDisplay}）搭配 B福德（${bFude.majorDisplay}），只要定期安排共同休閒活動，就能有效維持情感溫度。</li>
+            </ul>
+          </div>
+
+          <!-- 右欄：相沖盲點與摩擦避坑 -->
+          <div class="bg-rose-950/15 border border-rose-500/35 rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-rose-500/20 pb-2">
+              <h3 class="text-sm font-bold text-rose-300">⚡ 相沖與摩擦警示：最容易產生分歧的引爆點</h3>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-200">相沖指數 ${clashScore}%</span>
+            </div>
+            <ul class="space-y-2 text-xs text-slate-200 leading-relaxed">
+              <li>• <strong>性格盲點對撞：</strong>${
+                (aMing.majorNames[0] && STAR_DB[aMing.majorNames[0]])
+                  ? `A 的「${aMing.majorNames[0]}星」在壓力下容易${STAR_DB[aMing.majorNames[0]].b.split('：')[1]?.split('。')[0] || '堅持己見'}；`
+                  : 'A 為空宮易受環境情緒牽動；'
+              }${
+                (bMing.majorNames[0] && STAR_DB[bMing.majorNames[0]])
+                  ? `而 B 的「${bMing.majorNames[0]}星」則容易${STAR_DB[bMing.majorNames[0]].b.split('：')[1]?.split('。')[0] || '按自己節奏行事'}，雙方起爭執時切忌硬碰硬。`
+                  : '而 B 則容易隨氛圍搖擺，需要明確溝通規則。'
+              }</li>
+              <li>• <strong>金錢與事業節奏差異：</strong>A 財帛（${aCai.majorDisplay}）對比 B 財帛（${bCai.majorDisplay}），在消費觀、投資風險承受度與工作分配上，建議採「各自保留獨立財務空間＋共同帳戶透明化」最能減少摩擦。</li>
+              <li>• <strong>化忌飛星執著點：</strong>${
+                jiFlights.length
+                  ? `雙方共有 ${jiFlights.length} 組「生年化忌」交叉飛入對方宮位（見下方飛星表），這代表兩人在該宮位領域特別容易對彼此產生「高期待、易糾結或無形責任壓力」，必須學會放手尊重彼此界線。`
+                  : '雙方生年化忌未直接重擊核心命宮，屬於理智溝通就能化解分歧的良性結構。'
+              }</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 飛星合盤核心：雙方生年四化互飛對照表 -->
+        <div class="bg-slate-950/90 border border-indigo-500/35 rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-indigo-300">✨ 飛星紫微合盤核心：雙方生年四化交叉飛入宮位（誰旺誰、誰牽制誰）</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">「化祿/化科」飛入對方哪一宮，代表你會主動帶給對方該領域的資源與好運；「化忌」飛入哪一宮，代表你最在意或最容易給對方壓力之處。</p>
+            </div>
+            <button id="btnCopySynastryPrompt" type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-400 hover:to-purple-400 active:scale-95 text-white font-bold text-xs transition shadow-lg">
+              📋 一鍵複製雙人合盤指令（貼給 7B 模型深度解讀）
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-2">
+              <div class="text-xs font-bold text-amber-300">➡️ 主命盤(A) 的四化飛入 ➔ 對象(B) 的宮位：</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                ${renderFlightBadges(aToBFlights, 'B的')}
+              </div>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-2">
+              <div class="text-xs font-bold text-pink-300">⬅️ 對象(B) 的四化飛入 ➔ 主命盤(A) 的宮位：</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                ${renderFlightBadges(bToAFlights, 'A的')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // 綁定「一鍵複製雙人合盤指令」按鈕
+      $('btnCopySynastryPrompt')?.addEventListener('click', async () => {
+        const btn = $('btnCopySynastryPrompt');
+        try {
+          await navigator.clipboard.writeText(synastryPrompt);
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = synastryPrompt;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        const orig = btn.textContent;
+        btn.textContent = '✅ 已複製合盤指令！請貼給 Locally AI';
+        setTimeout(() => { btn.textContent = orig; }, 3500);
+      });
+    }
+
+    function arrangePartnerChart() {
+      try {
+        const res = astro.bySolar($('partnerDate').value, parseInt($('partnerTime').value, 10), state.partnerGender, true, 'zh-TW');
+        state.partnerAstrolabe = res;
+        renderSynastryAnalysis();
+      } catch (e) {
+        $('synastryResultContainer').innerHTML = `<div class="text-xs text-rose-300">對象命盤排盤失敗：${e.message}</div>`;
+      }
+    }
+
+    // 精算選定年份 12 個流月的深度分析資料
     function getYearly12MonthsData(selY) {
       const ps = state.astrolabe.palaces;
       const yInfo = getYearInfo(selY);
@@ -479,14 +785,13 @@
           levelCls = 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30';
         }
 
-        // 找出本月月干化祿與化忌分別飛入本命哪一宮
         const mLuPalace = ps.find(p => p.majorStars.some(s => s.name === mMut.lu) || p.minorStars.some(s => s.name === mMut.lu));
         const mJiPalace = ps.find(p => p.majorStars.some(s => s.name === mMut.ji) || p.minorStars.some(s => s.name === mMut.ji));
 
         const primaryStar = pData.majorNames[0];
         const starCore = primaryStar && STAR_DB[primaryStar]
           ? STAR_DB[primaryStar].c
-          : `本月流月命宮踏入空宮【${pData.palace.name}】，借對宮【${pData.opp.name}】主星之力運作。這代表本月外在環境與人事變動感較強，自己較難完全主導節奏，最適合順應團隊趨勢、借力使力並多聽取貴人建議。`;
+          : `本月流月命宮踏入空宮【${pData.palace.name}】，借對宮【${pData.opp.name}】主星之力運作。這代表本月外在環境與人事變動感較強，最適合順應團隊趨勢、借力使力並多聽取貴人建議。`;
 
         const workAdvice = primaryStar && STAR_DB[primaryStar]
           ? STAR_DB[primaryStar].w
@@ -555,7 +860,6 @@
       return { birthY, selY, age, pDec, yInfo, pYear, yMut, months12, activeMonth };
     }
 
-    // 組合給 7B 大模型（Locally AI）的深度指令（自動锁定選定年份與選定流月）
     function buildQAPromptPayload() {
       const eventText = $('qaEvent').value.trim();
       const perceptionText = $('qaPerception').value.trim();
@@ -588,7 +892,7 @@
         `• 農曆${m.lunarName}(${m.solarHint})：流月命宮在【${m.palaceName}・${m.stemBranch}】，主星[${m.majorDisplay}]，月干四化[${m.mMut.lu}祿/${m.mMut.quan}權/${m.mMut.ke}科/${m.mMut.ji}忌]`
       ).join('\n');
 
-      const prompt = `你是一位精通台灣三合與飛星紫微斗數、且具備深度心理洞察力的資深命理顧問。請根據事主的完整命盤、三方四正、流年四化，並重點聚焦「${fCtx.selY}年 農曆${fCtx.activeMonth.lunarName}（${fCtx.activeMonth.solarHint}）」，進行深度剖析與現況校準（全程繁體中文，語氣真誠犀利、具體務實、禁止講空泛套話）：
+      const prompt = `你是一位精通台灣三合與飛星紫微斗數、且具備深度心理洞察力的資深命理顧問。請根據事主的完整命盤、三方四正、流年四化，並重點聚焦「${fCtx.selY}年 農曆${fCtx.activeMonth.lunarName}（${fCtx.activeMonth.solarHint}）」，進行深度剖析與現況校準（全程繁體中文，語氣真誠犀利、具體務實）：
 
 【一、事主問事內容與主觀狀態】
 • 鎖定基準時空：${fCtx.selY}年（${fCtx.yInfo.stem}${fCtx.yInfo.branch}年）農曆${fCtx.activeMonth.lunarName}（${fCtx.activeMonth.solarHint}）
@@ -763,7 +1067,6 @@ ${am.cautions.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}
       return `<div class="bg-amber-950/20 border border-amber-500/30 rounded-xl p-3 text-xs text-amber-100/90 space-y-1"><div class="font-bold text-amber-300">⚡ 本宮生年四化能量牽引：</div><ul class="space-y-1">${lis}</ul></div>`;
     }
 
-    // 渲染單一選定月份的深度分析卡片
     function buildSingleMonthDetailCard(m, selY) {
       return `
         <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/20 border-2 border-amber-500/50 rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xl">
@@ -782,7 +1085,6 @@ ${am.cautions.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}
             </button>
           </div>
 
-          <!-- 月干四化落宮速覽 -->
           <div class="bg-slate-950/90 border border-sky-500/30 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <span class="font-bold text-sky-300">✨ 本月天干「${m.mStem}」四化氣數：</span>
             <div class="flex flex-wrap gap-1.5">
@@ -793,13 +1095,11 @@ ${am.cautions.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}
             </div>
           </div>
 
-          <!-- 整體運勢總綱 -->
           <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
             <div class="text-xs sm:text-sm font-bold text-amber-200">🔮 本月整體氣場與心境主軸：</div>
             <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${m.starCore}</p>
           </div>
 
-          <!-- 三大分類：事業・財運・感情 -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
             <div class="bg-slate-950/85 border border-sky-500/25 rounded-xl p-3.5 space-y-1.5">
               <div class="font-bold text-sky-300 text-sm">💼 事業與職場節奏</div>
@@ -815,7 +1115,6 @@ ${am.cautions.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}
             </div>
           </div>
 
-          <!-- 紅字注意事項與避坑指南 -->
           <div class="bg-rose-950/20 border border-rose-500/35 rounded-xl p-3.5 space-y-2 text-xs sm:text-sm">
             <div class="font-bold text-rose-300">⚠️ 農曆${m.lunarName} 重要注意事項與避坑指南：</div>
             <ul class="space-y-1.5 text-slate-200 leading-relaxed">
@@ -826,7 +1125,6 @@ ${am.cautions.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}
       `;
     }
 
-    // 動態更新選定年份與流月導航
     function updateFortuneDynamic() {
       const box = $('fortuneDynamicContent'); if (!box || !state.astrolabe) return;
       const fCtx = getCurrentFortuneContext();
@@ -839,7 +1137,6 @@ ${am.cautions.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}
       const luPalace = ps.find(p => p.majorStars.some(s => s.name === fCtx.yMut.lu) || p.minorStars.some(s => s.name === fCtx.yMut.lu));
       const jiPalace = ps.find(p => p.majorStars.some(s => s.name === fCtx.yMut.ji) || p.minorStars.some(s => s.name === fCtx.yMut.ji));
 
-      // 產生 12 個月份標籤按鈕（類似年份/大限快速切換標籤）
       const monthTabsHtml = fCtx.months12.map(m => {
         const isActive = m.idx === state.targetMonthIdx && state.monthViewMode === 'single';
         const activeCls = isActive
@@ -854,12 +1151,10 @@ ${am.cautions.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}
         </button>`;
       }).join('');
 
-      // 產生下拉選單選項（比照年份選擇器）
       const monthSelectOptions = fCtx.months12.map(m =>
         `<option value="${m.idx}" ${m.idx === state.targetMonthIdx ? 'selected' : ''}>農曆${m.lunarName} (${m.solarHint}) - 流月:${m.palaceName} [${m.level}]</option>`
       ).join('');
 
-      // 決定顯示「單月深度詳解」還是「全年 12 月總覽」
       const monthBodyHtml = state.monthViewMode === 'single'
         ? buildSingleMonthDetailCard(am, fCtx.selY)
         : `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -878,7 +1173,6 @@ ${am.cautions.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}
 
       box.innerHTML = `
         <div class="space-y-4">
-          <!-- 1. 十二流月標籤與下拉跳轉主控台（置於最上方方便直接點選跳轉） -->
           <div class="bg-slate-950/95 border border-amber-500/45 rounded-2xl p-4 space-y-3 shadow-xl">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
               <div>
@@ -886,7 +1180,6 @@ ${am.cautions.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}
                 <p class="text-xs text-slate-400 mt-0.5">點擊下方「月份標籤」或使用「下拉選單」直接跳轉查看該月事業、財運、感情與注意事項</p>
               </div>
 
-              <!-- 比照年份選擇器的下拉選單與前後月按鈕 -->
               <div class="flex flex-wrap items-center gap-1.5 bg-slate-900 border border-amber-500/40 rounded-xl p-1.5">
                 <button id="btnPrevM" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">◀ 上月</button>
                 <select id="monthlySelect" class="bg-slate-950 text-xs sm:text-sm font-bold text-amber-300 px-2.5 py-1 rounded-lg border border-slate-700">${monthSelectOptions}</select>
@@ -897,7 +1190,6 @@ ${am.cautions.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}
               </div>
             </div>
 
-            <!-- 12 個月份快速分類標籤列 -->
             <div class="space-y-1">
               <div class="flex items-center justify-between text-[11px] text-slate-400">
                 <span>🏷️ 快速跳轉月份標籤（點選任一月份立即切換）：</span>
@@ -912,13 +1204,11 @@ ${am.cautions.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}
               </div>
             </div>
 
-            <!-- 單月深度詳解內容區 -->
             <div id="monthDetailPanel">
               ${monthBodyHtml}
             </div>
           </div>
 
-          <!-- 2. 該年流年總綱與四化飛星落宮 -->
           <div class="bg-slate-950/90 border border-sky-500/35 rounded-xl p-4 space-y-3">
             <div class="flex flex-wrap justify-between gap-2">
               <span class="text-xs sm:text-sm font-bold text-sky-300">📅 ${fCtx.selY}（${fCtx.yInfo.stem}${fCtx.yInfo.branch}年・虛歲${fCtx.age}歲）年度流年總綱：踏入本命【${fCtx.pYear.palace.name}】</span>
@@ -949,7 +1239,6 @@ ${am.cautions.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}
             </div>
           </div>
 
-          <!-- 3. 十年大限深度分析 -->
           <div class="bg-slate-950/90 border border-amber-500/35 rounded-xl p-4 space-y-2.5">
             <div class="flex flex-wrap justify-between gap-2">
               <span class="text-xs sm:text-sm font-bold text-amber-300">⏳ 該年所處十年大限（${fCtx.pDec.palace.decadal.range[0]}-${fCtx.pDec.palace.decadal.range[1]}歲）：踏入本命【${fCtx.pDec.palace.name}】</span>
@@ -959,7 +1248,6 @@ ${am.cautions.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}
           </div>
         </div>`;
 
-      // 綁定月份標籤點擊事件
       document.querySelectorAll('.btn-month-tab').forEach(btn => {
         btn.addEventListener('click', () => {
           state.targetMonthIdx = parseInt(btn.dataset.monthIdx, 10);
@@ -968,7 +1256,6 @@ ${am.cautions.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}
         });
       });
 
-      // 綁定月份下拉選單與前後月翻頁按鈕
       const mSel = $('monthlySelect');
       if (mSel) {
         mSel.addEventListener('change', (e) => {
@@ -992,7 +1279,6 @@ ${am.cautions.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}
         updateFortuneDynamic();
       });
 
-      // 綁定單月卡片上的「針對本月問事校準」按鈕
       document.querySelectorAll('.btn-ask-this-month').forEach(btn => {
         btn.addEventListener('click', () => {
           state.targetMonthIdx = parseInt(btn.dataset.askMonth, 10);
@@ -1150,6 +1436,7 @@ ${am.cautions.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}
         state.selectedIndex = sIdx >= 0 ? sIdx : 0;
         $('statusText').textContent = `排盤完成 (${res.lunarDate})`;
         renderAstrolabe(); renderEnergies(); renderReport();
+        arrangePartnerChart(); // 同步更新雙人合盤比對
       } catch (e) { $('statusText').textContent = `排盤失敗：${e.message}`; }
     }
 
@@ -1174,10 +1461,18 @@ ${am.cautions.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}
       }
     }
 
+    // 主命盤性別切換
     document.querySelectorAll('.gender-btn').forEach(b => b.addEventListener('click', () => {
       state.gender = b.dataset.gender;
       document.querySelectorAll('.gender-btn').forEach(x => x.className = x.dataset.gender===state.gender ? 'gender-btn px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-500/25 text-amber-200 border border-amber-400/40' : 'gender-btn px-2.5 py-1 rounded-lg text-xs font-medium text-slate-400');
       arrangeChart();
+    }));
+
+    // 對象命盤性別切換
+    document.querySelectorAll('.p-gender-btn').forEach(b => b.addEventListener('click', () => {
+      state.partnerGender = b.dataset.pGender;
+      document.querySelectorAll('.p-gender-btn').forEach(x => x.className = x.dataset.pGender===state.partnerGender ? 'p-gender-btn px-2 py-0.5 rounded text-[11px] font-medium bg-pink-500/25 text-pink-200 border border-pink-400/40' : 'p-gender-btn px-2 py-0.5 rounded text-[11px] font-medium text-slate-400');
+      arrangePartnerChart();
     }));
 
     document.querySelectorAll('.qa-preset').forEach(btn => btn.addEventListener('click', () => {
@@ -1186,6 +1481,8 @@ ${am.cautions.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}
     }));
 
     $('btnArrange').addEventListener('click', arrangeChart);
+    $('btnCompareCharts').addEventListener('click', arrangePartnerChart);
+    $('synastryRelation').addEventListener('change', renderSynastryAnalysis);
     $('btnDownloadModel').addEventListener('click', initLLM);
     $('btnCopyPrompt').addEventListener('click', copyFullPromptFor7B);
     $('btnRunQA').addEventListener('click', runPersonalizedQA);
