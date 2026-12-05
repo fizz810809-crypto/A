@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>紫微斗數全書 · 深度詳批・百年大運與十二流月逐月運勢</title>
+  <title>紫微斗數全書 · 深度詳批・百年大運與十二流月標籤跳轉版</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { background:#090d16; color:#e2e8f0; font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif; -webkit-tap-highlight-color:transparent; }
@@ -26,10 +26,10 @@
         <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 font-bold text-lg">紫</div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base font-bold text-amber-200">紫微斗數全書 · 深度詳批與十二流月運勢</h1>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">流月逐月詳解 ＋ 7B 協作</span>
+            <h1 class="text-sm sm:text-base font-bold text-amber-200">紫微斗數全書 · 深度詳批與十二流月導航</h1>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">流月標籤跳轉 ＋ 7B 協作</span>
           </div>
-          <p class="text-[11px] text-slate-400">百年大限流年・全年12流月逐月運勢與避坑提醒・事主現況校準</p>
+          <p class="text-[11px] text-slate-400">百年大限流年・十二流月分類標籤與下拉切換・事業財運感情與注意事項</p>
         </div>
       </div>
 
@@ -98,7 +98,7 @@
               <span id="aiBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">1.5B 未載入</span>
             </div>
             <p class="text-[11px] text-slate-400 leading-relaxed">
-              • <strong>7B 完整算力（免費推薦）</strong>：在下方問答區點擊「一鍵複製完整命盤與問題」，直接貼入免費 App <strong>Locally AI</strong>（跑 Qwen 2.5 7B）獲得大師級深度剖析（已自動包含選定年份12流月數據）。<br/>
+              • <strong>7B 完整算力（免費推薦）</strong>：在下方問答區點擊「一鍵複製完整命盤與問題」，直接貼入免費 App <strong>Locally AI</strong>（跑 Qwen 2.5 7B）獲得針對選定年份與月份的深度推演。<br/>
               • <strong>網頁內建 1.5B</strong>：也可下載下方輕量模型直接在網頁框內離線運算。
             </p>
             <div id="webgpuWarning" class="hidden text-xs text-rose-300 bg-rose-950/60 border border-rose-500/40 rounded-lg p-2"></div>
@@ -128,11 +128,11 @@
             <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">互動式命理診斷</span>
             <h2 class="text-base sm:text-lg font-bold text-amber-200">🧭 個人化問答解盤：現況校準、盲點戳破與化解之道</h2>
           </div>
-          <p class="text-xs text-slate-400 mt-1">填寫您碰到的事件與內心狀態後，可一鍵複製完整命盤分析指令（含選定年12流月表）貼給 <strong>Locally AI (7B 模型)</strong>，或直接用網頁內建引擎校準。</p>
+          <p class="text-xs text-slate-400 mt-1">已自動連動下方所選的「年份與流月」，點擊綠色按鈕可一鍵複製完整分析指令貼給 <strong>Locally AI (7B 模型)</strong>。</p>
         </div>
         <div class="flex items-center gap-1.5 text-xs bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5">
-          <span class="text-slate-400">論斷基準年：</span>
-          <span id="qaTargetYearBadge" class="font-bold text-amber-300">2026年</span>
+          <span class="text-slate-400">論斷基準時空：</span>
+          <span id="qaTargetYearBadge" class="font-bold text-amber-300">2026年・正月</span>
         </div>
       </div>
 
@@ -141,7 +141,7 @@
           <div class="space-y-1">
             <label for="qaTopic" class="text-xs font-semibold text-slate-200">1. 請問您想針對哪個領域問事？</label>
             <select id="qaTopic" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-amber-400">
-              <option value="auto">🔮 綜合全盤（自動結合命宮、當前大限與流年宮位）</option>
+              <option value="auto">🔮 綜合全盤（自動結合命宮、當前大限、流年與選定流月）</option>
               <option value="官祿宮">💼 事業工作（轉職、升遷、創業、職場人際與瓶頸）</option>
               <option value="財帛宮">💰 財運投資（理財決策、合夥投資、破財與守財）</option>
               <option value="夫妻宮">❤️ 感情婚姻（單身脫單、冷戰磨合、伴侶關係抉擇）</option>
@@ -152,7 +152,7 @@
 
           <div class="space-y-1">
             <label for="qaEvent" class="text-xs font-semibold text-slate-200">2. 您目前實際碰到了什麼事情？</label>
-            <textarea id="qaEvent" rows="2" placeholder="例如：最近公司組織調整，主管想把我調去沒接觸過的新部門；或是想在下半年投資一筆資金..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
+            <textarea id="qaEvent" rows="2" placeholder="例如：最近公司組織調整，主管想把我調去沒接觸過的新部門；或是想在這個月投資一筆資金..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
           </div>
 
           <div class="space-y-1.5">
@@ -191,22 +191,22 @@
             <div id="qaOutputArea" class="flex-1 text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-wrap overflow-y-auto space-y-2.5">
 請在左側填寫「您碰到的事情」與「您認為自己現在的狀態」，然後選擇任一方式：
 
-1. 點擊【📋 一鍵複製完整命盤與問題】：系統會自動把您的「全盤十二宮星曜＋三方四正＋當前大限＋流年四化＋該年12個流月逐月宮位表＋事主問題」整理成專業指令並複製到剪貼簿，直接切換到 Locally AI 貼上送出即可！
+1. 點擊【📋 一鍵複製完整命盤與問題】：系統會自動把您的「全盤十二宮星曜＋三方四正＋當前大限＋流年四化＋重點鎖定流月與全年12月表＋事主問題」複製到剪貼簿，直接貼到 Locally AI (7B 模型) 送出即可！
 2. 點擊【⚖️ 網頁內建 1.5B / 規則校準】：免切換 App，直接在當前網頁框內顯示深度規則診斷或 1.5B 模型推演。</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 第三區：完整紫微命盤深度詳批報告書（含十二流月逐月運勢與注意事項） -->
+    <!-- 第三區：完整紫微命盤深度詳批報告書 -->
     <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
         <div>
           <h2 class="text-base sm:text-lg font-bold text-amber-200">📜 完整紫微命盤深度詳批報告書（全篇免費閱讀）</h2>
-          <p class="text-xs text-slate-400 mt-0.5">涵蓋「百年流年＆十年大限」、「選定年份 12 個流月逐月詳解與注意事項」與「先天十二宮深度玄機」</p>
+          <p class="text-xs text-slate-400 mt-0.5">可透過標籤或下拉選單自由切換年份與指定月份，查看逐月事業、財運、感情與避坑指南</p>
         </div>
         <div class="flex flex-wrap gap-1.5 text-xs">
-          <a href="#sec-fortune" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-semibold border border-amber-400/40">⏳ 流年＆十二流月</a>
+          <a href="#sec-fortune" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-semibold border border-amber-400/40">⏳ 流年＆十二流月導航</a>
           <a href="#sec-personality" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-700">本命個性</a>
           <a href="#sec-love" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-700">感情姻緣</a>
           <a href="#sec-career" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-700">事業天職</a>
@@ -221,7 +221,6 @@
   <script type="module">
     import { astro } from 'https://esm.sh/iztro@2.5.0';
 
-    // 十四主星深度實戰資料庫（大幅擴充性格邏輯、事業跑道、感情互動、財富格局與具體造命心法）
     const STAR_DB = {
       '紫微':{
         t:'帝王之星・尊貴統御・北斗主星',
@@ -365,7 +364,6 @@
       }
     };
 
-    // 六吉星與六煞星實戰資料庫
     const AUX_STAR_DB = {
       '左輔':'【左輔（六吉）】：得平輩、下屬與合作夥伴助力，處事圓融有備案，遇事常有幫手分擔壓力。',
       '右弼':'【右弼（六吉）】：人際機緣與異性貴人佳，善於協調溝通、變通力強，能從旁協助化解僵局。',
@@ -398,8 +396,8 @@
 
     const STEMS = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
     const BRANCHES = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
-    const BRANCH_TO_IZ = [10,11,0,1,2,3,4,5,6,7,8,9]; // 子->10, 丑->11, 寅->0 ...
-    const LUNAR_MONTH_NAMES = ['正月(一月)','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+    const BRANCH_TO_IZ = [10,11,0,1,2,3,4,5,6,7,8,9];
+    const LUNAR_MONTH_NAMES = ['正月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
 
     const getYearInfo = (y) => {
       const s = STEMS[((y - 4) % 10 + 10) % 10];
@@ -407,7 +405,18 @@
       return { stem: s, branch: BRANCHES[bIdx], izIdx: BRANCH_TO_IZ[bIdx] };
     };
 
-    const state = { gender:'男', astrolabe:null, selectedIndex:0, targetYear:new Date().getFullYear(), engine:null, isModelReady:false, isGenerating:false, webllmModule:null };
+    const state = {
+      gender:'男',
+      astrolabe:null,
+      selectedIndex:0,
+      targetYear:new Date().getFullYear(),
+      targetMonthIdx: Math.max(0, Math.min(11, new Date().getMonth() - 1)), // 預設對齊當前農曆月份
+      monthViewMode: 'single', // 'single' 單月標籤深度檢視 | 'all' 全年12月總覽
+      engine:null,
+      isModelReady:false,
+      isGenerating:false,
+      webllmModule:null
+    };
     const $ = (id) => document.getElementById(id);
 
     const getSanFang = (i) => ({ self:i, opp:(i+6)%12, t1:(i+4)%12, t2:(i+8)%12 });
@@ -436,11 +445,10 @@
       };
     }
 
-    // 精算選定年份的 12 個流月宮位、流月天干與流月四化（正月起寅宮順行或依流年斗君推演）
+    // 精算選定年份 12 個流月的深度分析資料（包含事業、財運、感情與紅字注意事項）
     function getYearly12MonthsData(selY) {
       const ps = state.astrolabe.palaces;
       const yInfo = getYearInfo(selY);
-      // 找出正月（流年一月）起宮位置：依流年地支宮位順行推演十二流月
       const startPalaceIdx = yInfo.izIdx;
       const months = [];
 
@@ -450,51 +458,81 @@
         const mStem = pData.palace.heavenlyStem;
         const mMut = YEARLY_MUTAGEN[mStem];
 
-        // 計算約略對應的國曆月份提示
         const approxSolarMonth = ((m + 1) % 12) + 1;
-        const solarHint = m === 11 ? `隔年1月左右` : `約國曆${approxSolarMonth}月`;
+        const solarHint = m === 11 ? `隔年1月` : `國曆${approxSolarMonth}月`;
 
-        // 判斷當月能量基調（吉/平/慎）與具體分析
         const shaStars = pData.minorNames.filter(n => ['擎羊','陀羅','火星','鈴星','地空','地劫'].includes(n));
         const jiStars = pData.minorNames.filter(n => ['左輔','右弼','文昌','文曲','天魁','天鉞'].includes(n));
         const hasNatalJi = pData.mutagens.some(s => s.mutagen.includes('忌'));
         const hasNatalLu = pData.mutagens.some(s => s.mutagen.includes('祿') || s.mutagen.includes('權') || s.mutagen.includes('科'));
 
         let level = '平穩推進';
+        let dotColor = 'bg-sky-400';
         let levelCls = 'bg-sky-500/20 text-sky-300 border-sky-400/30';
         if ((hasNatalJi || shaStars.length >= 2) && !hasNatalLu) {
           level = '謹慎守成・防破耗';
+          dotColor = 'bg-rose-400';
           levelCls = 'bg-rose-500/20 text-rose-300 border-rose-400/30';
         } else if (hasNatalLu || jiStars.length >= 1) {
           level = '貴人機遇・宜把握';
+          dotColor = 'bg-emerald-400';
           levelCls = 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30';
         }
 
-        const primaryStar = pData.majorNames[0];
-        const starDesc = primaryStar && STAR_DB[primaryStar]
-          ? STAR_DB[primaryStar].c.split('。')[0] + '。'
-          : '本月宮位為空宮借對宮星曜，外在環境變動較明顯，適合借力使力、順勢調整節奏。';
+        // 找出本月月干化祿與化忌分別飛入本命哪一宮
+        const mLuPalace = ps.find(p => p.majorStars.some(s => s.name === mMut.lu) || p.minorStars.some(s => s.name === mMut.lu));
+        const mJiPalace = ps.find(p => p.majorStars.some(s => s.name === mMut.ji) || p.minorStars.some(s => s.name === mMut.ji));
 
-        // 組合具體注意事項
+        const primaryStar = pData.majorNames[0];
+        const starCore = primaryStar && STAR_DB[primaryStar]
+          ? STAR_DB[primaryStar].c
+          : `本月流月命宮踏入空宮【${pData.palace.name}】，借對宮【${pData.opp.name}】主星之力運作。這代表本月外在環境與人事變動感較強，自己較難完全主導節奏，最適合順應團隊趨勢、借力使力並多聽取貴人建議。`;
+
+        const workAdvice = primaryStar && STAR_DB[primaryStar]
+          ? STAR_DB[primaryStar].w
+          : '本月職場宜採彈性協作策略，多參與跨部門溝通或外部資源整合，避免單打獨鬥。';
+
+        const moneyAdvice = primaryStar && STAR_DB[primaryStar]
+          ? STAR_DB[primaryStar].m
+          : `本月財氣受「${mMut.lu}化祿${mLuPalace ? `（飛入${mLuPalace.name}）` : ''}」牽動，機會來自人脈資訊與合作分潤，投資切忌盲目跟風。`;
+
+        const loveAdvice = primaryStar && STAR_DB[primaryStar]
+          ? STAR_DB[primaryStar].l
+          : '本月人際與感情互動較受環境氛圍影響，多安排輕鬆戶外約會或深度聊天，能有效增進彼此默契。';
+
         const cautions = [];
-        if (shaStars.length) cautions.push(`本月逢「${shaStars.join('、')}」煞星同度，切忌情緒急躁衝動決策，重大合約或金錢往來務必反覆核對細節。`);
-        if (hasNatalJi) cautions.push(`本命化忌落於此宮，本月容易針對「${pData.palace.name}」相關事務產生執著與無形壓力，遇到卡關宜先退一步冷靜，切勿硬碰硬。`);
-        if (mMut) cautions.push(`本月流月天干「${mStem}」引發【${mMut.lu}化祿】與【${mMut.ji}化忌】，機會與財氣在「${mMut.lu}」所屬領域，而「${mMut.ji}」所在宮位則是本月最需防範破財、口舌或突發變動的盲點區。`);
-        if (!shaStars.length && !hasNatalJi) cautions.push(`本月星曜磁場相對穩定，適合按部就班推進既定計畫，並多利用「${pData.palace.name}」的人脈與資源拓展機會。`);
+        if (shaStars.length) {
+          cautions.push(`【煞星衝擊警示】：本月流月同度「${shaStars.join('、')}」，行事切忌情緒急躁或一時意氣用事，重大合約簽署、離職轉職或與上司溝通務必三思而後行。`);
+        }
+        if (hasNatalJi) {
+          cautions.push(`【生年化忌引動】：本命化忌落於本宮【${pData.palace.name}】，本月容易針對該領域產生強烈執著、反覆糾結或無形壓力，遇卡關請先退一步冷靜，切勿硬碰硬。`);
+        }
+        cautions.push(`【月干四化避坑】：本月天干「${mStem}」引發【${mMut.ji}化忌】${mJiPalace ? `（飛入本命${mJiPalace.name}）` : ''}，因此「${mJiPalace ? mJiPalace.name : mMut.ji}」相關事務是本月最大破口，需嚴防臨時破財、溝通誤會或承諾跳票；反之機會點在【${mMut.lu}化祿】${mLuPalace ? `（本命${mLuPalace.name}）` : ''}。`);
+        if (jiStars.length) {
+          cautions.push(`【吉星化解助力】：本月喜逢「${jiStars.join('、')}」吉星護持，遇到難題時不要獨自悶頭硬扛，主動向長輩、專業人士或合作夥伴求助即可迎刃而解。`);
+        }
 
         months.push({
+          idx: m,
           monthIndex: m + 1,
           lunarName: LUNAR_MONTH_NAMES[m],
           solarHint,
+          palaceIdx: pIdx,
           palaceName: pData.palace.name,
           stemBranch: `${pData.palace.heavenlyStem}${pData.palace.earthlyBranch}宮`,
           majorDisplay: pData.majorDisplay,
           minorDisplay: pData.minorDisplay,
           mStem,
           mMut,
+          mLuPalaceName: mLuPalace ? mLuPalace.name : '',
+          mJiPalaceName: mJiPalace ? mJiPalace.name : '',
           level,
+          dotColor,
           levelCls,
-          starDesc,
+          starCore,
+          workAdvice,
+          moneyAdvice,
+          loveAdvice,
           cautions
         });
       }
@@ -513,10 +551,11 @@
       const pYear = getPalaceData(yInfo.izIdx);
       const yMut = YEARLY_MUTAGEN[yInfo.stem];
       const months12 = getYearly12MonthsData(selY);
-      return { birthY, selY, age, pDec, yInfo, pYear, yMut, months12 };
+      const activeMonth = months12[state.targetMonthIdx] || months12[0];
+      return { birthY, selY, age, pDec, yInfo, pYear, yMut, months12, activeMonth };
     }
 
-    // 組合給 7B 大模型（Locally AI）的深度指令（已納入選定年份 12 個流月表）
+    // 組合給 7B 大模型（Locally AI）的深度指令（自動锁定選定年份與選定流月）
     function buildQAPromptPayload() {
       const eventText = $('qaEvent').value.trim();
       const perceptionText = $('qaPerception').value.trim();
@@ -527,7 +566,7 @@
       const pMing = getPalaceData(mingIdx);
 
       const targetPalaceIdx = topicVal === 'auto'
-        ? fCtx.pYear.palace.index
+        ? fCtx.activeMonth.palaceIdx
         : Math.max(0, ps.findIndex(p => p.name === topicVal));
       const pTarget = getPalaceData(targetPalaceIdx);
 
@@ -549,33 +588,32 @@
         `• 農曆${m.lunarName}(${m.solarHint})：流月命宮在【${m.palaceName}・${m.stemBranch}】，主星[${m.majorDisplay}]，月干四化[${m.mMut.lu}祿/${m.mMut.quan}權/${m.mMut.ke}科/${m.mMut.ji}忌]`
       ).join('\n');
 
-      const prompt = `你是一位精通台灣三合與飛星紫微斗數、且具備深度心理洞察力的資深命理顧問。請根據事主的完整命盤、三方四正、流年四化與「${fCtx.selY}年十二流月表」，進行深度剖析與現況校準（全程繁體中文，語氣真誠犀利、具體務實、禁止講空泛套話）：
+      const prompt = `你是一位精通台灣三合與飛星紫微斗數、且具備深度心理洞察力的資深命理顧問。請根據事主的完整命盤、三方四正、流年四化，並重點聚焦「${fCtx.selY}年 農曆${fCtx.activeMonth.lunarName}（${fCtx.activeMonth.solarHint}）」，進行深度剖析與現況校準（全程繁體中文，語氣真誠犀利、具體務實、禁止講空泛套話）：
 
 【一、事主問事內容與主觀狀態】
+• 鎖定基準時空：${fCtx.selY}年（${fCtx.yInfo.stem}${fCtx.yInfo.branch}年）農曆${fCtx.activeMonth.lunarName}（${fCtx.activeMonth.solarHint}）
 • 問事領域：${topicVal === 'auto' ? '綜合全盤運勢' : topicVal}
-• 碰到的具體事情：${eventText || '未具體說明，請依目前流年與流月走勢推演'}
+• 碰到的具體事情：${eventText || '未具體說明，請針對該流月的事業、財運、感情與避坑注意事項做深度剖析'}
 • 事主自認的狀態：${perceptionText || '未說明'}
 
 【二、命盤核心焦點數據】
 • 基本資料：${state.astrolabe.gender}命｜陽曆 ${state.astrolabe.solarDate}｜五行局：${state.astrolabe.fiveElementsClass}
 • 本命命宮：${pMing.majorDisplay}（決定事主的性格慣性與盲點）
-• 聚焦論斷宮位【${pTarget.palace.name}】：${pTarget.majorDisplay}（輔星：${pTarget.minorDisplay}）
-  - 對宮【${pOpp.palace.name}】：${pOpp.majorDisplay}
-  - 三合【${pTri1.palace.name}】：${pTri1.majorDisplay}
-  - 三合【${pTri2.palace.name}】：${pTri2.majorDisplay}
-• 當前十年大限（${fCtx.pDec.palace.decadal.range[0]}-${fCtx.pDec.palace.decadal.range[1]}歲）：大限踏入【${fCtx.pDec.palace.name}】（主星：${fCtx.pDec.majorDisplay}）
-• 基準流年 ${fCtx.selY}（${fCtx.yInfo.stem}${fCtx.yInfo.branch}年・虛歲${fCtx.age}歲）：流年命宮在【${fCtx.pYear.palace.name}】，流年四化為「${fCtx.yMut.lu}化祿、${fCtx.yMut.quan}化權、${fCtx.yMut.ke}化科、${fCtx.yMut.ji}化忌」
+• 選定流月【農曆${fCtx.activeMonth.lunarName}】命宮：落於本命【${fCtx.activeMonth.palaceName}】（主星：${fCtx.activeMonth.majorDisplay}｜輔星：${fCtx.activeMonth.minorDisplay}｜月干四化：${fCtx.activeMonth.mMut.lu}祿、${fCtx.activeMonth.mMut.quan}權、${fCtx.activeMonth.mMut.ke}科、${fCtx.activeMonth.mMut.ji}忌）
+• 聚焦論斷宮位【${pTarget.palace.name}】：${pTarget.majorDisplay}（對宮：${pOpp.majorDisplay}｜三合：${pTri1.majorDisplay}、${pTri2.majorDisplay}）
+• 當前十年大限（${fCtx.pDec.palace.decadal.range[0]}-${fCtx.pDec.palace.decadal.range[1]}歲）：踏入【${fCtx.pDec.palace.name}】（主星：${fCtx.pDec.majorDisplay}）
+• 基準流年 ${fCtx.selY}：流年命宮在【${fCtx.pYear.palace.name}】，流年四化為「${fCtx.yMut.lu}化祿、${fCtx.yMut.quan}化權、${fCtx.yMut.ke}化科、${fCtx.yMut.ji}化忌」
 
-【三、${fCtx.selY}年 十二個流月宮位與月干四化表】
+【三、${fCtx.selY}年 全年十二流月對照表】
 ${monthsSummary}
 
 【四、全盤十二宮星曜一覽】
 ${allPalacesSummary}
 
-請嚴格按照以下四個標題分段深度剖析（每個段落都要結合具體星曜與月份給出明確建議）：
-一、【局勢校準：你以為的狀態 vs. 命盤真相】
-二、【三方四正與 ${fCtx.selY} 流年四化因果剖析】
-三、【${fCtx.selY}年關鍵流月時間點提醒】（明確指出哪幾個月是機會突破期、哪幾個月是高風險避坑期與具體注意事項）
+請嚴格按照以下四個標題分段深度剖析：
+一、【局勢校準：主觀感受 vs. 命盤真相】
+二、【${fCtx.selY}年 農曆${fCtx.activeMonth.lunarName} 事業・財運・感情深度運勢】
+三、【農曆${fCtx.activeMonth.lunarName} 紅字避坑注意事項與後續月份銜接建議】
 四、【專屬化解與改善三步驟】`;
 
       return { eventText, perceptionText, topicVal, fCtx, pMing, pTarget, prompt };
@@ -583,13 +621,7 @@ ${allPalacesSummary}
 
     async function copyFullPromptFor7B() {
       if (!state.astrolabe) return;
-      const { eventText, perceptionText, fCtx, pTarget, prompt } = buildQAPromptPayload();
-
-      if (!eventText && !perceptionText) {
-        $('qaModeTag').textContent = '請先輸入問事內容';
-        $('qaOutputArea').textContent = '⚠️ 請先在左側填寫「您目前碰到的事情」或「您自己認為現在的狀態」，再點擊一鍵複製！';
-        return;
-      }
+      const { fCtx, prompt } = buildQAPromptPayload();
 
       let copied = false;
       try {
@@ -609,16 +641,16 @@ ${allPalacesSummary}
       const btn = $('btnCopyPrompt');
       const origText = btn.textContent;
       if (copied) {
-        btn.textContent = '✅ 已複製！請去 Locally AI 貼上';
+        btn.textContent = `✅ 已複製(${fCtx.selY}・${fCtx.activeMonth.lunarName})！`;
         setTimeout(() => { btn.textContent = origText; }, 3500);
       }
 
       $('qaModeTag').textContent = copied ? '✅ 已複製到剪貼簿' : '⚠️ 請手動全選下方複製';
-      $('qaResultHeader').textContent = `📋 7B 模型專用分析指令（含 ${fCtx.selY}年 12 流月表）`;
+      $('qaResultHeader').textContent = `📋 7B 模型專用分析指令（鎖定 ${fCtx.selY}年 農曆${fCtx.activeMonth.lunarName}）`;
       $('qaOutputArea').textContent =
-`✅ 完整命盤（含十二宮星曜、三方四正、大限、流年四化及 ${fCtx.selY}年 12 個流月表）已複製到剪貼簿！
+`✅ 完整命盤與【${fCtx.selY}年 農曆${fCtx.activeMonth.lunarName}（${fCtx.activeMonth.solarHint}）】深度分析指令已複製到剪貼簿！
 
-👉 直接切換到免費 App「Locally AI」（建議選 Qwen 2.5 7B），在對話框「貼上 ➔ 送出」即可獲得逐月深度推演！
+👉 直接切換到免費 App「Locally AI」（建議選 Qwen 2.5 7B），在對話框「貼上 ➔ 送出」即可！
 
 --- 指令預覽 ---
 ${prompt}`;
@@ -627,52 +659,28 @@ ${prompt}`;
     async function runPersonalizedQA() {
       if (!state.astrolabe || state.isGenerating) return;
       const { eventText, perceptionText, fCtx, pMing, pTarget, prompt } = buildQAPromptPayload();
-
-      if (!eventText && !perceptionText) {
-        $('qaModeTag').textContent = '請先輸入內容';
-        $('qaOutputArea').textContent = '⚠️ 請至少填寫「您目前碰到的事情」或「您自己認為現在的狀態」，再點擊開始校準！';
-        return;
-      }
+      const am = fCtx.activeMonth;
 
       if (!state.isModelReady || !state.engine) {
         $('qaModeTag').textContent = '⚡ 本地規則引擎深度診斷';
-        $('qaResultHeader').textContent = `📋 現況校準診斷書（基準年：${fCtx.selY}年｜聚焦【${pTarget.palace.name}】）`;
-
-        const targetStarNames = pTarget.majorNames;
-        const hasYearlyJiInTarget = targetStarNames.includes(fCtx.yMut.ji);
-        const hasYearlyLuInTarget = targetStarNames.includes(fCtx.yMut.lu) || targetStarNames.includes(fCtx.yMut.quan);
-        const hasNatalJi = pTarget.mutagens.some(s => s.mutagen.includes('忌'));
-
-        const cautionMonths = fCtx.months12.filter(m => m.level.includes('謹慎')).map(m => `農曆${m.lunarName}(${m.palaceName})`).join('、') || '無明顯重煞衝擊月';
-        const luckyMonths = fCtx.months12.filter(m => m.level.includes('貴人')).map(m => `農曆${m.lunarName}(${m.palaceName})`).join('、') || '下半年穩健推進月';
-
-        let calibrationMsg = '';
-        if (hasYearlyJiInTarget || hasNatalJi) {
-          calibrationMsg = `您的【${pTarget.palace.name}】（主星：${pTarget.majorDisplay}）在 ${fCtx.selY} 年受到「化忌」能量牽動。若您覺得「處處受阻、卡關壓力大」，這並非單純運氣差，而是星象正在逼您「清理過去累積的結構性漏洞」；反之，若您目前覺得「一切很順想大舉擴張」，則要高度警惕低估了隱藏風險，切忌盲目加碼！`;
-        } else if (hasYearlyLuInTarget) {
-          calibrationMsg = `您的【${pTarget.palace.name}】（主星：${pTarget.majorDisplay}）在 ${fCtx.selY} 年正逢「${fCtx.yMut.lu}化祿 / ${fCtx.yMut.quan}化權」資源挹注！若您現在覺得「很焦慮或被針對」，極可能是您誤判了局勢——眼前的變動其實是「把舞台讓給您」的轉機，切勿因為一時情緒而自己放棄好牌！`;
-        } else {
-          calibrationMsg = `您的【${pTarget.palace.name}】主星為「${pTarget.majorDisplay}」，搭配 ${fCtx.selY} 年流年命宮落於【${fCtx.pYear.palace.name}】（流年化祿在${fCtx.yMut.lu}、化忌在${fCtx.yMut.ji}），目前屬於「能量轉換過渡期」，外在變動只是表象，關鍵在於調整您本命「${pMing.majorDisplay}」的慣性反應模式。`;
-        }
-
-        const starBlindspots = targetStarNames.map(n => STAR_DB[n] ? `• 【${n}星盲點】：${STAR_DB[n].b}\n• 【${n}星化解】：${STAR_DB[n].a}` : '').filter(Boolean).join('\n');
+        $('qaResultHeader').textContent = `📋 現況校準診斷書（${fCtx.selY}年 農曆${am.lunarName}｜聚焦【${pTarget.palace.name}】）`;
 
         $('qaOutputArea').textContent =
-`【一、局勢校準：主觀感受 vs. 命盤真相】
-• 您遇到的事：${eventText || '（未填寫具體事件）'}
-• 您自認的狀態：${perceptionText || '（未填寫主觀感受）'}
-👉 校準結論：${calibrationMsg}
+`【一、${fCtx.selY}年 農曆${am.lunarName}（${am.solarHint}）局勢校準】
+• 事主問事事件：${eventText || '（未填寫具體事件，以下依本月星象氣數推演）'}
+• 事主主觀狀態：${perceptionText || '（未填寫主觀感受）'}
+👉 本月流月命宮踏入本命【${am.palaceName}】（主星：${am.majorDisplay}），整體基調為「${am.level}」。本月天干「${am.mStem}」引發【${am.mMut.lu}化祿】${am.mLuPalaceName ? `（飛入${am.mLuPalaceName}）` : ''}與【${am.mMut.ji}化忌】${am.mJiPalaceName ? `（飛入${am.mJiPalaceName}）` : ''}。
 
-【二、星曜盲點與根源剖析】
-${starBlindspots || '• 此宮為空宮借對宮星曜，容易受身邊人情緒與環境氛圍影響而產生誤判，先抽離情緒才能看清真相。'}
+【二、本月（農曆${am.lunarName}）三大核心運勢剖析】
+• 💼 事業職場：${am.workAdvice}
+• 💰 財運投資：${am.moneyAdvice}
+• ❤️ 感情人際：${am.loveAdvice}
 
-【三、${fCtx.selY}年 關鍵流月時間點提醒】
-• 🟢 貴人與推進黃金月：${luckyMonths}（適合主動談判、發表成果與推進計畫）。
-• 🔴 謹慎守成與避坑月：${cautionMonths}（重大簽約、大額投資或情緒性離職請避開這些月份）。
+【三、本月具體避坑與注意事項】
+${am.cautions.map((c, idx) => `${idx + 1}. ${c}`).join('\n')}
 
-【四、具體改善行動建議】
-1. 停止慣性反應：察覺自己是否正陷入「${pMing.majorNames.join('、') || '過度順應環境'}」的慣性盲點。
-2. 借力破局法：今年流年化科貴人在「${fCtx.yMut.ke}」，卡關時主動向具備理性專業背景的長輩或顧問請益。`;
+【四、專屬化解行動建議】
+• 覺察本命「${pMing.majorNames.join('、') || '空宮借星'}」的慣性盲點，本月遇到壓力時可多借重今年流年化科貴人「${fCtx.yMut.ke}」所屬領域的資源協助破局。`;
         return;
       }
 
@@ -680,19 +688,19 @@ ${starBlindspots || '• 此宮為空宮借對宮星曜，容易受身邊人情�
       $('btnRunQA').disabled = true;
       $('btnStopQA').classList.remove('hidden');
       $('qaModeTag').textContent = '🟢 網頁內建 1.5B GPU 推演中...';
-      $('qaResultHeader').textContent = `🔮 本地 1.5B 深度校準診斷書（${fCtx.selY}流年 × ${pTarget.palace.name}）`;
-      $('qaOutputArea').textContent = '正在結合您的主觀感受、三方四正與十二流月走勢進行推演...\n\n';
+      $('qaResultHeader').textContent = `🔮 本地 1.5B 深度診斷書（${fCtx.selY}年 農曆${am.lunarName}）`;
+      $('qaOutputArea').textContent = `正在針對 ${fCtx.selY}年 農曆${am.lunarName} 進行深度推演...\n\n`;
 
       let out = '';
       try {
         const chunks = await state.engine.chat.completions.create({
           messages: [
-            { role:'system', content:'你是精通台灣紫微斗數與心理洞察的命理顧問，擅長幫事主校準認知盲點並結合流月給出務實方案，全程繁體中文。' },
+            { role:'system', content:'你是精通台灣紫微斗數與心理洞察的命理顧問，擅長針對特定流月拆解事業財運感情與避坑指南，全程繁體中文。' },
             { role:'user', content:prompt }
           ],
           temperature: 0.85,
           repetition_penalty: 1.15,
-          max_tokens: 900,
+          max_tokens: 950,
           stream: true
         });
         for await (const c of chunks) {
@@ -711,7 +719,6 @@ ${starBlindspots || '• 此宮為空宮借對宮星曜，容易受身邊人情�
       }
     }
 
-    // 深度星曜卡片建構（包含核心性格、天賦、盲點、六吉六煞影響與造命行動）
     function buildStarCards(info, key) {
       const auxList = info.minorNames.map(n => AUX_STAR_DB[n]).filter(Boolean);
       const auxHtml = auxList.length
@@ -724,7 +731,7 @@ ${starBlindspots || '• 此宮為空宮借對宮星曜，容易受身邊人情�
       if (!info.majorNames.length) {
         return `<div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-2">
           <div class="text-xs sm:text-sm font-bold text-sky-300">◎ 空宮借星格（借對宮【${info.opp.name}】主星之力）</div>
-          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">此宮無先天主星坐守，在紫微斗數中代表「高度可塑性與環境適應力」。你在這個領域不會被單一僵化的框架綁死，表現好壞高度取決於「外在環境舞台、合作夥伴素質以及對宮【${info.opp.name}】的牽引」。只要選對跑道與團隊，往往能借力使力創造驚人爆發力；反之若環境不佳，也容易隨波逐流缺乏定見。</p>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">此宮無先天主星坐守，代表高度可塑性與環境適應力，表現好壞高度取決於外在環境舞台、合作夥伴素質以及對宮【${info.opp.name}】的牽引。選對跑道與團隊就能借力使力創造爆發力。</p>
         </div>${auxHtml}`;
       }
 
@@ -756,59 +763,159 @@ ${starBlindspots || '• 此宮為空宮借對宮星曜，容易受身邊人情�
       return `<div class="bg-amber-950/20 border border-amber-500/30 rounded-xl p-3 text-xs text-amber-100/90 space-y-1"><div class="font-bold text-amber-300">⚡ 本宮生年四化能量牽引：</div><ul class="space-y-1">${lis}</ul></div>`;
     }
 
-    // 動態更新選定年份的「十年大限 ＋ 流年 ＋ 12 個流月逐月運勢與注意事項」
+    // 渲染單一選定月份的深度分析卡片
+    function buildSingleMonthDetailCard(m, selY) {
+      return `
+        <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/20 border-2 border-amber-500/50 rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-base sm:text-lg font-bold text-amber-300">🗓️ ${selY}年 農曆${m.lunarName}（${m.solarHint}）深度運勢詳批</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${m.levelCls}">${m.level}</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-1">
+                本月流月命宮踏入本命<strong>【${m.palaceName}】</strong>（${m.stemBranch}）｜主星：<strong>${m.majorDisplay}</strong>｜輔星：${m.minorDisplay}
+              </p>
+            </div>
+            <button type="button" data-ask-month="${m.idx}" class="btn-ask-this-month px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 text-xs font-bold transition">
+              🧭 針對農曆${m.lunarName}問事校準
+            </button>
+          </div>
+
+          <!-- 月干四化落宮速覽 -->
+          <div class="bg-slate-950/90 border border-sky-500/30 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-sky-300">✨ 本月天干「${m.mStem}」四化氣數：</span>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500/30">月祿：${m.mMut.lu}${m.mLuPalaceName ? `(${m.mLuPalaceName})` : ''}</span>
+              <span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-500/30">月權：${m.mMut.quan}</span>
+              <span class="px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-500/30">月科：${m.mMut.ke}</span>
+              <span class="px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-500/30">月忌：${m.mMut.ji}${m.mJiPalaceName ? `(${m.mJiPalaceName})` : ''}</span>
+            </div>
+          </div>
+
+          <!-- 整體運勢總綱 -->
+          <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+            <div class="text-xs sm:text-sm font-bold text-amber-200">🔮 本月整體氣場與心境主軸：</div>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${m.starCore}</p>
+          </div>
+
+          <!-- 三大分類：事業・財運・感情 -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="bg-slate-950/85 border border-sky-500/25 rounded-xl p-3.5 space-y-1.5">
+              <div class="font-bold text-sky-300 text-sm">💼 事業與職場節奏</div>
+              <p class="text-slate-300 leading-relaxed">${m.workAdvice}</p>
+            </div>
+            <div class="bg-slate-950/85 border border-emerald-500/25 rounded-xl p-3.5 space-y-1.5">
+              <div class="font-bold text-emerald-300 text-sm">💰 財運與投資策略</div>
+              <p class="text-slate-300 leading-relaxed">${m.moneyAdvice}</p>
+            </div>
+            <div class="bg-slate-950/85 border border-pink-500/25 rounded-xl p-3.5 space-y-1.5">
+              <div class="font-bold text-pink-300 text-sm">❤️ 感情與人際互動</div>
+              <p class="text-slate-300 leading-relaxed">${m.loveAdvice}</p>
+            </div>
+          </div>
+
+          <!-- 紅字注意事項與避坑指南 -->
+          <div class="bg-rose-950/20 border border-rose-500/35 rounded-xl p-3.5 space-y-2 text-xs sm:text-sm">
+            <div class="font-bold text-rose-300">⚠️ 農曆${m.lunarName} 重要注意事項與避坑指南：</div>
+            <ul class="space-y-1.5 text-slate-200 leading-relaxed">
+              ${m.cautions.map(c => `<li>• ${c}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    // 動態更新選定年份與流月導航
     function updateFortuneDynamic() {
       const box = $('fortuneDynamicContent'); if (!box || !state.astrolabe) return;
       const fCtx = getCurrentFortuneContext();
       const ps = state.astrolabe.palaces;
+      const am = fCtx.activeMonth;
 
-      $('qaTargetYearBadge').textContent = `${fCtx.selY}年 (${fCtx.yInfo.stem}${fCtx.yInfo.branch}・${fCtx.age}歲)`;
-      $('fortuneSubtitle').textContent = `選定西元 ${fCtx.selY} 年（${fCtx.yInfo.stem}${fCtx.yInfo.branch}年・虛歲 ${fCtx.age} 歲）｜十年大限在【${fCtx.pDec.palace.name}（${fCtx.pDec.palace.decadal.range[0]}-${fCtx.pDec.palace.decadal.range[1]}歲）】｜流年命宮在【${fCtx.pYear.palace.heavenlyStem}${fCtx.pYear.palace.earthlyBranch}宮】`;
+      $('qaTargetYearBadge').textContent = `${fCtx.selY}年・農曆${am.lunarName}(${am.solarHint})`;
+      $('fortuneSubtitle').textContent = `選定西元 ${fCtx.selY} 年（${fCtx.yInfo.stem}${fCtx.yInfo.branch}年・虛歲 ${fCtx.age} 歲）｜十年大限在【${fCtx.pDec.palace.name}（${fCtx.pDec.palace.decadal.range[0]}-${fCtx.pDec.palace.decadal.range[1]}歲）】｜當前檢視：農曆${am.lunarName}（流月命宮：${am.palaceName}）`;
 
-      // 找出今年流年化祿與流年化忌分別飛入本命盤的哪一個宮位
       const luPalace = ps.find(p => p.majorStars.some(s => s.name === fCtx.yMut.lu) || p.minorStars.some(s => s.name === fCtx.yMut.lu));
       const jiPalace = ps.find(p => p.majorStars.some(s => s.name === fCtx.yMut.ji) || p.minorStars.some(s => s.name === fCtx.yMut.ji));
 
-      // 產生 12 個流月逐月詳解卡片
-      const monthsHtml = fCtx.months12.map(m => `
-        <div class="bg-slate-900/95 border border-slate-800 hover:border-amber-500/40 rounded-xl p-3.5 space-y-2 transition">
-          <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-slate-800 pb-2">
-            <div>
-              <span class="text-xs sm:text-sm font-bold text-amber-300">🗓️ 農曆${m.lunarName}</span>
-              <span class="text-[11px] text-slate-400 ml-1">(${m.solarHint})</span>
-            </div>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${m.levelCls}">${m.level}</span>
+      // 產生 12 個月份標籤按鈕（類似年份/大限快速切換標籤）
+      const monthTabsHtml = fCtx.months12.map(m => {
+        const isActive = m.idx === state.targetMonthIdx && state.monthViewMode === 'single';
+        const activeCls = isActive
+          ? 'bg-amber-500 text-slate-950 font-bold border-amber-300 shadow-lg scale-[1.02]'
+          : 'bg-slate-900 hover:bg-slate-800 text-slate-200 border-slate-700';
+        return `<button type="button" data-month-idx="${m.idx}" class="btn-month-tab px-3 py-2 rounded-xl border text-xs transition flex flex-col items-start min-w-[92px] ${activeCls}">
+          <div class="flex items-center gap-1.5 w-full justify-between">
+            <span>${m.lunarName}</span>
+            <span class="w-2 h-2 rounded-full ${isActive ? 'bg-slate-950' : m.dotColor}"></span>
           </div>
+          <span class="text-[10px] mt-0.5 ${isActive ? 'text-slate-900 font-semibold' : 'text-slate-400'}">${m.solarHint}・${m.palaceName}</span>
+        </button>`;
+      }).join('');
 
-          <div class="text-xs space-y-1">
-            <div class="text-slate-200"><span class="text-slate-400">流月命宮：</span>本命<strong>【${m.palaceName}】</strong>（${m.stemBranch}）</div>
-            <div class="text-amber-200/90"><span class="text-slate-400">主星氣數：</span>${m.majorDisplay}</div>
-            <div class="text-sky-300/90 text-[11px]"><span class="text-slate-400">月干四化(${m.mStem})：</span>${m.mMut.lu}祿・${m.mMut.quan}權・${m.mMut.ke}科・${m.mMut.ji}忌</div>
-          </div>
+      // 產生下拉選單選項（比照年份選擇器）
+      const monthSelectOptions = fCtx.months12.map(m =>
+        `<option value="${m.idx}" ${m.idx === state.targetMonthIdx ? 'selected' : ''}>農曆${m.lunarName} (${m.solarHint}) - 流月:${m.palaceName} [${m.level}]</option>`
+      ).join('');
 
-          <p class="text-xs text-slate-300 leading-relaxed bg-slate-950/70 rounded-lg p-2.5 border border-slate-800/80">
-            <strong class="text-slate-100">• 本月運勢主軸：</strong>${m.starDesc}
-          </p>
-
-          <div class="bg-rose-950/15 border border-rose-500/25 rounded-lg p-2.5 space-y-1 text-[11px] text-slate-200">
-            <div class="font-bold text-rose-300">⚠️ 本月注意事項與避坑指南：</div>
-            <ul class="space-y-1 leading-relaxed">${m.cautions.map(c => `<li>• ${c}</li>`).join('')}</ul>
-          </div>
-        </div>
-      `).join('');
+      // 決定顯示「單月深度詳解」還是「全年 12 月總覽」
+      const monthBodyHtml = state.monthViewMode === 'single'
+        ? buildSingleMonthDetailCard(am, fCtx.selY)
+        : `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${fCtx.months12.map(m => `
+              <div data-month-idx="${m.idx}" class="btn-month-tab cursor-pointer bg-slate-900/95 border border-slate-800 hover:border-amber-400 rounded-xl p-3.5 space-y-2 transition">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+                  <span class="text-xs font-bold text-amber-300">🗓️ 農曆${m.lunarName} (${m.solarHint})</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded border ${m.levelCls}">${m.level}</span>
+                </div>
+                <div class="text-xs text-slate-200">流月命宮：<strong>【${m.palaceName}】</strong>（${m.majorDisplay}）</div>
+                <p class="text-[11px] text-slate-400 line-clamp-2">${m.cautions[0]}</p>
+                <div class="text-[11px] text-amber-300 font-semibold pt-1">👉 點擊展開本月完整事業財運感情詳解</div>
+              </div>
+            `).join('')}
+          </div>`;
 
       box.innerHTML = `
         <div class="space-y-4">
-          <!-- 1. 十年大限深度分析 -->
-          <div class="bg-slate-950/90 border border-amber-500/35 rounded-xl p-4 space-y-2.5">
-            <div class="flex flex-wrap justify-between gap-2">
-              <span class="text-xs sm:text-sm font-bold text-amber-300">⏳ 該年所處十年大限（${fCtx.pDec.palace.decadal.range[0]}-${fCtx.pDec.palace.decadal.range[1]}歲）：踏入本命【${fCtx.pDec.palace.name}】</span>
-              <span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-200 border border-amber-400/30">大限主星：${fCtx.pDec.majorDisplay}</span>
+          <!-- 1. 十二流月標籤與下拉跳轉主控台（置於最上方方便直接點選跳轉） -->
+          <div class="bg-slate-950/95 border border-amber-500/45 rounded-2xl p-4 space-y-3 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+              <div>
+                <h4 class="text-sm sm:text-base font-bold text-amber-200">📆 ${fCtx.selY} 年（${fCtx.yInfo.stem}${fCtx.yInfo.branch}年）流月運勢分類導航</h4>
+                <p class="text-xs text-slate-400 mt-0.5">點擊下方「月份標籤」或使用「下拉選單」直接跳轉查看該月事業、財運、感情與注意事項</p>
+              </div>
+
+              <!-- 比照年份選擇器的下拉選單與前後月按鈕 -->
+              <div class="flex flex-wrap items-center gap-1.5 bg-slate-900 border border-amber-500/40 rounded-xl p-1.5">
+                <button id="btnPrevM" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">◀ 上月</button>
+                <select id="monthlySelect" class="bg-slate-950 text-xs sm:text-sm font-bold text-amber-300 px-2.5 py-1 rounded-lg border border-slate-700">${monthSelectOptions}</select>
+                <button id="btnNextM" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">下月 ▶</button>
+                <button id="btnToggleMonthView" type="button" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-xs font-semibold text-sky-200 border border-sky-400/30">
+                  ${state.monthViewMode === 'single' ? '📋 切換全年12月總覽' : '🔍 切回單月深度詳解'}
+                </button>
+              </div>
             </div>
-            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-              這十年的大環境舞台與人生核心課題全部聚焦在本命「<strong>${fCtx.pDec.palace.name}</strong>」領域（會照輔星：${fCtx.pDec.minorDisplay}）。這代表你在此十年間的重大決策、資源投入與成就高低，都圍繞著該宮位星曜的特質展開：
-            </p>
-            ${buildStarCards(fCtx.pDec, 'c')}
+
+            <!-- 12 個月份快速分類標籤列 -->
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-[11px] text-slate-400">
+                <span>🏷️ 快速跳轉月份標籤（點選任一月份立即切換）：</span>
+                <div class="flex items-center gap-2.5">
+                  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>貴人機遇</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-400"></span>平穩推進</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400"></span>謹慎避坑</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 overflow-x-auto pb-1.5 pt-0.5">
+                ${monthTabsHtml}
+              </div>
+            </div>
+
+            <!-- 單月深度詳解內容區 -->
+            <div id="monthDetailPanel">
+              ${monthBodyHtml}
+            </div>
           </div>
 
           <!-- 2. 該年流年總綱與四化飛星落宮 -->
@@ -817,9 +924,6 @@ ${starBlindspots || '• 此宮為空宮借對宮星曜，容易受身邊人情�
               <span class="text-xs sm:text-sm font-bold text-sky-300">📅 ${fCtx.selY}（${fCtx.yInfo.stem}${fCtx.yInfo.branch}年・虛歲${fCtx.age}歲）年度流年總綱：踏入本命【${fCtx.pYear.palace.name}】</span>
               <span class="text-[11px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-200 border border-sky-400/30">流年主星：${fCtx.pYear.majorDisplay}</span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-              ${fCtx.selY} 年外在環境的變化與機遇，主要直接牽動你本命盤的「<strong>${fCtx.pYear.palace.name}</strong>」：
-            </p>
             ${buildStarCards(fCtx.pYear, 'c')}
 
             <div class="bg-slate-900/95 border border-indigo-500/35 rounded-xl p-3.5 space-y-2">
@@ -839,27 +943,63 @@ ${starBlindspots || '• 此宮為空宮借對宮星曜，容易受身邊人情�
                 </div>
                 <div class="bg-slate-950 p-3 rounded-lg border border-rose-500/35 space-y-1">
                   <div><span class="px-1.5 py-0.5 rounded text-[10px] font-bold mutagen-ji mr-1.5">流年化忌</span><strong>${fCtx.yMut.ji}</strong> ${jiPalace ? `➔ 飛入本命【${jiPalace.name}】` : ''}</div>
-                  <p class="text-[11px] text-rose-200/90">⚠️ <strong>年度重點避坑區：</strong>今年在「${jiPalace ? jiPalace.name : fCtx.yMut.ji}」最容易感到壓力、糾結或突發變動，務必保守穩健、防範疏漏。</p>
+                  <p class="text-[11px] text-rose-200/90">⚠️ <strong>年度重點避坑區：</strong>今年在「${jiPalace ? jiPalace.name : fCtx.yMut.ji}」最容易感到壓力、糾結或突發變動，務必保守穩健。</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- 3. 選定年份 12 個流月逐月運勢與注意事項 -->
-          <div class="bg-slate-950/90 border border-amber-500/35 rounded-xl p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
-              <div>
-                <h4 class="text-sm sm:text-base font-bold text-amber-200">📆 ${fCtx.selY} 年（${fCtx.yInfo.stem}${fCtx.yInfo.branch}年）十二個流月逐月運勢與注意事項</h4>
-                <p class="text-xs text-slate-400 mt-0.5">精準拆解農曆正月至十二月各自的流月命宮、月干四化與紅字避坑提醒</p>
-              </div>
-              <span class="text-[11px] px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-200 border border-amber-400/30">切換上方年份可即時重算 12 流月</span>
+          <!-- 3. 十年大限深度分析 -->
+          <div class="bg-slate-950/90 border border-amber-500/35 rounded-xl p-4 space-y-2.5">
+            <div class="flex flex-wrap justify-between gap-2">
+              <span class="text-xs sm:text-sm font-bold text-amber-300">⏳ 該年所處十年大限（${fCtx.pDec.palace.decadal.range[0]}-${fCtx.pDec.palace.decadal.range[1]}歲）：踏入本命【${fCtx.pDec.palace.name}】</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-200 border border-amber-400/30">大限主星：${fCtx.pDec.majorDisplay}</span>
             </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-              ${monthsHtml}
-            </div>
+            ${buildStarCards(fCtx.pDec, 'c')}
           </div>
         </div>`;
+
+      // 綁定月份標籤點擊事件
+      document.querySelectorAll('.btn-month-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.targetMonthIdx = parseInt(btn.dataset.monthIdx, 10);
+          state.monthViewMode = 'single';
+          updateFortuneDynamic();
+        });
+      });
+
+      // 綁定月份下拉選單與前後月翻頁按鈕
+      const mSel = $('monthlySelect');
+      if (mSel) {
+        mSel.addEventListener('change', (e) => {
+          state.targetMonthIdx = parseInt(e.target.value, 10);
+          state.monthViewMode = 'single';
+          updateFortuneDynamic();
+        });
+      }
+      $('btnPrevM')?.addEventListener('click', () => {
+        state.targetMonthIdx = (state.targetMonthIdx + 11) % 12;
+        state.monthViewMode = 'single';
+        updateFortuneDynamic();
+      });
+      $('btnNextM')?.addEventListener('click', () => {
+        state.targetMonthIdx = (state.targetMonthIdx + 1) % 12;
+        state.monthViewMode = 'single';
+        updateFortuneDynamic();
+      });
+      $('btnToggleMonthView')?.addEventListener('click', () => {
+        state.monthViewMode = state.monthViewMode === 'single' ? 'all' : 'single';
+        updateFortuneDynamic();
+      });
+
+      // 綁定單月卡片上的「針對本月問事校準」按鈕
+      document.querySelectorAll('.btn-ask-this-month').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.targetMonthIdx = parseInt(btn.dataset.askMonth, 10);
+          $('sec-qa').scrollIntoView({ behavior:'smooth', block:'start' });
+          $('qaEvent').focus();
+        });
+      });
     }
 
     function renderReport() {
@@ -891,8 +1031,8 @@ ${starBlindspots || '• 此宮為空宮借對宮星曜，容易受身邊人情�
         <article id="sec-fortune" class="bg-slate-950/75 border border-amber-500/35 rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-1">後天運勢分布・100年流年與12流月查詢</span>
-              <h3 class="text-base sm:text-lg font-bold text-slate-100">⏳ 百年流年、十年大運與全年十二流月運勢詳解</h3>
+              <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30 mb-1">後天運勢分布・年份與流月雙層跳轉</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-100">⏳ 百年流年、十年大運與十二流月分類導航</h3>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 bg-slate-900 border border-amber-500/40 rounded-xl p-1.5">
               <button id="btnPrevY" type="button" class="px-2 py-1 rounded-lg bg-slate-800 text-xs">◀</button>
@@ -902,7 +1042,7 @@ ${starBlindspots || '• 此宮為空宮借對宮星曜，容易受身邊人情�
             </div>
           </div>
           <div class="space-y-1.5">
-            <div class="text-[11px] text-slate-400">🧭 一生十年大運分布（點擊快速跳轉該十年並更新該年 12 流月）：</div>
+            <div class="text-[11px] text-slate-400">🧭 一生十年大運分布（點擊快速跳轉該十年）：</div>
             <div class="flex items-center gap-1.5 overflow-x-auto pb-1">${decBtns}</div>
           </div>
           <p id="fortuneSubtitle" class="text-xs text-amber-200/90 font-medium"></p>
@@ -912,7 +1052,7 @@ ${starBlindspots || '• 此宮為空宮借對宮星曜，容易受身邊人情�
       const secs = [
         { id:'sec-personality', b:'先天命格 01', t:'你的本命個性、行事風格與核心天賦（命宮深度詳批）', topic:'auto', sub:`命宮【${pMing.palace.heavenlyStem}${pMing.palace.earthlyBranch}宮】｜主星：${pMing.majorDisplay}｜輔星：${pMing.minorDisplay}`, body:buildStarCards(pMing,'c')+buildMutagenBox(pMing), adv:pMing.majorNames.map(n=>STAR_DB[n]?.a).join(' ')||'你的命宮為空宮借星格，環境與圈子決定你的高度，務必主動挑選高能量、正向務實的團隊與良師益友，借力使力就能成就非凡。' },
         { id:'sec-love', b:'先天命格 02', t:'你的本命姻緣、伴侶特質與感情相處模式（夫妻宮深度詳批）', topic:'夫妻宮', sub:`夫妻宮【${pFuqi.palace.heavenlyStem}${pFuqi.palace.earthlyBranch}宮】｜主星：${pFuqi.majorDisplay}｜輔星：${pFuqi.minorDisplay}`, body:buildStarCards(pFuqi,'l')+buildMutagenBox(pFuqi), adv:'夫妻宮不僅代表另一半的個性特質，更反映你在親密關係中的投射與期待。看懂星曜盲點後，把對伴侶的苛求轉化為明確的溝通表達，感情自然長久穩定。' },
-        { id:'sec-career', b:'先天命格 03', t:'你的事業發展、適合跑道與職場競爭力（官祿宮深度詳批）', topic:'官祿宮', sub:`官祿宮【${pGuan.palace.heavenlyStem}${pGuan.palace.earthlyBranch}宮】｜主星：${pGuan.majorDisplay}｜輔星：${pGuan.minorDisplay}`, body:buildStarCards(pGuan,'w')+buildMutagenBox(pGuan), adv:'順應官祿宮星曜的天然作業節奏選擇產業與職務（例如開創型星曜切忌長期困在死板行政職，穩健型星曜切忌盲目高槓桿創業），才能把天賦變現為最大職場價值。' },
+        { id:'sec-career', b:'先天命格 03', t:'你的事業發展、適合跑道與職場競爭力（官祿宮深度詳批）', topic:'官祿宮', sub:`官祿宮【${pGuan.palace.heavenlyStem}${pGuan.palace.earthlyBranch}宮】｜主星：${pGuan.majorDisplay}｜輔星：${pGuan.minorDisplay}`, body:buildStarCards(pGuan,'w')+buildMutagenBox(pGuan), adv:'順應官祿宮星曜的天然作業節奏選擇產業與職務，才能把天賦變現為最大職場價值。' },
         { id:'sec-wealth', b:'先天命格 04', t:'你的先天財氣格局、賺錢管道與守財策略（財帛宮＆田宅宮深度詳批）', topic:'財帛宮', sub:`財帛宮【${pCai.palace.heavenlyStem}${pCai.palace.earthlyBranch}宮】｜主星：${pCai.majorDisplay}｜田宅財庫：${pTian.majorDisplay}`, body:buildStarCards(pCai,'m')+buildMutagenBox(pCai), adv:`財帛宮看「賺錢與現金流能力」，田宅宮（主星：${pTian.majorDisplay}）看「最終能留住多少資產」。賺到現金流後，依田宅宮星曜屬性配置不動產或穩健收息資產，才能真正實現財富自由。` },
         { id:'sec-relations', b:'先天命格 05', t:'外出貴人、人際團隊、內心福氣與健康保養（遷移・交友・福德・疾厄）', topic:'遷移宮', sub:`遷移（${pQian.majorDisplay}）｜交友（${pJiao.majorDisplay}）｜福德（${pFude.majorDisplay}）`, body:`<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
           <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-1"><div class="font-bold text-sky-300">✈️ 遷移宮（外出發展與貴人運）：${pQian.majorDisplay}</div><p class="text-slate-300 text-xs leading-relaxed">${pQian.majorNames.map(n=>STAR_DB[n]?.c).join(' ')||'遷移宮為空宮借對宮，代表外出適應力極強，越往外地、跨領域或公開舞台發展，越容易遇到提攜貴人與新機會。'}</p></div>
